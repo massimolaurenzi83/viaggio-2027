@@ -4,20 +4,7 @@ import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
 import { usePartecipanteOpzionale } from '../lib/SessioneContext'
 import { giochiPer } from './contenuti'
 import { PUNTI } from './regole'
-
-/** Riduce la foto a 1600 px sul lato lungo, JPEG ~85% (se il browser non può, la manda com'è). */
-async function riduci(f: File): Promise<Blob> {
-  try {
-    const img = await createImageBitmap(f)
-    const k = Math.min(1, 1600 / Math.max(img.width, img.height))
-    const c = document.createElement('canvas')
-    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
-    c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
-    return await new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('toBlob'))), 'image/jpeg', 0.85))
-  } catch {
-    return f
-  }
-}
+import { riduciFoto as riduci } from '../lib/immagini'
 
 function FotoFirmata({ percorso, alt }: { percorso: string; alt: string }) {
   const api = useApiGiochi()

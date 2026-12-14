@@ -9,6 +9,7 @@ import { useVoti } from '../lib/useVoti'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
 import Avatar from '../componenti/Avatar'
+import SpazioAlbum from '../album/SpazioAlbum'
 
 type LuogoAdmin = { slug: string; paese: Paese; categoria: string; attivo: boolean }
 
@@ -80,6 +81,9 @@ export default function Admin() {
         <Interruttore etichetta="Votazione aperta" sotto="Chiusa: nessuno può votare o cambiare voto" acceso={aperta}
           onCambia={() => void imposta(segreto, !aperta)} icona={<Vote className="shrink-0 text-turchese" size={20} aria-hidden />} />
       </div>
+
+      <h2 className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-arancio">Spazio dell'album</h2>
+      <SpazioAlbum />
 
       <h2 className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-arancio">A che punto sono</h2>
       <ul className="mt-3 flex flex-col gap-2">

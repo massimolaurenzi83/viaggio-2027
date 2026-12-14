@@ -238,3 +238,24 @@ export const apiGiochiDemo: ApiGiochiConAscolto = {
   })(),
   ascolta: (f) => { ascoltatoriGiochi.add(f); return () => ascoltatoriGiochi.delete(f) },
 }
+
+// Album dimostrativo: foto del catalogo come se le avessero scattate i compagni.
+import type { ApiAlbumConAscolto } from '../lib/ApiAlbumContext'
+import type { Foto } from '../lib/album'
+const ascoltatoriAlbum = new Set<() => void>()
+let album: Foto[] = [
+  { id: 'a1', autore: PERSONE[1].id, percorso: 'foto/empire-state-building/1.webp', paese: 'ny', giorno: 1, slug: 'empire-state-building', scattataIl: '2027-08-15T23:30:00Z', statoHp: 'inviato', cuori: [IO.id] },
+  { id: 'a2', autore: IO.id, percorso: 'foto/chichen-itza/2.webp', paese: 'mx', giorno: 3, slug: 'chichen-itza', scattataIl: '2027-08-21T15:00:00Z', statoHp: 'attesa', cuori: [] },
+  { id: 'a3', autore: PERSONE[2].id, percorso: 'foto/chichen-itza/3.webp', paese: 'mx', giorno: 3, slug: 'chichen-itza', scattataIl: '2027-08-21T16:00:00Z', statoHp: 'inviato', cuori: [IO.id, PERSONE[1].id] },
+]
+const avvisaAlbum = () => ascoltatoriAlbum.forEach((f) => f())
+export const apiAlbumDemo: ApiAlbumConAscolto = {
+  lista: async () => album,
+  carica: async (b, i) => { const id = `a${Date.now()}`; album = [{ id, autore: IO.id, percorso: URL.createObjectURL(b), ...i, statoHp: 'attesa', cuori: [] }, ...album]; avvisaAlbum(); return id },
+  links: async (p) => Object.fromEntries(p.map((x) => [x, x.startsWith('blob:') ? x : import.meta.env.BASE_URL + x])),
+  cuore: async (id) => { album = album.map((f) => f.id !== id ? f : { ...f, cuori: f.cuori.includes(IO.id) ? f.cuori.filter((c) => c !== IO.id) : [...f.cuori, IO.id] }); avvisaAlbum() },
+  togli: async (f) => { album = album.filter((x) => x.id !== f.id); avvisaAlbum() },
+  segnaOriginale: async () => {},
+  spazio: async () => 312_000_000,
+  ascolta: (f) => { ascoltatoriAlbum.add(f); return () => ascoltatoriAlbum.delete(f) },
+}
