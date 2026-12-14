@@ -10,13 +10,22 @@ import Pagina from './Pagina'
  * Alla prima apertura porta al trailer e poi a "Chi sei" (pagine che usano `primaApertura` per non rimandare a sé stesse).
  */
 export default function Protetta({ children, primaApertura = false }: { children: (p: Partecipante) => ReactNode; primaApertura?: boolean }) {
-  const { stato, partecipante, riprova } = useSessione()
+  const { stato, partecipante, riprova, offline } = useSessione()
   if (stato === 'ospite') return <Navigate to="/accedi" replace />
   if (stato === 'errore') return <Pagina><AvvisoServer onRiprova={riprova} /></Pagina>
   if (stato === 'pronto' && partecipante) {
     if (!primaApertura && !partecipante.trailerVisto) return <Navigate to="/trailer" replace />
     if (!primaApertura && !partecipante.avatar) return <Navigate to="/chi-sei" replace />
-    return <>{children(partecipante)}</>
+    return (
+      <>
+        {offline && (
+          <p role="status" className="sticky top-0 z-40 bg-arancio px-4 py-1.5 text-center text-xs font-bold text-notte">
+            Senza rete: stai vedendo l'ultima copia salvata sul telefono
+          </p>
+        )}
+        {children(partecipante)}
+      </>
+    )
   }
   return (
     <div className="grid min-h-dvh place-items-center bg-notte" aria-busy="true">

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { creaApiPrenotazioni, type ApiPrenotazioni, type Prenotazione } from './prenotazioni'
 import { clientSupabase } from './supabase'
+import { leggiCopia, salvaCopia } from './copiaLocale'
 
 export type ApiPrenotazioniConAscolto = ApiPrenotazioni & { ascolta(quandoCambia: () => void): () => void }
 
@@ -33,14 +34,15 @@ export function useApiPrenotazioni(): ApiPrenotazioniConAscolto {
 /** Tutte le prenotazioni, in ordine di data, aggiornate in tempo reale. */
 export function usePrenotazioni() {
   const api = useApiPrenotazioni()
-  const [lista, setLista] = useState<Prenotazione[]>([])
-  const [pronto, setPronto] = useState(false)
+  // L'ultima copia resta sul telefono: in viaggio, senza rete, codici e orari si vedono lo stesso.
+  const [lista, setLista] = useState<Prenotazione[]>(() => leggiCopia<Prenotazione[]>('prenotazioni') ?? [])
+  const [pronto, setPronto] = useState(() => leggiCopia('prenotazioni') !== null)
   const [errore, setErrore] = useState(false)
   const vivo = useRef(true)
   const ricarica = useCallback(async () => {
     try {
       const l = await api.lista()
-      if (vivo.current) { setLista(l); setPronto(true); setErrore(false) }
+      if (vivo.current) { setLista(l); setPronto(true); setErrore(false); salvaCopia('prenotazioni', l) }
     } catch {
       if (vivo.current) setErrore(true)
     }

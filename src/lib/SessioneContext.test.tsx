@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SessioneProvider, useSessione } from './SessioneContext'
@@ -10,6 +10,7 @@ function Sonda() {
     <div>
       <span data-testid="stato">{s.stato}</span>
       <span data-testid="nome">{s.partecipante?.nome ?? '-'}</span>
+      <span data-testid="offline">{s.offline ? 'offline' : 'in linea'}</span>
       <button onClick={s.riprova}>riprova</button>
       <button onClick={() => s.accedi('K7M2QX9P')}>accedi</button>
     </div>
@@ -24,7 +25,27 @@ const client = (rpc: ReturnType<typeof vi.fn>) => ({
   rpc,
 }) as unknown as ClientSessione
 
+afterEach(() => localStorage.clear())
+
 describe('SessioneProvider', () => {
+  it('senza rete riprende l\'ultimo partecipante salvato sul telefono (in viaggio, app riaperta)', async () => {
+    const ok = vi.fn(async () => ({ data: [{ id: 'p1', nome: 'Aurora', colore: '#FF7A3D', is_admin: false, avatar: 'a', trailer_visto: true }], error: null }))
+    const { unmount } = render(<SessioneProvider client={client(ok)}><Sonda /></SessioneProvider>)
+    await waitFor(() => expect(screen.getByTestId('stato')).toHaveTextContent('pronto'))
+    unmount()
+    render(<SessioneProvider client={client(vi.fn(async () => { throw new TypeError('Failed to fetch') }))}><Sonda /></SessioneProvider>)
+    await waitFor(() => expect(screen.getByTestId('stato')).toHaveTextContent('pronto'))
+    expect(screen.getByTestId('nome')).toHaveTextContent('Aurora')
+    expect(screen.getByTestId('offline')).toHaveTextContent('offline')
+  })
+
+  it('un dispositivo scollegato dimentica la copia salvata', async () => {
+    localStorage.setItem('viaggio-2027:partecipante', JSON.stringify({ id: 'p1', nome: 'Aurora' }))
+    render(<SessioneProvider client={client(vi.fn(async () => ({ data: [], error: null })))}><Sonda /></SessioneProvider>)
+    await waitFor(() => expect(screen.getByTestId('stato')).toHaveTextContent('ospite'))
+    expect(localStorage.getItem('viaggio-2027:partecipante')).toBeNull()
+  })
+
   it('passa a pronto con il partecipante collegato', async () => {
     const rpc = vi.fn(async () => ({ data: [{ id: 'p1', nome: 'Aurora', colore: '#FF7A3D', is_admin: false }], error: null }))
     render(<SessioneProvider client={client(rpc)}><Sonda /></SessioneProvider>)

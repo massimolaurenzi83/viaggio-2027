@@ -6,4 +6,5 @@ import { MotionGlobalConfig } from 'framer-motion'
 // Nei test le animazioni finiscono subito: si verifica cosa compare, non come.
 MotionGlobalConfig.skipAnimations = true
 
-afterEach(() => cleanup())
+// Ogni test parte senza copie salvate sul "telefono" (copiaLocale).
+afterEach(() => { cleanup(); if (typeof localStorage !== 'undefined') localStorage.clear() })
