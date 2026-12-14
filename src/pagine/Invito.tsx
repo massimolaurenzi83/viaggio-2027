@@ -27,7 +27,7 @@ export default function Invito() {
     avviato.current = tentativo
     accedi(codice).then(
       () => {
-        if (ambiente.os === 'ios' && !ambiente.installata) navigate('/installa', { replace: true, state: { codice } })
+        if (ambiente.os !== 'altro' && !ambiente.installata) navigate('/installa', { replace: true, state: { codice } })
         else navigate('/', { replace: true })
       },
       (e) => setProblema(tipoProblema(e)),

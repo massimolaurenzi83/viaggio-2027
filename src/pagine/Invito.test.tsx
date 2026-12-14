@@ -26,12 +26,26 @@ function apri(codice = 'K7M2QX9P') {
 describe('Invito', () => {
   beforeEach(() => { accedi.mockReset(); ambiente.mockReset() })
 
-  it('codice valido su Android porta alla home', async () => {
+  it('codice valido su Android non installata porta a /installa', async () => {
     ambiente.mockReturnValue({ os: 'android', installata: false, browserInterno: false })
     accedi.mockResolvedValue(undefined)
     apri()
-    await waitFor(() => expect(screen.getByTestId('dove')).toHaveTextContent('/|'))
+    await waitFor(() => expect(screen.getByTestId('dove')).toHaveTextContent('/installa|K7M2QX9P'))
     expect(accedi).toHaveBeenCalledWith('K7M2QX9P')
+  })
+
+  it("codice valido nell'app già installata porta alla home", async () => {
+    ambiente.mockReturnValue({ os: 'android', installata: true, browserInterno: false })
+    accedi.mockResolvedValue(undefined)
+    apri()
+    await waitFor(() => expect(screen.getByTestId('dove')).toHaveTextContent('/|'))
+  })
+
+  it('codice valido su computer porta alla home', async () => {
+    ambiente.mockReturnValue({ os: 'altro', installata: false, browserInterno: false })
+    accedi.mockResolvedValue(undefined)
+    apri()
+    await waitFor(() => expect(screen.getByTestId('dove')).toHaveTextContent('/|'))
   })
 
   it('codice valido su iPhone non installata porta a /installa con il codice', async () => {
@@ -69,7 +83,7 @@ describe('Invito', () => {
     apri()
     expect(await screen.findByText(/Il server non risponde/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /Riprova/ }))
-    await waitFor(() => expect(screen.getByTestId('dove')).toHaveTextContent('/|'))
+    await waitFor(() => expect(screen.getByTestId('dove')).toHaveTextContent('/installa|K7M2QX9P'))
     expect(accedi).toHaveBeenCalledTimes(2)
   })
 })
