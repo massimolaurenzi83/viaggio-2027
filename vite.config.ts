@@ -23,6 +23,12 @@ export default defineConfig(({ mode }) => {
             options: { cacheName: 'foto', expiration: { maxEntries: 600 } },
           },
           {
+            // Audioguide: dalla cache 'audio' (riempita anche dal tasto "Scarica per l'offline"); range per la barra di avanzamento.
+            urlPattern: ({ url }) => url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'audio', rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 300 } },
+          },
+          {
             // Allegati delle prenotazioni: dalla rete quando c'è, altrimenti l'ultima copia (il token del link cambia: si ignora la query).
             urlPattern: ({ url }) => url.pathname.includes('/storage/v1/object/sign/allegati/'),
             handler: 'NetworkFirst',

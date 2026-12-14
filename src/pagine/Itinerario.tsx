@@ -18,6 +18,7 @@ import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import CopertinaGiorno from '../componenti/CopertinaGiorno'
 import AvvisoAttivita from '../componenti/AvvisoAttivita'
+import ScaricaAudioguide from '../audio/ScaricaAudioguide'
 
 const NOMI: Record<Paese, string> = { ny: 'New York', mx: 'Messico' }
 const RITMI: { valore: Ritmo; testo: string; spiega: string }[] = [
@@ -82,6 +83,7 @@ export default function Itinerario() {
   }, [apiVoti, paese])
 
   const mie = useMemo(() => voci.filter((v) => v.paese === paese), [voci, paese])
+  const slugsAudio = useMemo(() => mie.map((v) => v.slug), [mie])
   const giorni = useMemo(() => Array.from({ length: GIORNI[paese] }, (_, i) => {
     const n = i + 1
     const luoghi = mie.filter((v) => v.giorno === n)
@@ -188,6 +190,8 @@ export default function Itinerario() {
               </AnimatePresence>
             </div>
           )}
+
+          {mie.length > 0 && <ScaricaAudioguide slugs={slugsAudio} />}
 
           {esito && (esito.esclusi.length > 0 || esito.avvisi.length > 0) && (
             <details className="mt-4 rounded-2xl bg-superficie p-4 text-sm ring-1 ring-white/10">
