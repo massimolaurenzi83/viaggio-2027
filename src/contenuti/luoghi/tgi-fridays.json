@@ -1,0 +1,54 @@
+{
+  "slug": "tgi-fridays",
+  "nome": "TGI Fridays",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Times Square",
+  "durata": "1 h – 1 h 30",
+  "costo": "~20–35 $ a testa",
+  "descrizione": "Il ristorante-catena americano per eccellenza: antipasti da dividere, hamburger, costine e dolci enormi, in un ambiente festaiolo pieno di oggetti appesi alle pareti. Si va per mangiare tanto e senza pensarci.",
+  "curiosita": "Il primo locale aprì nel 1965 a Manhattan, nell'Upper East Side, come ritrovo per single: l'idea nacque da Alan Stillman, e ora la catena è presente in tutto il mondo.",
+  "daSapere": [
+    "Il nome sta per \"Thank God It's Friday\", cioè \"grazie a Dio è venerdì\".",
+    "Negli anni Sessanta il locale fu uno dei primi dove uomini e donne si incontravano in modo informale.",
+    "La catena è nota per i menu pieni di antipasti da condividere, come gli stuzzichini di mozzarella."
+  ],
+  "consigli": [
+    "Prenotate se andate a cena: a Times Square si riempie.",
+    "Dividete gli antipasti: le porzioni sono grandi.",
+    "Controllate che la sede sia aperta: negli ultimi anni la catena ha chiuso diversi locali."
+  ],
+  "posizione": {
+    "lat": 40.759,
+    "lng": -73.9845
+  },
+  "mappa": "TGI Fridays Times Square, New York",
+  "aurora": "\"It's Friday, Friday, gotta get down on Friday\": se conosci la canzone di Rebecca Black del 2011, il ristorante ti sembrerà già familiare. Il nome ti regala il pretesto per una foto sul tema \"è sempre venerdì\".",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/tgi-fridays/1.webp",
+      "autore": "CaribDigita",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Fridays_Hastings_Barbados-001.jpg"
+    },
+    {
+      "file": "foto/tgi-fridays/2.webp",
+      "autore": "Laerol",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Fridays_and_Go_Dundee_(TGI_Fridays_takeaway)_(i).jpg"
+    },
+    {
+      "file": "foto/tgi-fridays/3.webp",
+      "autore": "Mike Mozart from Funny YouTube, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:TGI_Friday%27s_Restaurant_Waterbury_CT_branch_June_2014_(14349873515).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "z9PgTO9MxYY",
+      "titolo": "Perché stanno chiudendo molti TGI Fridays"
+    }
+  ]
+}

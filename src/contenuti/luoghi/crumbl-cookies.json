@@ -1,0 +1,58 @@
+{
+  "slug": "crumbl-cookies",
+  "nome": "Crumbl Cookies",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Manhattan (varie sedi)",
+  "durata": "20–30 min",
+  "costo": "~5–6 $ a biscotto",
+  "descrizione": "Biscotti giganti, morbidi e super decorati, venduti nella celebre scatola rosa. Ogni settimana il menu cambia con sapori nuovi (dal classico al cheesecake alla fragola) e c'è sempre un motivo per tornarci.",
+  "curiosita": "Crumbl è nata nel 2017 a Logan, nello Utah, fondata da due cugini, ed è diventata famosa soprattutto grazie ai video su TikTok.",
+  "daSapere": [
+    "I biscotti sono grandi come un piattino e si possono dividere in quattro.",
+    "Il menu cambia ogni settimana: se un sapore vi piace, non è detto che lo ritroviate la volta dopo.",
+    "Nei negozi si vede la cucina a vista: guardare gli impasti è parte dello spettacolo."
+  ],
+  "consigli": [
+    "Prendete una scatola da 4 o 6 e dividetela: un solo biscotto basta spesso a due persone.",
+    "Il caldo di agosto scioglie le glasse: mangiateli subito o teneteli al fresco.",
+    "Controllate sull'app o sul sito la sede più vicina e il menu della settimana."
+  ],
+  "posizione": {
+    "lat": 40.758,
+    "lng": -73.9855
+  },
+  "mappa": "Crumbl Cookies Manhattan, New York",
+  "aurora": "Il rito è sempre lo stesso: aprire la scatola rosa, fotografare i biscotti in fila e poi fare il \"rating\" in sala come nei video di TikTok. La domanda vera è: quale sapore sceglie la tua cerchia?",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/crumbl-cookies/1.webp",
+      "autore": "Revoleikooc",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Pink_Box_Collection.jpg"
+    },
+    {
+      "file": "foto/crumbl-cookies/2.webp",
+      "autore": "Steve Rainwater",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Crumbl_Cookies_2022-01-29_06-43-46_(cropped).jpg"
+    },
+    {
+      "file": "foto/crumbl-cookies/3.webp",
+      "autore": "Brunnaiz",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Crumbl_Cookies_Canad%C3%A0_01.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "z9U9cB_bFq4",
+      "titolo": "Crumbl Cookies merita l'hype?"
+    },
+    {
+      "id": "cmWysj6YG8g",
+      "titolo": "Assaggiamo i biscotti Crumbl"
+    }
+  ]
+}

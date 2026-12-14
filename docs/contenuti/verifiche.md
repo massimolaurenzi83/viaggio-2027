@@ -24,3 +24,16 @@
 - coney-island: prezzi delle giostre (~10 $ a giro circa) e dei pacchetti, orari del Luna Park, fuochi d'artificio del venerdì sera.
 - madison-square-garden: calendario di concerti ed eventi di agosto 2027; prezzo e orari del tour (~35 $); tour attivo.
 - escape-room: Mission Escape Games scelta come esempio: confermare indirizzo esatto (coordinate approssimate a Midtown West), stanze disponibili, adatte a 5 persone e a una quindicenne, prezzi (~40–50 $) e prenotazione.
+
+## New York, cibi (lotto 3)
+- burger-joint: se esiste ancora nell'hotel di W 56th St (oggi Le Méridien) e se accetta solo contanti; prezzi e orari.
+- virgils-bbq: se il locale di W 44th St è ancora aperto; prezzi e prenotazioni per la cena.
+- crumbl-cookies: quale sede di Manhattan è la più comoda (coordinate indicative di Times Square); prezzo del biscotto.
+- raising-canes: se esiste una sede a Manhattan e dove (coordinate indicative di Times Square); prezzi.
+- shake-shack: prezzi e coda a Madison Square Park; app per ordinare.
+- pizza: Joe's Pizza (Carmine St) scelta come esempio; prezzo della fetta.
+- pastrami: Katz's Delicatessen; prezzo del panino, orari e modalità del biglietto all'ingresso.
+- dunkin-donuts: sede vicina all'hotel (coordinate indicative di Midtown); prezzi.
+- tgi-fridays: se la sede di Times Square è ancora aperta (la catena ha chiuso diversi locali); coordinate indicative.
+- five-guys: sede di Manhattan più comoda (coordinate indicative di Times Square); prezzi.
+- mcdonalds: indirizzo esatto del locale di Times Square (coordinate indicative); prezzi.

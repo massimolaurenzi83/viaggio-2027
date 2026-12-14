@@ -1,0 +1,52 @@
+{
+  "slug": "mcdonalds",
+  "nome": "McDonald's",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Times Square",
+  "durata": "20–30 min",
+  "costo": "~8–14 $ a testa",
+  "descrizione": "Per curiosità o per fame, il McDonald's americano ha qualche differenza dal nostro: gusti, menu e dimensioni diversi. Quello di Times Square è un cartello luminoso attraversato da turisti da tutto il mondo.",
+  "curiosita": "Il Big Mac è stato inventato nel 1967 da Jim Delligatti, un affiliato della Pennsylvania: ha poi conquistato il mondo e persino un indice economico, il Big Mac Index.",
+  "daSapere": [
+    "Il primo McDonald's è stato aperto nel 1940 a San Bernardino, in California, dai fratelli McDonald.",
+    "Ray Kroc entrò come venditore nel 1955 e trasformò la catena in un impero.",
+    "Il menu cambia da Paese a Paese: negli Stati Uniti si trovano panini e prodotti che da noi non esistono."
+  ],
+  "consigli": [
+    "Ordinate dai chioschi automatici: sono più veloci e evitano la coda alla cassa.",
+    "Le bibite sono enormi: chiedete la taglia piccola.",
+    "Controllate l'app per i coupon e gli sconti."
+  ],
+  "posizione": {
+    "lat": 40.7587,
+    "lng": -73.9847
+  },
+  "mappa": "McDonald's Times Square, New York",
+  "aurora": "Nel 2020 Travis Scott ha fatto un menù tutto suo e ha scatenato code in tutta l'America: un caso da social perfetto. Prendi un McFlurry e vai a vedere se il gusto è davvero diverso dal nostro.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/mcdonalds/1.webp",
+      "autore": "Harrison Keely",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_modern_McDonald%27s_restaurant_in_Franklin,_North_Carolina.jpg"
+    },
+    {
+      "file": "foto/mcdonalds/2.webp",
+      "autore": "Photo by Bryan Hong ( Brybry26 )",
+      "licenza": "CC BY-SA 2.5",
+      "fonte": "https://commons.wikimedia.org/wiki/File:DowneyMcdonalds.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "iYMULBeCkT4",
+      "titolo": "Dentro il McDonald's di New York"
+    },
+    {
+      "id": "z9gPyVAYzW0",
+      "titolo": "McDonald's a Times Square"
+    }
+  ]
+}

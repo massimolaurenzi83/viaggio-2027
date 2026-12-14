@@ -1,0 +1,52 @@
+{
+  "slug": "virgils-bbq",
+  "nome": "Virgil's BBQ",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Times Square (W 44th St)",
+  "durata": "1 h – 1 h 30",
+  "costo": "~25–40 $ a testa",
+  "descrizione": "Il barbecue americano nel cuore di Times Square: costine, brisket (petto di manzo affumicato) e pulled pork (maiale sfilacciato) in porzioni da gigante, serviti in una sala che sembra un locale del Sud. Qui si mangia con le mani e si finisce sazi per il resto della giornata.",
+  "curiosita": "Il menu mette insieme gli stili di barbecue di vari stati americani, dal Texas alla Carolina al Tennessee, senza fare viaggi di migliaia di chilometri.",
+  "daSapere": [
+    "Il barbecue americano è una tradizione del Sud: carne cotta lentamente per ore a bassa temperatura sul legno.",
+    "Ogni regione ha il suo stile: in Texas contano il manzo e l'affumicatura, nelle Carolina il maiale con salsa all'aceto.",
+    "Contorni tipici: pane di mais, fagioli al forno, insalata di cavolo e macaroni al formaggio."
+  ],
+  "consigli": [
+    "Le porzioni sono enormi: ordinate un piatto misto da dividere in 2–3.",
+    "Prenotate online per cena: a Times Square nel weekend la sala si riempie.",
+    "Servono tovaglioli in abbondanza: vestitevi senza paura di macchiare."
+  ],
+  "posizione": {
+    "lat": 40.7563,
+    "lng": -73.9867
+  },
+  "mappa": "Virgil's Real BBQ, 152 W 44th St, New York",
+  "aurora": "Se fai una foto al vassoio di costine con il cartello al neon sullo sfondo, hai già il post del giorno. Ti avviso: la forchetta è solo un'idea, qui si va di mani. Metti il giubbotto a rischio sugo.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/virgils-bbq/1.webp",
+      "autore": "Gatorfan252525",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Pulled_pork,_brisket,_baked_beans_and_mac_%26_cheese_from_Martin%27s_BBQ_in_Nashville,_TN.jpg"
+    },
+    {
+      "file": "foto/virgils-bbq/2.webp",
+      "autore": "Kelly from Parsons, Kansas",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Kansas_City-Style_Barbecue_(cropped).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "uRncKxH_lkI",
+      "titolo": "Virgil's BBQ: trappola per turisti o vero barbecue?"
+    },
+    {
+      "id": "qZoHbAbfpmk",
+      "titolo": "Giro nella sala di Virgil's"
+    }
+  ]
+}

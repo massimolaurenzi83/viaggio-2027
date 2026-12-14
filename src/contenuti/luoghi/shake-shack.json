@@ -1,0 +1,58 @@
+{
+  "slug": "shake-shack",
+  "nome": "Shake Shack",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Flatiron (Madison Square Park)",
+  "durata": "30–45 min",
+  "costo": "~15–20 $ a testa",
+  "descrizione": "L'hamburger \"gourmet\" nato come chiosco nel parco: ShackBurger succoso, patatine ondulate e frullati cremosi, da mangiare all'aperto sotto gli alberi di Madison Square Park. La fila è parte dell'esperienza.",
+  "curiosita": "Tutto è cominciato nel 2001 con un carrettino di hot dog nel parco, aperto dal ristoratore Danny Meyer per sostenere un progetto artistico; il chiosco fisso è arrivato nel 2004.",
+  "daSapere": [
+    "Il primo Shake Shack è ancora lì, nel parco, e da allora la catena ha aperto locali in tutto il mondo.",
+    "Il Flatiron Building, uno dei grattacieli più fotografati della città, si vede a due passi.",
+    "Il nome \"shake\" significa frullato: quello alla vaniglia o al cioccolato è un classico."
+  ],
+  "consigli": [
+    "Ad agosto la coda può essere lunga: arrivate prima delle 12 o dopo le 14.",
+    "Si può ordinare dal chiosco con i monitor o con l'app per saltare la fila.",
+    "Prendete un tavolino nel parco: la zona è piena d'ombra."
+  ],
+  "posizione": {
+    "lat": 40.7416,
+    "lng": -73.9881
+  },
+  "mappa": "Shake Shack Madison Square Park, New York",
+  "aurora": "Ci sono due modi di vivere Shake Shack: in fila per 20 minuti con il telefono in mano, oppure ordinando dall'app e fingendo di essere una persona organizzata. Il Flatiron lì dietro è perfetto per le foto.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/shake-shack/1.webp",
+      "autore": "Beyond My Ken",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Shake_Shack_Madison_Square.jpg"
+    },
+    {
+      "file": "foto/shake-shack/2.webp",
+      "autore": "Harrison Keely",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_Shake_Shack_restaurant_at_The_Summit_shopping_mall_in_Birmingham,_Alabama.jpg"
+    },
+    {
+      "file": "foto/shake-shack/3.webp",
+      "autore": "Tdorante10",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Carmine_Clarkson_Varick_7_Av_S_td_(2018-12-07)_08_-_Shake_Shack_(225_Varick_Street).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "kuQHaU7qA6Y",
+      "titolo": "Il primo Shake Shack a Madison Square Park"
+    },
+    {
+      "id": "HYDK-7Q5miA",
+      "titolo": "Shake Shack è ancora buono?"
+    }
+  ]
+}

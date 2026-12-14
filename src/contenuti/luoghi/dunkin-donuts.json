@@ -1,0 +1,58 @@
+{
+  "slug": "dunkin-donuts",
+  "nome": "Dunkin' Donuts",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Manhattan (ovunque, anche in Times Square)",
+  "durata": "15–20 min",
+  "costo": "~3–8 $ a testa",
+  "descrizione": "Ciambelle glassate, caffè freddo e colazione americana al volo: una tappa rapida per cominciare la giornata. La varietà di gusti e colori è quasi una gara di fantasia.",
+  "curiosita": "Nel 2019 la catena ha abbandonato ufficialmente la parola \"Donuts\" ed è diventata semplicemente \"Dunkin'\", puntando di più sul caffè.",
+  "daSapere": [
+    "Il primo negozio nacque nel 1950 a Quincy, nel Massachusetts, fondato da William Rosenberg.",
+    "Il nome viene da \"to dunk\": inzuppare la ciambella nel caffè.",
+    "Il caffè freddo è una specialità americana ormai diffusa tutto l'anno, anche d'inverno."
+  ],
+  "consigli": [
+    "Ad agosto prendete un iced coffee o un frappè: il caldo lo richiede.",
+    "Per risparmiare tempo ordinate dall'app e ritirate al banco.",
+    "Le ciambelle fresche finiscono presto: la mattina c'è più scelta."
+  ],
+  "posizione": {
+    "lat": 40.7549,
+    "lng": -73.984
+  },
+  "mappa": "Dunkin' Donuts Midtown, New York",
+  "aurora": "Nei film e nelle serie americane il bicchierone arancione e rosa compare ovunque: è il \"caffè da studente\" per eccellenza. Tu prendi la ciambella, il caffè lo lasci ai grandi.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/dunkin-donuts/1.webp",
+      "autore": "Harrison Keely",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_Dunkin%27_Donuts_restaurant_in_Hiawassee,_Georgia,_United_States_01.jpg"
+    },
+    {
+      "file": "foto/dunkin-donuts/2.webp",
+      "autore": "Harrison Keely",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_Dunkin%27_Donuts_interior_at_30th_Street_Station_in_Philadelphia,_Pennsylvania.jpg"
+    },
+    {
+      "file": "foto/dunkin-donuts/3.webp",
+      "autore": "Michael Rivera",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Dunkin%27_Donuts_Baskin_Robbins,_Thomasville.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "lFfLMXI1Cko",
+      "titolo": "Come si fanno i Dunkin' Donuts"
+    },
+    {
+      "id": "90jgUtEHOXE",
+      "titolo": "Provo le ciambelle americane"
+    }
+  ]
+}

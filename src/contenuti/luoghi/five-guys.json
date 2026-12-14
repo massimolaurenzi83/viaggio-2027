@@ -1,0 +1,58 @@
+{
+  "slug": "five-guys",
+  "nome": "Five Guys",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Manhattan (Times Square e dintorni)",
+  "durata": "30–40 min",
+  "costo": "~15–22 $ a testa",
+  "descrizione": "Hamburger alla griglia a scelta tra una lunga lista di condimenti gratuiti, più patatine tagliate fresche e arachidi gratis in sacchi sul bancone. Il ristorante è sempre pieno di scatole di patate sul muro.",
+  "curiosita": "La catena è nata nel 1986 in Virginia, fondata da Jerry Murrell con i suoi figli: i \"cinque ragazzi\" del nome sono la famiglia.",
+  "daSapere": [
+    "Le patatine sono cotte in olio di arachidi: attenzione alle allergie.",
+    "Le patate in scatola sul muro riportano l'origine di quelle usate quel giorno.",
+    "L'hamburger standard è già doppio: per uno solo bisogna chiedere il \"little\"."
+  ],
+  "consigli": [
+    "Un hamburger \"little\" e un piccolo fritto bastano per una persona.",
+    "Le porzioni di patatine sono enormi: dividete.",
+    "Le arachidi sono gratis: attenzione se c'è chi è allergico."
+  ],
+  "posizione": {
+    "lat": 40.758,
+    "lng": -73.9855
+  },
+  "mappa": "Five Guys Times Square, New York",
+  "aurora": "Le scatole di patate sul muro e i sacchi di arachidi sul bancone fanno già scena da soli. Ordina \"little\": lo capirai quando vedrai quello normale.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/five-guys/1.webp",
+      "autore": "Michael Rivera",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Five_Guys,_Merritt_Island.JPG"
+    },
+    {
+      "file": "foto/five-guys/2.webp",
+      "autore": "Hepcat748 ( talk )",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:5GuysOakland.JPG"
+    },
+    {
+      "file": "foto/five-guys/3.webp",
+      "autore": "The White House",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Barack_Obama_orders_lunch_at_Five_Guys.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "SsGedV7ulq8",
+      "titolo": "Prima volta da Five Guys"
+    },
+    {
+      "id": "m9SOlPf2x1o",
+      "titolo": "Il fast food che ha conquistato Milano e Roma"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "raising-canes",
+  "nome": "Raising Cane's",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Manhattan (Times Square e dintorni)",
+  "durata": "30–40 min",
+  "costo": "~10–14 $ a testa",
+  "descrizione": "Pollo fritto a listarelle (\"chicken fingers\"), toast al burro e aglio, patatine e la famosa salsa Cane's: il menù è cortissimo e fa tutto bene. Una catena nata in Louisiana che negli Stati Uniti ha un seguito quasi fanatico.",
+  "curiosita": "Il nome viene da Cane, il cane labrador del fondatore Todd Graves: la mascotte è proprio lui, e il primo locale è stato aperto nel 1996 a Baton Rouge.",
+  "daSapere": [
+    "La catena è nata in Louisiana, nel 1996: Todd Graves cercò per anni i soldi per aprirla, lavorando anche in raffineria e sui pescherecci in Alaska.",
+    "Il menù è fatto di pochissime cose: dita di pollo, toast, patatine, insalata di cavolo e salsa.",
+    "Un assaggio tipicamente americano da provare con calma."
+  ],
+  "consigli": [
+    "Provate un combo da 3 dita: basta per un pranzo veloce.",
+    "La salsa è il vero protagonista: chiedetene una in più.",
+    "Alle ore di punta c'è coda: andate verso le 15."
+  ],
+  "posizione": {
+    "lat": 40.758,
+    "lng": -73.9855
+  },
+  "mappa": "Raising Cane's Times Square, New York",
+  "aurora": "È la catena di cui parlano i creator americani come \"quella che devi provare\". Pollo, toast, salsa: nessuna scelta difficile, e finisci prima di tutti i tuoi amici a chiedere \"ma cosa ordino?\".",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/raising-canes/1.webp",
+      "autore": "Spatms",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Raising_Cane%27s_Chicken_Fingers,_Cane%27s_1_-_The_Mothership,_Original_Cane%27s_Restaurant,_Wolf%27s_Bakery_Mural.jpg"
+    },
+    {
+      "file": "foto/raising-canes/2.webp",
+      "autore": "Spatms",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Raising_Cane%27s_Chicken_Fingers,_Cane%27s_1_-_The_Mothership,_Original_Cane%27s_Restaurant_Counter.jpg"
+    },
+    {
+      "file": "foto/raising-canes/3.webp",
+      "autore": "Spatms",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Raising_Cane%27s_Chicken_Fingers,_Cane%27s_1_-_The_Mothership,_Original_Cane%27s_Restaurant_Exterior_and_Drive-thru.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "3zAHoq53vLc",
+      "titolo": "Assaggio Raising Cane's per la prima volta"
+    },
+    {
+      "id": "V0w4B6roqbQ",
+      "titolo": "Raising Cane's, il fast food dei VIP"
+    }
+  ]
+}

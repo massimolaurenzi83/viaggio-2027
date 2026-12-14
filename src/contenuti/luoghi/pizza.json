@@ -1,0 +1,58 @@
+{
+  "slug": "pizza",
+  "nome": "Pizza newyorkese",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Greenwich Village (Carmine St)",
+  "durata": "20–30 min",
+  "costo": "~4–6 $ la fetta",
+  "descrizione": "La fetta enorme, sottile e piegata a metà con l'olio che cola sul polso: la pizza newyorkese si mangia in piedi, per strada, con il tovagliolo in tasca. Se vuoi un'esperienza vera, entra in una pizzeria storica e ordina una \"slice\" di formaggio.",
+  "curiosita": "La prima pizzeria degli Stati Uniti con licenza è considerata Lombardi's, aperta nel 1905 a Manhattan: da allora la fetta è diventata il simbolo della città.",
+  "daSapere": [
+    "La pizza americana nasce con gli immigrati italiani, soprattutto napoletani, arrivati a New York a fine Ottocento.",
+    "La fetta si piega a metà (\"fold\") per non farla cadere e per mangiarla con una mano sola.",
+    "Si dice che l'acqua di New York renda l'impasto speciale: è una leggenda diffusa, non una verità dimostrata."
+  ],
+  "consigli": [
+    "Cercate le pizzerie dove si vendono fette singole: prezzi bassi e porzioni grandi.",
+    "Ordinate una fetta semplice (\"cheese\") per giudicare la pizzeria.",
+    "Si mangia anche in piedi: in agosto cercate l'aria condizionata o il parco vicino."
+  ],
+  "posizione": {
+    "lat": 40.7305,
+    "lng": -74.0021
+  },
+  "mappa": "Joe's Pizza, 7 Carmine St, New York",
+  "aurora": "Nel film \"Spider-Man 2\" Peter Parker consegna pizze proprio per un pizzaiolo come questo: bella scena, pessimo rispetto degli orari. Prova la piega perfetta e poi giudica da sola: a New York tutti hanno un'opinione.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/pizza/1.webp",
+      "autore": "Nandaro",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:20140704-0570_Balboa_Peninsula.JPG"
+    },
+    {
+      "file": "foto/pizza/2.webp",
+      "autore": "Wil540 art",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Joes_Pizza_2021.jpg"
+    },
+    {
+      "file": "foto/pizza/3.webp",
+      "autore": "Beyond My Ken",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Lombardi%27s_Pizza.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "QZCExqGB064",
+      "titolo": "La storia della pizza è la storia di New York"
+    },
+    {
+      "id": "IugcIAAZJ2M",
+      "titolo": "La fetta da 1 dollaro, icona di NYC"
+    }
+  ]
+}

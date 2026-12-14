@@ -1,0 +1,46 @@
+{
+  "slug": "burger-joint",
+  "nome": "Burger Joint",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Midtown (Hotel Le Méridien, W 56th St)",
+  "durata": "30–45 min",
+  "costo": "~12–18 $ a testa",
+  "descrizione": "Una hamburgeria nascosta: si entra nella hall di un hotel elegante, si scosta una tenda scura e si finisce in un localino con pannelli di legno, graffiti e luce al neon. Menu minimo: cheeseburger o hamburger, patatine e frullato, e quasi sempre una bella coda.",
+  "curiosita": "L'unica insegna è un piccolo neon a forma di hamburger, in fondo alla hall: chi non lo sa passa oltre senza accorgersene.",
+  "daSapere": [
+    "Si trova dentro un hotel di Midtown, a pochi passi da Central Park e da Carnegie Hall.",
+    "Il menu è volutamente cortissimo: si ordina al banco, si porta il vassoio e ci si siede dove c'è posto.",
+    "È diventato un classico del passaparola: i newyorkesi lo consigliano ai turisti come \"il posto segreto\"."
+  ],
+  "consigli": [
+    "Andateci presto o fuori orario di punta: a pranzo e a cena la fila può essere lunga.",
+    "Portate un po' di contanti per sicurezza, perché in passato accettava solo quelli (controllate prima).",
+    "Dopo, Central Park è a due passi: ottimo per smaltire il panino all'ombra."
+  ],
+  "posizione": {
+    "lat": 40.765,
+    "lng": -73.9779
+  },
+  "mappa": "Burger Joint Le Méridien, 119 W 56th St, New York",
+  "aurora": "Dall'esterno non si capisce niente, ed è proprio questo il bello: è lo \"speakeasy\" degli hamburger. Perfetto per un video \"posto segreto di New York\" da mandare ai compagni di classe. Più misterioso di così non si può.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/burger-joint/1.webp",
+      "autore": "Epicgenius",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:W_57th_St_Aug_2021_09.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "qg_r_W_48zQ",
+      "titolo": "Il 'Burger Joint' nascosto nell'hotel"
+    },
+    {
+      "id": "8L4katZqLZ4",
+      "titolo": "Dieci anni di Burger Joint nell'hotel"
+    }
+  ]
+}

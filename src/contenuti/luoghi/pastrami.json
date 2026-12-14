@@ -1,0 +1,58 @@
+{
+  "slug": "pastrami",
+  "nome": "Pastrami",
+  "paese": "ny",
+  "categoria": "cibo",
+  "zona": "Lower East Side (Houston St)",
+  "durata": "45 min – 1 h",
+  "costo": "~30–35 $ a panino",
+  "descrizione": "Un panino enorme di carne di manzo speziata, affumicata e tagliata a mano, con senape e pane di segale. È il piatto simbolo della cucina ebraica newyorkese, da dividere in due.",
+  "curiosita": "Katz's Delicatessen, aperto nel 1888, è il tempio del pastrami: lì è stata girata la celebre scena del film \"Harry ti presento Sally\".",
+  "daSapere": [
+    "Il pastrami è arrivato a New York con gli immigrati ebrei dell'Europa orientale, soprattutto romeni, a fine Ottocento.",
+    "La carne viene salata, speziata, affumicata e poi cotta a vapore finché è tenerissima.",
+    "Il tradizionale panino si mangia con senape gialla e pane di segale, non con maionese."
+  ],
+  "consigli": [
+    "Un panino basta per due: prendetelo e dividetelo.",
+    "All'ingresso si ritira un biglietto: non perdetelo, serve per pagare all'uscita.",
+    "Evitate l'ora di punta: a pranzo la fila arriva fuori dal locale."
+  ],
+  "posizione": {
+    "lat": 40.7223,
+    "lng": -73.9874
+  },
+  "mappa": "Katz's Delicatessen, 205 E Houston St, New York",
+  "aurora": "Nel film \"Harry ti presento Sally\" qui c'è la scena più citata della storia delle commedie romantiche, ma tu ordina il panino e lascia stare l'imitazione. Il pastrami va fotografato prima che ti stenda per il peso.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/pastrami/1.webp",
+      "autore": "Jeff",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ben%27s_Best_Deli_Rego_Park_pastrami_sandwich.jpg"
+    },
+    {
+      "file": "foto/pastrami/2.webp",
+      "autore": "ajay_suresh",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Katz%27s_Delicatessen_(51623899326).jpg"
+    },
+    {
+      "file": "foto/pastrami/3.webp",
+      "autore": "Arnold Gatilao",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Pastrami_(brisket).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "tcAbgMN3wl8",
+      "titolo": "Come Katz's serve 70.000 libbre di carne a settimana"
+    },
+    {
+      "id": "zl-Kr2ISXmM",
+      "titolo": "Il panino più famoso del mondo"
+    }
+  ]
+}
