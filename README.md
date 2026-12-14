@@ -9,7 +9,7 @@ Progetto completo: `docs/superpowers/specs/2026-12-14-viaggio-2027-design.md`. P
 - **Pubblicazione**: automatica a ogni push su `main` (`.github/workflows/pubblica.yml`).
 - **Sveglia**: ogni 3 giorni una chiamata tiene attivo il progetto Supabase gratuito, da due parti:
   - GitHub Actions (`.github/workflows/sveglia-supabase.yml`): GitHub però **disattiva le azioni pianificate dopo 60 giorni senza commit**;
-  - per questo c'è anche una riga nel `crontab` del server HP (`scripts/sveglia-hp.sh`), che non scade.
+  - per questo c'è anche una riga nel `crontab` del server HP (`scripts/sveglia-hp.sh`), che non scade: ogni giorno alle 9:17, 15:17 e 21:17, perché l'HP di notte è spento e cron non recupera le chiamate perse.
   Se Supabase va comunque in pausa, si riattiva gratis dal suo pannello.
 
 ## Come si lavora
