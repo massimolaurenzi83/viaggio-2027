@@ -1,0 +1,57 @@
+{
+  "slug": "upper-east-side-gossip-girl",
+  "nome": "Upper East Side (Gossip Girl)",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Upper East Side (Fifth Avenue)",
+  "durata": "1 – 2 h",
+  "costo": "Gratis (passeggiata)",
+  "descrizione": "Il quartiere dei ricchi e dei musei, lungo la Fifth Avenue e la \"Museum Mile\", dove la serie \"Gossip Girl\" ha ambientato le vite di Serena, Blair e compagni. Le location sono vere e si vedono dalla strada: la gradinata del Metropolitan Museum e l'edificio che nelle prime stagioni è stato la scuola Constance Billard.",
+  "curiosita": "La scuola della serie, Constance Billard, non esiste: l'esterno è quello del Museum of the City of New York, in Fifth Avenue, tra la 103ª e la 104ª strada.",
+  "daSapere": [
+    "\"Gossip Girl\" è andata in onda dal 2007 al 2012 ed è tratta da una serie di romanzi di Cecily von Ziegesar. Nel 2021 ne è uscito un nuovo seguito.",
+    "La gradinata davanti al Metropolitan Museum of Art, sulla Fifth Avenue all'altezza della 82ª strada, nella serie è il luogo dove le ragazze si siedono a pranzo e a spettegolare.",
+    "Il Metropolitan è uno dei più grandi musei del mondo: l'ingresso è a pagamento (circa 30 $ per gli adulti), mentre salire e sedersi sulla scalinata è gratis.",
+    "Fifth Avenue qui costeggia Central Park: è il lato tranquillo e lussuoso della città, molto diverso da Times Square."
+  ],
+  "consigli": [
+    "Il modo migliore: partire dalla scalinata del Met, passeggiare lungo Fifth Avenue verso nord e, volendo, arrivare fino al Museum of the City of New York.",
+    "La scalinata del Met ad agosto è molto affollata a ogni ora: andate presto per una foto più tranquilla.",
+    "Portate acqua e cappello: il viale è esposto al sole, ma Central Park è accanto per un po' d'ombra.",
+    "Le case private e le scuole si guardano da fuori e senza disturbare."
+  ],
+  "posizione": {
+    "lat": 40.7794,
+    "lng": -73.9632
+  },
+  "mappa": "Metropolitan Museum of Art steps, 1000 5th Ave, New York",
+  "fuso": "America/New_York",
+  "aurora": "Siediti sulla scalinata del Met, come Blair e le sue amiche, e fai la foto \"xoxo\": è praticamente un rito. Il liceo Constance Billard in realtà è un museo, quindi non provare a iscriverti. Se hai visto anche il seguito del 2021, confronta com'è cambiato il quartiere.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/upper-east-side-gossip-girl/1.webp",
+      "autore": "Arad",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art,_New_York_City_NY,_entrance.jpg"
+    },
+    {
+      "file": "foto/upper-east-side-gossip-girl/2.webp",
+      "autore": "Beyond My Ken",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Museum_of_the_City_of_New_York_1220_Fifth_Avenue_from_west.jpg"
+    },
+    {
+      "file": "foto/upper-east-side-gossip-girl/3.webp",
+      "autore": "Stevenuccia",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Guggenheim_museum_esterno.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "i3f56OIwZaA",
+      "titolo": "I luoghi di Gossip Girl a New York"
+    }
+  ]
+}

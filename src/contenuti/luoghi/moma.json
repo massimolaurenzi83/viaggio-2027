@@ -1,0 +1,67 @@
+{
+  "slug": "moma",
+  "nome": "MoMA",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Midtown (53rd Street)",
+  "durata": "2 – 3 h",
+  "costo": "~30 $ adulti; gratis fino a 16 anni",
+  "descrizione": "Il Museum of Modern Art è il tempio dell'arte del Novecento: sei piani con Van Gogh, Picasso, Warhol, Dalí e Frida Kahlo, tutti a pochi passi gli uni dagli altri. Non serve vedere tutto: bastano due ore per i grandi capolavori e per la scultura del giardino.",
+  "curiosita": "Il museo aprì nel novembre 1929, appena nove giorni dopo il crollo della Borsa di Wall Street, ed è nato per iniziativa di tre signore appassionate d'arte.",
+  "daSapere": [
+    "\"Notte stellata\" di Van Gogh, il quadro più amato del museo, fu dipinta nel 1889 guardando dalla finestra del manicomio di Saint-Rémy, in Francia.",
+    "Il MoMA è stato uno dei primi grandi musei a dedicare spazio a fotografia, design, architettura e cinema, non solo a pittura e scultura.",
+    "Nel 2019 è stato riaperto dopo un grande ampliamento, con sale più grandi e opere di artisti donne e non occidentali accanto ai nomi classici.",
+    "Gli oggetti di design in collezione includono cose di tutti i giorni, come i primi emoji e il Rubik's Cube."
+  ],
+  "consigli": [
+    "Prenotate l'orario online: ad agosto la fila alla cassa può essere lunga, mentre l'aria condizionata dentro è un sollievo dopo il caldo.",
+    "Andate subito all'apertura, o il venerdì sera quando resta aperto più a lungo: i capolavori come la Notte stellata hanno meno folla.",
+    "Zaini grandi e borse ingombranti vanno al guardaroba: portate solo il necessario.",
+    "Al sesto e al quinto piano ci sono le opere più famose: iniziate dall'alto e scendete."
+  ],
+  "orari": "Tutti i giorni circa 10:30–17:30; il venerdì di solito fino a sera. Chiuso a Natale e Thanksgiving.",
+  "biglietti": {
+    "prezzo": "~30 $ adulti; ingresso gratuito fino a 16 anni (serve comunque il biglietto)",
+    "link": "https://www.moma.org/visit",
+    "note": "Prenotazione online consigliata. Verificate prezzi e orari prima di partire."
+  },
+  "posizione": {
+    "lat": 40.7614,
+    "lng": -73.9776
+  },
+  "mappa": "MoMA, 11 W 53rd St, New York",
+  "fuso": "America/New_York",
+  "aurora": "Qui vive la \"Notte stellata\" di Van Gogh, quella che hai visto sulle cover, nei meme e su mille felpe: dal vivo ha le pennellate in rilievo, e ti rendi conto che è piccola. Cerca anche le zuppe Campbell di Warhol e gli orologi che si sciolgono di Dalí. Sei sotto i 16 anni: entri gratis, e ti spetta una foto davanti al quadro come ricompensa.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/moma/1.webp",
+      "autore": "Vincent van Gogh",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg"
+    },
+    {
+      "file": "foto/moma/2.webp",
+      "autore": "ajay_suresh",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Museum_of_Modern_Art_(MoMA)_(51395759113).jpg"
+    },
+    {
+      "file": "foto/moma/3.webp",
+      "autore": "Henri Matisse",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Henri_Matisse,_1909,_La_danse_(I),_Museum_of_Modern_Art.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "BwchWvk5DmM",
+      "titolo": "Guida al MoMA in italiano"
+    },
+    {
+      "id": "iKhkApixPYA",
+      "titolo": "Vale la pena visitare il MoMA?"
+    }
+  ]
+}

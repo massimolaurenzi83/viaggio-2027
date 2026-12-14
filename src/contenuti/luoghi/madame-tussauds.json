@@ -1,0 +1,61 @@
+{
+  "slug": "madame-tussauds",
+  "nome": "Madame Tussauds",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Times Square (42nd Street)",
+  "durata": "1 h 30 – 2 h",
+  "costo": "~35–50 $ a testa, secondo data e tipo di biglietto",
+  "descrizione": "Il museo delle statue di cera di Times Square: attori, cantanti, sportivi e presidenti a grandezza naturale, con cui ci si può mettere in posa, abbracciare e fare mille foto senza fare la fila per l'autografo. Sono più sale a tema, quindi si gira come in una festa di VIP.",
+  "curiosita": "Marie Tussaud imparò l'arte della cera da un medico francese e, durante la Rivoluzione, modellò le maschere mortuarie di personaggi famosi: da lì nacque la sua carriera.",
+  "daSapere": [
+    "La sede di New York è in West 42nd Street, vicino a Times Square, e aprì nel 2000.",
+    "Le figure cambiano nel tempo: vengono aggiunte quelle dei personaggi del momento e tolte altre, quindi l'elenco dei VIP non è fisso.",
+    "Ogni statua è fatta a mano da un team di scultori e parrucchieri e richiede diversi mesi di lavoro.",
+    "Il nome viene da Marie Tussaud, nata in Francia nel 1761, che portò la sua collezione in Inghilterra e aprì a Londra."
+  ],
+  "consigli": [
+    "I biglietti online per data e ora costano meno e fanno saltare la coda: prenotate per la mattina presto.",
+    "Il museo è al chiuso con l'aria condizionata: è un'ottima tappa per le ore più calde del pomeriggio.",
+    "Chiedete ai bambini e ai ragazzi di scegliere le pose, che sono il bello della visita; non servono più di due ore.",
+    "Gli orari variano da stagione a stagione: controllate quelli del giorno prima di andare."
+  ],
+  "orari": "Di solito aperto tutti i giorni, circa dalle 10 alla sera; gli orari variano per giorno e stagione.",
+  "biglietti": {
+    "prezzo": "~35–50 $ adulti, a seconda di data, orario e tipo di biglietto",
+    "link": "https://www.madametussauds.com/new-york/",
+    "note": "Meglio online, con data e ora: costa meno che alla cassa."
+  },
+  "posizione": {
+    "lat": 40.7567,
+    "lng": -73.9887
+  },
+  "mappa": "Madame Tussauds New York, 234 W 42nd St",
+  "fuso": "America/New_York",
+  "aurora": "Ti metti in posa con il cantante o l'attore preferito, senza dover aspettare l'autografo. L'unico rischio è che lo faccia anche mamma. Per una foto da cinema: braccio sulla spalla, sguardo serio e zero smorfie.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/madame-tussauds/1.webp",
+      "autore": "ajay_suresh",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Madame_Tussauds_New_York_(51494328416).jpg"
+    },
+    {
+      "file": "foto/madame-tussauds/2.webp",
+      "autore": "Robert Parma",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:42nd_Street_in_New_York.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "i5PCyLoODcg",
+      "titolo": "Il tour a piedi del museo delle cere di New York"
+    },
+    {
+      "id": "CQ9knHW6LlY",
+      "titolo": "Come nascono le statue di cera di Madame Tussauds"
+    }
+  ]
+}

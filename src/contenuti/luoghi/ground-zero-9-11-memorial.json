@@ -1,0 +1,67 @@
+{
+  "slug": "ground-zero-9-11-memorial",
+  "nome": "Ground Zero e 9/11 Memorial",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Lower Manhattan (World Trade Center)",
+  "durata": "1 h per il memoriale; 3 h con il museo",
+  "costo": "Memoriale gratis; museo ~35 $ adulti",
+  "descrizione": "Dove sorgevano le Torri Gemelle ci sono oggi due vasche d'acqua con grandi cascate artificiali, sui bordi delle quali sono incisi i nomi delle vittime. Accanto, il museo sotterraneo racconta l'11 settembre 2001 con oggetti, fotografie e testimonianze: è una visita intensa e rispettosa, non un'attrazione.",
+  "curiosita": "Le due vasche del memoriale, chiamate \"Reflecting Absence\", occupano esattamente l'impronta delle due torri; sui parapetti sono incisi i nomi di 2.983 persone, vittime degli attacchi del 2001 e dell'attentato del 1993.",
+  "daSapere": [
+    "Accanto alle vasche c'è l'\"Albero Sopravvissuto\", un pero di Callery ritrovato ferito tra le macerie, curato e ripiantato: oggi fiorisce ogni primavera.",
+    "Il One World Trade Center, il grattacielo alto 1.776 piedi (541 metri), richiama con la sua altezza l'anno della Dichiarazione d'Indipendenza americana, il 1776.",
+    "Nel museo ci sono frammenti d'acciaio delle torri, un camion dei pompieri danneggiato e oggetti personali donati dalle famiglie.",
+    "Il memoriale all'aperto è di tutti: la gente viene qui a ricordare, quindi si cammina in silenzio."
+  ],
+  "consigli": [
+    "Il memoriale all'aperto è gratuito e basta una mezz'ora; il museo è più impegnativo e va prenotato online, scegliendo l'orario.",
+    "Il museo ha immagini e suoni forti: valutate se è adatto a Aurora e agli altri prima di entrare, e prevedete una pausa dopo.",
+    "Ad agosto il piazzale non ha ombra: acqua, cappello e scarpe comode.",
+    "Il museo di solito è chiuso il martedì: controllate il calendario prima di scegliere il giorno."
+  ],
+  "orari": "Memoriale: ogni giorno circa 8–20. Museo: di solito mercoledì–lunedì, circa 9–19, chiuso il martedì.",
+  "biglietti": {
+    "prezzo": "Memoriale gratis; museo ~35 $ adulti, meno per ragazzi e senior",
+    "link": "https://www.911memorial.org/visit",
+    "note": "Prenotate online l'orario del museo. Verificate prezzi, giorni di chiusura e ingressi gratuiti prima di partire."
+  },
+  "posizione": {
+    "lat": 40.7115,
+    "lng": -74.0134
+  },
+  "mappa": "National September 11 Memorial & Museum, 180 Greenwich St, New York",
+  "fuso": "America/New_York",
+  "aurora": "Questo non è un posto da selfie: è un posto dove si cammina in silenzio e si leggono i nomi. Ti servirà soprattutto per capire perché New York ne parla ancora così. Prendi qualche minuto per guardare le cascate, e poi guarda in su verso il One World Trade Center: il grattacielo più alto della città.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/ground-zero-9-11-memorial/1.webp",
+      "autore": "Ron Cogswell from Arlington, Virginia, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:World_Trade_Center_South_Tower_9_11_Memorial_Pool_--_New_York_(NY)_April_2016_(26575952521).jpg"
+    },
+    {
+      "file": "foto/ground-zero-9-11-memorial/2.webp",
+      "autore": "Paul Sableman",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:9-11_Memorial_and_Museum_(28815276064).jpg"
+    },
+    {
+      "file": "foto/ground-zero-9-11-memorial/3.webp",
+      "autore": "Cody escadron delta",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:The_Survivor_Tree_of_the_World_Trade_Center.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "hSwRT6sRNbI",
+      "titolo": "Guida al Memoriale dell'11 settembre, in italiano"
+    },
+    {
+      "id": "frpyHykQdJ4",
+      "titolo": "Il museo dell'11 settembre: i reperti delle Torri"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "central-park",
+  "nome": "Central Park (Friends)",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Centro di Manhattan",
+  "durata": "2 – 3 h",
+  "costo": "Gratis",
+  "descrizione": "Il grande polmone verde di Manhattan: 341 ettari di prati, laghetti, ponti e sentieri incastonati fra i grattacieli. Si noleggia una barca a remi, si cammina fino a Bethesda Terrace, si va a vedere il mosaico di Strawberry Fields. Ad agosto è il posto giusto per respirare.",
+  "curiosita": "Il parco è interamente artificiale: fu progettato a metà Ottocento da Frederick Law Olmsted e Calvert Vaux, che spostarono tonnellate di terra e piantarono molti alberi per sembrare un paesaggio naturale.",
+  "daSapere": [
+    "Friends non è stato girato qui: il Central Perk e la fontana dei titoli di testa sono in uno studio in California, e il caffè è finto. Central Park però appare spesso come sfondo di New York in tanti film.",
+    "Strawberry Fields è il giardino dedicato a John Lennon, con il mosaico \"Imagine\" vicino al punto in cui viveva, al Dakota Building.",
+    "Il Bow Bridge e la Bethesda Terrace con la sua fontana sono tra gli angoli più fotografati del parco.",
+    "Ogni anno il parco riceve decine di milioni di visitatori."
+  ],
+  "consigli": [
+    "Il parco è enorme: scegliete una zona (per esempio il tratto Bethesda Terrace, Bow Bridge e il laghetto) invece di cercare di vedere tutto.",
+    "Ad agosto fa caldo: andate di mattina o nel tardo pomeriggio, con acqua, cappello e crema solare.",
+    "Si può noleggiare una barca a remi al Loeb Boathouse o una bicicletta; i prezzi cambiano, controllate in loco.",
+    "Ci sono chioschi dentro il parco, ma conviene portare da casa acqua e uno spuntino."
+  ],
+  "posizione": {
+    "lat": 40.7829,
+    "lng": -73.9654
+  },
+  "mappa": "Bethesda Terrace, Central Park, New York",
+  "fuso": "America/New_York",
+  "aurora": "Piccola verità: la fontana di \"Friends\" non è qui, quindi niente scena iconica con le braccia in aria. In compenso Central Park è il parco di \"Mamma, ho riperso l'aereo - Mi sono smarrito a New York\": Kevin ci incontra la signora dei piccioni. Fai la foto sul Bow Bridge e fingi di essere in un film.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/central-park/1.webp",
+      "autore": "Julian Lupyan",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_and_Fountain,_Central_Park,_2025.jpg"
+    },
+    {
+      "file": "foto/central-park/2.webp",
+      "autore": "Ajay Suresh from New York, NY, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Central_Park_-_Loeb_Boathouse_(48377219127).jpg"
+    },
+    {
+      "file": "foto/central-park/3.webp",
+      "autore": "Neptuul",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Strawberry_Fields_in_the_Central_Park_with_The_Dakota_behind.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "Q3aHgtu2UOI",
+      "titolo": "Central Park d'estate visto dal drone"
+    }
+  ]
+}

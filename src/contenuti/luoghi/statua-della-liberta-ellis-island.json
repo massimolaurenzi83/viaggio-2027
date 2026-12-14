@@ -1,0 +1,67 @@
+{
+  "slug": "statua-della-liberta-ellis-island",
+  "nome": "Statua della Libertà ed Ellis Island",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "New York Harbor (traghetto da Battery Park)",
+  "durata": "4 – 5 h (mezza giornata)",
+  "costo": "~26 $ adulti (traghetto + due isole)",
+  "descrizione": "Un traghetto da Battery Park porta alle due isole simbolo dell'America: Liberty Island, con la Signora che alza la torcia, ed Ellis Island, dove sbarcarono milioni di emigranti. Dal ponte della barca si vede lo skyline di Manhattan da un punto di vista che non si trova altrove.",
+  "curiosita": "La Statua è un dono della Francia, inaugurato nel 1886: l'ossatura di ferro interna fu progettata da Gustave Eiffel, lo stesso della torre di Parigi.",
+  "daSapere": [
+    "A Ellis Island, dal 1892 al 1954, passarono circa dodici milioni di immigrati: oggi è un museo sull'emigrazione, dove si può cercare anche il nome di un antenato.",
+    "La statua è alta circa 93 metri dal suolo alla torcia, piedistallo compreso; la corona ha 25 finestre e sette raggi.",
+    "Il colore verde è dovuto al rame di cui è fatta, ossidato dall'aria: all'inizio era marrone lucido.",
+    "Sulla tavola che la Signora regge c'è la data della Dichiarazione d'Indipendenza, il 4 luglio 1776, in numeri romani."
+  ],
+  "consigli": [
+    "Prenotate online solo sul sito della compagnia ufficiale (Statue City Cruises): i venditori a Battery Park non sono affiliati.",
+    "Il primo traghetto del mattino è il migliore: meno folla e meno caldo. Ci sono controlli di sicurezza come in aeroporto, quindi arrivate con anticipo.",
+    "Salire sul piedistallo e, ancora di più, nella corona richiede una prenotazione fatta con molto anticipo (la corona spesso si esaurisce mesi prima).",
+    "Portate acqua, cappello e crema solare: sulle isole c'è poca ombra."
+  ],
+  "orari": "Il primo traghetto parte circa alle 8:30–9:00 da Battery Park; l'ultimo è nel pomeriggio. Orari variano per stagione.",
+  "biglietti": {
+    "prezzo": "~26 $ adulti, meno per ragazzi e senior (traghetto e accesso alle due isole); piedistallo e corona costano poco di più e vanno prenotati",
+    "link": "https://www.cityexperiences.com/new-york/city-cruises/statue/",
+    "note": "Unico operatore autorizzato: Statue City Cruises. Verificate prezzi, orari e disponibilità di piedistallo e corona."
+  },
+  "posizione": {
+    "lat": 40.6892,
+    "lng": -74.0445
+  },
+  "mappa": "Statue of Liberty, Liberty Island, New York",
+  "fuso": "America/New_York",
+  "aurora": "La Statua ha una piccola parte anche in \"Ghostbusters II\", dove viene animata e cammina per Manhattan: non succederà mentre ci sei, ma controlla comunque la torcia. Cerca il momento \"Titanic\" sul traghetto: ti metti in prua, il vento tra i capelli, la statua davanti... ottimo per un video. A Ellis Island invece dimentica la torcia: c'è un archivio dove puoi cercare se un parente è passato di lì.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/statua-della-liberta-ellis-island/1.webp",
+      "autore": "AskALotl",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"
+    },
+    {
+      "file": "foto/statua-della-liberta-ellis-island/2.webp",
+      "autore": "Epicgenius",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Liberty_Island_Jul_2019_27.jpg"
+    },
+    {
+      "file": "foto/statua-della-liberta-ellis-island/3.webp",
+      "autore": "Carol M. Highsmith",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Ellis_Island,_Jersey_City,_New_Jersey_LCCN2011635626_-_cropped_balance.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "B6VCB-xvjLs",
+      "titolo": "Come visitare la Statua della Libertà ed Ellis Island"
+    },
+    {
+      "id": "ryWQai7nRio",
+      "titolo": "Ellis Island: guida alla visita e ai traghetti"
+    }
+  ]
+}

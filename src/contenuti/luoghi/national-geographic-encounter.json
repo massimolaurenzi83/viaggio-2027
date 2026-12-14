@@ -1,0 +1,49 @@
+{
+  "slug": "national-geographic-encounter",
+  "nome": "National Geographic Encounter",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Times Square (44th Street)",
+  "durata": "Non visitabile (chiuso)",
+  "costo": "Non disponibile: l'attrazione risulta chiusa",
+  "descrizione": "\"National Geographic Encounter: Ocean Odyssey\" era una grande esperienza immersiva a Times Square, con schermi giganti, proiezioni e un fondale che simulava un'immersione nell'oceano. Attenzione: secondo le fonti consultate risulta chiusa e non più riaperta dopo il 2020, e il sito ufficiale indica che non è disponibile. Non contate quindi su questa tappa e teneteci un piano B.",
+  "curiosita": "Era pensata per far \"entrare\" i visitatori nell'oceano senza bagnarsi, usando soprattutto schermi enormi, proiezioni e suoni.",
+  "daSapere": [
+    "L'attrazione sorgeva in 226 West 44th Street, a due passi da Times Square, ed era realizzata con il marchio National Geographic.",
+    "Le fonti più recenti la danno come chiusa in modo permanente, ma non abbiamo trovato un annuncio ufficiale: per questo va ricontrollata prima di partire.",
+    "Per vedere l'oceano a New York restano alternative reali: la balena azzurra a grandezza naturale al Museo di Storia Naturale e l'Acquario di New York a Coney Island."
+  ],
+  "consigli": [
+    "Prima di mettere questa tappa nel programma, controllate il sito ufficiale natgeoencounter.com e cercate notizie recenti: oggi risulta non disponibile.",
+    "Come ripiego a Times Square, valutate Madame Tussauds o una passeggiata serale tra le insegne luminose.",
+    "Se vi interessa il tema oceano, il Museo di Storia Naturale (Upper West Side) ha una grande sala con la balena azzurra: è un'alternativa al chiuso e al fresco."
+  ],
+  "posizione": {
+    "lat": 40.758,
+    "lng": -73.9873
+  },
+  "mappa": "226 W 44th St, New York",
+  "fuso": "America/New_York",
+  "aurora": "Doveva essere la tappa \"immersiva\" con l'oceano sulle pareti, ma purtroppo risulta chiusa. Piano B: la balena azzurra a grandezza naturale del Museo di Storia Naturale, lo stesso museo che fa da ambientazione a \"Una notte al museo\". Il film è girato quasi tutto in studio, ma il museo è vero.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/national-geographic-encounter/1.webp",
+      "autore": "Terabass",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg"
+    },
+    {
+      "file": "foto/national-geographic-encounter/2.webp",
+      "autore": "chensiyuan",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:1_times_square_night_2013.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "fEy1lhM8KCY",
+      "titolo": "Com'era Ocean Odyssey a Times Square"
+    }
+  ]
+}

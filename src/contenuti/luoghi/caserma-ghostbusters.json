@@ -1,0 +1,55 @@
+{
+  "slug": "caserma-ghostbusters",
+  "nome": "Caserma dei Ghostbusters",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Tribeca",
+  "durata": "15 – 30 min",
+  "costo": "Gratis",
+  "descrizione": "È la vera caserma dei pompieri \"Hook & Ladder 8\", a Tribeca, che nel film del 1984 fa da quartier generale dei Ghostbusters. Si ammira solo da fuori: è una caserma in servizio, quindi si scatta la foto dal marciapiede e si lascia libera l'entrata.",
+  "curiosita": "Nel film del 1984 solo l'esterno è quello di New York: gli interni furono girati in una caserma di Los Angeles.",
+  "daSapere": [
+    "L'edificio è in North Moore Street e risale ai primi del Novecento: è ancora oggi la sede del reparto Ladder 8 dei vigili del fuoco di New York.",
+    "Anche nel film del 2024 \"Ghostbusters - Minaccia glaciale\" la caserma torna come base della squadra.",
+    "Il film originale, \"Ghostbusters - Acchiappafantasmi\", è uscito nel 1984 e ha fatto di questa caserma una meta di fan da tutto il mondo.",
+    "La caserma è a pochi minuti dal Ground Zero: le due tappe si fanno insieme."
+  ],
+  "consigli": [
+    "Si vede solo da fuori: non entrate e non bloccate l'ingresso dei mezzi, che possono uscire da un momento all'altro.",
+    "Ci vogliono pochi minuti: unitela al giro di Tribeca o del Memoriale dell'11 settembre.",
+    "Ad agosto andate la mattina, quando la strada è più tranquilla, e portate acqua.",
+    "Il quartiere di Tribeca è tranquillo e ha locali dove fermarsi a bere qualcosa di fresco dopo la foto."
+  ],
+  "posizione": {
+    "lat": 40.7195,
+    "lng": -74.0074
+  },
+  "mappa": "Hook & Ladder Company 8, 14 N Moore St, New York",
+  "fuso": "America/New_York",
+  "aurora": "Chi chiamerai? Qui puoi farti una foto davanti alla caserma con la sigla di Ray Parker Jr. in testa: la scena più famosa del film inizia da qui. Ricorda però che è una caserma vera, con pompieri veri: se senti la sirena, non sono fantasmi.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/caserma-ghostbusters/1.webp",
+      "autore": "Daniel SCHNERF",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ghostbusters_Firehouse_2_(2007).jpg"
+    },
+    {
+      "file": "foto/caserma-ghostbusters/2.webp",
+      "autore": "Rob T Firefly",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Harold_Ramis_memorial.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "r6HQY0406Eo",
+      "titolo": "Cosa sapere sulla caserma Ladder 8, il quartier generale dei Ghostbusters"
+    },
+    {
+      "id": "qZjZWYr6G8s",
+      "titolo": "La caserma dei Ghostbusters a Tribeca"
+    }
+  ]
+}

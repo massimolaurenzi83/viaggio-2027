@@ -1,0 +1,69 @@
+{
+  "slug": "broadway",
+  "nome": "Broadway (spettacolo)",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Theater District (Times Square)",
+  "durata": "2 h 30 – 3 h a spettacolo",
+  "costo": "~60–250 $ a testa, secondo lo spettacolo e il posto",
+  "descrizione": "Una serata in uno dei quaranta teatri di Broadway: musical o commedie con orchestra dal vivo, scenografie enormi e attori che cantano senza microfono nascosto... o quasi. Più che un luogo è una scelta: quale spettacolo, e come comprare i biglietti senza spendere una fortuna.",
+  "curiosita": "Broadway è soprannominata \"Great White Way\", la grande via bianca: il nome viene dalle luci elettriche che all'inizio del Novecento la illuminavano, molto prima delle altre strade. Non esiste un vero dress code: in sala si vede di tutto, dall'abito elegante alla felpa.",
+  "daSapere": [
+    "I teatri veri e propri di Broadway sono circa quaranta, quasi tutti nel quartiere dei teatri, attorno a Times Square, tra la 41ª e la 54ª strada.",
+    "Il lunedì la maggior parte degli spettacoli riposa; il mercoledì, il sabato e la domenica ci sono spesso anche le repliche del pomeriggio.",
+    "Il cartellone cambia di continuo: spettacoli che oggi sono ovunque possono chiudere, e nuovi titoli debuttano ogni stagione.",
+    "I teatri di Broadway sono vecchi e a volte stretti: i posti hanno poco spazio per le gambe e il condizionatore è forte."
+  ],
+  "consigli": [
+    "Per scegliere: decidete prima il tipo (musical famoso, commedia, qualcosa di nuovo), poi guardate cosa c'è in programma ad agosto 2027: non possiamo promettere nessun titolo.",
+    "Al botteghino TKTS di Times Square, i biglietti scontati dello stesso giorno arrivano fino al 50%: arrivate presto, c'è fila, oppure usate l'app ufficiale TKTS.",
+    "Molti spettacoli hanno lotterie online e \"rush\" a prezzo basso (nei siti dei produttori o nelle app dei biglietti): iscrivetevi a quelle del titolo che vi interessa.",
+    "Comprate solo dal sito ufficiale del teatro, da TKTS o da rivenditori noti: evitate chi vende biglietti per strada."
+  ],
+  "orari": "Serale di solito alle 19 o alle 20; repliche pomeridiane il mercoledì, sabato e domenica. Il lunedì spesso riposo. Controllare il calendario del singolo spettacolo.",
+  "biglietti": {
+    "prezzo": "~60–250 $ a testa; il TKTS offre sconti fino a circa il 50% per lo stesso giorno",
+    "link": "https://www.tdf.org/tkts",
+    "note": "Cartellone, orari e lotterie cambiano continuamente: verificare i titoli in programma ad agosto 2027."
+  },
+  "posizione": {
+    "lat": 40.7573,
+    "lng": -73.9858
+  },
+  "mappa": "TKTS Times Square, Father Duffy Square, New York",
+  "fuso": "America/New_York",
+  "aurora": "Qui il musical non è un video su YouTube: succede davanti a te, in inglese e in diretta, quindi è anche un'ottima palestra di ascolto per il liceo linguistico. Guarda cosa c'è in programma e scegli un titolo che conosci già dalle canzoni sui social: se sai i testi a memoria, ti godrai tutto il doppio. Il telefono in tasca, però: i teatri di Broadway sono severi sulle riprese.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/broadway/1.webp",
+      "autore": "Hisland7",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:TKTS_Times_Square.JPG"
+    },
+    {
+      "file": "foto/broadway/2.webp",
+      "autore": "Peter K Burian",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Times_Square,_Broadway,_May_2016.jpg"
+    },
+    {
+      "file": "foto/broadway/3.webp",
+      "autore": "Ajay Suresh from New York, NY, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Time_Square_-_TKTS_Stand_(48193461362).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "5iiWdComhGM",
+      "titolo": "Broadway con poco budget: come vedere uno spettacolo"
+    },
+    {
+      "id": "YPxVhSHEquc",
+      "titolo": "Spettacoli di Broadway a metà prezzo (TKTS)"
+    }
+  ]
+}

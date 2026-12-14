@@ -1,0 +1,55 @@
+{
+  "slug": "wall-street-toro",
+  "nome": "Wall Street e il Toro",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Financial District",
+  "durata": "45 min – 1 h",
+  "costo": "Gratis",
+  "descrizione": "Il cuore finanziario del mondo è una strada stretta e ombrosa tra grattacieli e la facciata a colonne della Borsa di New York. Poco lontano, a Bowling Green, c'è il Toro di bronzo che carica a testa bassa: il simbolo di Wall Street e la statua più fotografata del quartiere.",
+  "curiosita": "Il Toro non doveva stare lì: lo scultore Arturo Di Modica lo piazzò di nascosto davanti alla Borsa nella notte del 15 dicembre 1989, a sue spese; il Comune lo fece spostare, ma la gente lo volle e oggi sta a Bowling Green.",
+  "daSapere": [
+    "La statua di bronzo pesa circa 3.200 chilogrammi: il toro simboleggia i mercati in crescita e l'ottimismo.",
+    "Nel 2017 la \"Fearless Girl\", una bambina in bronzo con le mani sui fianchi, fu messa di fronte al toro; oggi sta davanti alla Borsa.",
+    "Wall Street prende il nome da un muro di legno costruito dagli olandesi nel Seicento, quando New York si chiamava Nuova Amsterdam.",
+    "Davanti a Federal Hall c'è la statua di George Washington: lì giurò come primo presidente degli Stati Uniti, nel 1789."
+  ],
+  "consigli": [
+    "Andate al mattino presto o sul tardi: al Toro, a metà giornata, c'è una fila per la foto.",
+    "Si può fotografare la Borsa da fuori, ma l'interno non è aperto alla visita normale.",
+    "Dopo il Toro, a piedi, il Memoriale dell'11 settembre è a circa 15 minuti: le due tappe stanno bene insieme.",
+    "Il caldo di agosto qui si sente: le vie strette fanno ombra, ma portate acqua."
+  ],
+  "posizione": {
+    "lat": 40.7056,
+    "lng": -74.0134
+  },
+  "mappa": "Charging Bull, Bowling Green, New York",
+  "fuso": "America/New_York",
+  "aurora": "Il Toro è la tappa da foto per eccellenza: tutti toccano il muso o le corna per portare fortuna, e la fila è di quelli che aspettano. Il suo piccolo \"rivale\" è la Fearless Girl, la bambina con le mani sui fianchi, che sta davanti alla Borsa: è lei, secondo me, l'immagine più bella di tutto il quartiere.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/wall-street-toro/1.webp",
+      "autore": "Ajay Suresh",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Wall_Street_(55314253740).jpg"
+    },
+    {
+      "file": "foto/wall-street-toro/2.webp",
+      "autore": "Epicgenius",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bowling_Green_NYC_Feb_2020_13.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "0l6feC0eiNU",
+      "titolo": "Il toro di Wall Street: storia e consigli"
+    },
+    {
+      "id": "WYSfQqmlIU8",
+      "titolo": "La storia del Toro di Wall Street (CGTN)"
+    }
+  ]
+}
