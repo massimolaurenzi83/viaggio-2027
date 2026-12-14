@@ -58,9 +58,15 @@ describe('Invito', () => {
   it('nel browser interno di WhatsApp chiede di aprire Safari o Chrome e non accede', async () => {
     ambiente.mockReturnValue({ os: 'android', installata: false, browserInterno: true })
     apri()
-    expect(await screen.findByText(/Apri questo link in Safari o Chrome/)).toBeInTheDocument()
+    expect(await screen.findByText(/Apri questo link in Chrome/)).toBeInTheDocument()
     expect(screen.getByText('K7M2-QX9P')).toBeInTheDocument()
     expect(accedi).not.toHaveBeenCalled()
+  })
+
+  it("nel browser interno su iPhone chiede Safari, l'unico che installa l'app", async () => {
+    ambiente.mockReturnValue({ os: 'ios', installata: false, browserInterno: true })
+    apri()
+    expect(await screen.findByText(/Apri questo link in Safari/)).toBeInTheDocument()
   })
 
   it('ErroreCodice mostra che il link non è valido', async () => {

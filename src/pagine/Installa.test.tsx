@@ -27,6 +27,20 @@ describe('Installa', () => {
     expect(screen.getByText('K7M2-QX9P')).toBeInTheDocument()
   })
 
+  it('in Safari ricorda di lasciare attivo "Apri come app web"', () => {
+    ambiente.mockReturnValue({ os: 'ios', installata: false, browserInterno: false, altroBrowserIos: false })
+    apri()
+    expect(screen.getByText(/Apri come app web/)).toBeInTheDocument()
+  })
+
+  it('in Chrome su iPhone chiede di aprire il link in Safari', () => {
+    ambiente.mockReturnValue({ os: 'ios', installata: false, browserInterno: false, altroBrowserIos: true })
+    apri()
+    expect(screen.getByText(/solo da Safari/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Copia link/ })).toBeInTheDocument()
+    expect(screen.queryByText(/Tocca Condividi/)).not.toBeInTheDocument()
+  })
+
   it("nell'app già installata (avviata su questa pagina) va all'avvio", () => {
     ambiente.mockReturnValue({ os: 'ios', installata: true, browserInterno: false })
     apri()

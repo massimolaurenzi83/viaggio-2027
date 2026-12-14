@@ -10,7 +10,7 @@ import Pulsante from '../componenti/Pulsante'
 
 const PASSI_IPHONE = [
   { Icona: Share, testo: 'Tocca Condividi in basso in Safari' },
-  { Icona: SquarePlus, testo: 'Scegli "Aggiungi alla schermata Home"' },
+  { Icona: SquarePlus, testo: 'Scegli "Aggiungi alla schermata Home" e lascia attivo "Apri come app web"' },
   { Icona: Smartphone, testo: "Apri l'app dall'icona e inserisci il codice" },
 ]
 
@@ -61,7 +61,24 @@ export default function Installa() {
         <Passi passi={PASSI_ANDROID} />
       ))}
 
-      {ambiente.os === 'ios' && (
+      {ambiente.os === 'ios' && ambiente.altroBrowserIos && (
+        <>
+          <p className="mt-8 text-lg">
+            Su iPhone l'app si installa solo da Safari: da questo browser diventerebbe un semplice collegamento.
+            Copia il link e aprilo in Safari.
+          </p>
+          <Pulsante
+            className="mt-6"
+            onClick={() => navigator.clipboard?.writeText(
+              `${location.origin}${location.pathname}${codice ? `#/invito/${codice}` : ''}`,
+            )}
+          >
+            <Copy size={18} aria-hidden /> Copia link
+          </Pulsante>
+        </>
+      )}
+
+      {ambiente.os === 'ios' && !ambiente.altroBrowserIos && (
         <>
           <Passi passi={PASSI_IPHONE} />
           {codice ? (

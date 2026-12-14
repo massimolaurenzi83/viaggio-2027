@@ -38,7 +38,9 @@ export default function Invito() {
     return (
       <Pagina>
         <TitoloGradiente className="text-5xl">Quasi pronti</TitoloGradiente>
-        <p className="mt-6 text-lg">Apri questo link in Safari o Chrome: dal menu in alto scegli "Apri nel browser".</p>
+        <p className="mt-6 text-lg">
+          Apri questo link in {ambiente.os === 'ios' ? 'Safari' : 'Chrome'}: dal menu in alto scegli "Apri nel browser".
+        </p>
         <p className="mt-8 text-xs uppercase tracking-[0.2em] text-white/60">Il tuo codice</p>
         <p className="font-titolo text-5xl tracking-wider">{formattaCodice(codice)}</p>
         <Pulsante className="mt-8" onClick={() => navigator.clipboard?.writeText(window.location.href)}>
