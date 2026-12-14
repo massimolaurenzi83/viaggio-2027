@@ -1,0 +1,62 @@
+{
+  "slug": "rockefeller-center",
+  "nome": "Rockefeller Center",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Midtown (tra la 48ª e la 51ª strada)",
+  "durata": "1 h – 1 h 30",
+  "costo": "ingresso libero",
+  "descrizione": "Un complesso di grattacieli Art Déco con una piazza centrale, i giardini del Channel Gardens, la statua dorata di Prometeo e negozi, studi televisivi e il Radio City Music Hall. D'inverno qui c'è l'albero di Natale più famoso del mondo; d'estate è una piazza elegante e un po' più tranquilla.",
+  "curiosita": "La tradizione dell'albero di Natale nacque nel 1931: gli operai del cantiere, in piena Grande Depressione, ne misero uno piccolo tra le baracche e lo decorarono con decorazioni semplici.",
+  "daSapere": [
+    "Fu costruito negli anni Trenta, in piena Grande Depressione, e diede lavoro a decine di migliaia di persone.",
+    "Il complesso comprende diciannove edifici e nel 1987 è stato dichiarato monumento storico nazionale.",
+    "Il Radio City Music Hall, al suo interno, è uno dei teatri più grandi del mondo e ospita anche concerti e spettacoli.",
+    "Il Rockefeller Center è il quartier generale della NBC, la rete televisiva americana."
+  ],
+  "consigli": [
+    "Sotto la piazza c'è un livello commerciale con negozi e bar con aria condizionata: ottimo rifugio dal caldo di agosto.",
+    "Non perdete il negozio Nintendo e il LEGO Store sulla Quinta Strada, a due passi.",
+    "Passate dal Channel Gardens, il vialetto fiorito che porta alla piazza: è il punto migliore per la foto con la statua d'oro.",
+    "Visitatelo di giorno e, se potete, un secondo giro la sera, quando i palazzi si illuminano."
+  ],
+  "orari": "Piazza e strade sempre accessibili; negozi di solito circa 10–20",
+  "posizione": {
+    "lat": 40.7587,
+    "lng": -73.9787
+  },
+  "mappa": "Rockefeller Center, 45 Rockefeller Plaza, New York",
+  "fuso": "America/New_York",
+  "aurora": "Il grande albero di Natale è quello di \"Mamma, ho perso l'aereo 2 – Mi sono smarrito a New York\", dove Kevin lo incontra proprio qui. Se ti piacciono i videogiochi, il negozio Nintendo è una tappa obbligata, con peluche e gadget di Mario e Zelda. E in uno di questi palazzi si registra \"Saturday Night Live\".",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/rockefeller-center/1.webp",
+      "autore": "Kidfly182",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:30_Rockefeller_Center_August_2024.jpg"
+    },
+    {
+      "file": "foto/rockefeller-center/2.webp",
+      "autore": "Axel Tschentscher",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Rockefeller_Center_Maison_Francaise_Janniot_Sculpture_2021-05-13_17-27.jpg"
+    },
+    {
+      "file": "foto/rockefeller-center/3.webp",
+      "autore": "David Shankbone",
+      "licenza": "CC BY-SA 2.5",
+      "fonte": "https://commons.wikimedia.org/wiki/File:BirdsEyeRockPlazaNYC.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "tHB7SRK8_L4",
+      "titolo": "Il Rockefeller Center spiegato (Architectural Digest)"
+    },
+    {
+      "id": "O4UZTJt6XxA",
+      "titolo": "Preparare il Rockefeller Center al Natale (Condé Nast Traveler)"
+    }
+  ]
+}

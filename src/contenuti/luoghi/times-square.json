@@ -1,0 +1,62 @@
+{
+  "slug": "times-square",
+  "nome": "Times Square",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Midtown (tra la 42ª e la 47ª strada)",
+  "durata": "1 h – 1 h 30",
+  "costo": "gratis",
+  "descrizione": "Il cuore luminoso di New York: schermi giganti, insegne al neon, teatri di Broadway e una folla da tutto il mondo a qualsiasi ora. Di notte è più luminosa che di giorno: non è un posto tranquillo, ma è impossibile non restare a bocca aperta.",
+  "curiosita": "Fino al 1904 la zona si chiamava Longacre Square: prese il nome attuale quando il giornale New York Times trasferì qui la sua sede.",
+  "daSapere": [
+    "La palla di cristallo di Capodanno scende da One Times Square, il palazzo del vecchio New York Times, dal 1907.",
+    "Dal 2009 diversi tratti di Broadway qui sono stati chiusi alle auto e trasformati in piazze pedonali con sedie e tavolini.",
+    "Sotto le grandi scalinate rosse di Duffy Square c'è il TKTS, la biglietteria dei biglietti scontati per i musical dello stesso giorno.",
+    "Gli schermi pubblicitari sono tra i più costosi del mondo: molte aziende pagano cifre enormi per apparirvi."
+  ],
+  "consigli": [
+    "Venite di sera, dopo il tramonto: la piazza è molto più bella con le luci, e fa meno caldo che a mezzogiorno.",
+    "Fate attenzione ai personaggi in costume (supereroi, Elmo): fanno foto e poi chiedono una mancia; se non volete, dite un cortese \"no, grazie\" e proseguite.",
+    "Tenete borse e telefoni ben chiusi: tra la folla i borseggiatori ci provano.",
+    "Se avete caldo o fame, entrate nei negozi giganti come M&M's World o Hershey's: sono fresche, colorate e un'ottima pausa."
+  ],
+  "orari": "Sempre accessibile, 24 ore su 24; i negozi di solito fino alle 22–23",
+  "posizione": {
+    "lat": 40.758,
+    "lng": -73.9855
+  },
+  "mappa": "Times Square, Manhattan, New York",
+  "fuso": "America/New_York",
+  "aurora": "Qui ogni schermo ti dice di comprare qualcosa: sopravvivi con una sola regola, mai fermarti in mezzo alla strada a fare il video. Prima tappa consigliata: M&M's World, più piani di cioccolatini con gadget da portare a casa. E se sali sulle scale rosse al tramonto, hai la posizione migliore per guardare tutto dall'alto e fare foto senza finire sul marciapiede.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/times-square/1.webp",
+      "autore": "Terabass",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg"
+    },
+    {
+      "file": "foto/times-square/2.webp",
+      "autore": "Francisco Diez from New Jersey, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Times_Square,_New_York_City_(HDR).jpg"
+    },
+    {
+      "file": "foto/times-square/3.webp",
+      "autore": "chensiyuan",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:1_times_square_night_2013.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "MODmEMm1Ql8",
+      "titolo": "Times Square in 4K"
+    },
+    {
+      "id": "yVlPbrImf6U",
+      "titolo": "Passeggiata a Times Square di mattina (4K)"
+    }
+  ]
+}

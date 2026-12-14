@@ -1,0 +1,64 @@
+{
+  "slug": "messa-gospel-harlem",
+  "nome": "Messa gospel ad Harlem",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Harlem",
+  "durata": "2 – 3 h",
+  "costo": "offerta libera (~10–20 $ a testa); con tour organizzato ~50–70 $",
+  "descrizione": "La domenica mattina le chiese storiche di Harlem si riempiono di cori, mani che battono e voci che fanno vibrare le panche. Non è uno spettacolo ma una vera funzione religiosa: i visitatori sono accolti, purché vengano con rispetto e con la voglia di cantare e battere le mani.",
+  "curiosita": "L'Abyssinian Baptist Church, fondata nel 1808, è una delle chiese afroamericane più antiche e influenti degli Stati Uniti, e per decenni è stata il cuore della vita civile di Harlem.",
+  "daSapere": [
+    "Il gospel nasce dai canti delle comunità afroamericane del Sud e si è sviluppato nelle chiese: da lì sono passati blues, soul e gran parte della musica pop di oggi.",
+    "Harlem, negli anni Venti, fu la capitale della Harlem Renaissance, un grande fiorire di musica, letteratura e arte afroamericane.",
+    "Molte chiese storiche ricevono ogni domenica centinaia di turisti e per questo hanno regole precise: alcune fanno entrare i visitatori solo in una parte della sala o solo su prenotazione.",
+    "Per molti fedeli è un momento di preghiera e di comunità: si va per ascoltare e partecipare, non per fare video a raffica."
+  ],
+  "consigli": [
+    "Informatevi prima su una chiesa precisa e sui suoi orari: le regole per i visitatori cambiano e alcune chiese chiedono di arrivare molto presto per trovare posto.",
+    "Vestitevi in modo ordinato (spalle e ginocchia coperte): anche in agosto, ricordate che è un luogo di culto. Dentro c'è l'aria condizionata ma in fila fuori fa caldo.",
+    "Silenziate i telefoni e fate foto o video solo se è permesso: in molte chiese è vietato durante la funzione.",
+    "Lasciate un'offerta libera nel cestino: è il modo normale di ringraziare. In alternativa ci sono tour organizzati con messa, un po' più cari ma con posto assicurato."
+  ],
+  "orari": "Funzioni la domenica mattina, di solito tra le 9 e le 11; ad agosto alcune chiese riducono gli orari o chiudono ai visitatori",
+  "posizione": {
+    "lat": 40.8177,
+    "lng": -73.9427
+  },
+  "mappa": "Abyssinian Baptist Church, 132 W 138th St, New York",
+  "fuso": "America/New_York",
+  "aurora": "Se hai visto \"Sister Act\" sai già che un coro può far tremare i muri: qui è la versione vera, senza copione. Preparati a battere le mani a tempo (o almeno a provarci), e a scoprire che un'ora di canto dal vivo fa più effetto di qualsiasi playlist. Il telefono resta in tasca: stavolta vale la regola \"si vive e si ascolta\".",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/messa-gospel-harlem/1.webp",
+      "autore": "DennisInAmsterdam",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Abyssinian_Baptist_Church_Harlem1.jpg"
+    },
+    {
+      "file": "foto/messa-gospel-harlem/2.webp",
+      "autore": "Ann Larie Valentine from San Francisco, CA, USA",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Dartmouth_Gospel_Choir_at_the_Gospel_Brunch_(3232282945).jpg"
+    },
+    {
+      "file": "foto/messa-gospel-harlem/3.webp",
+      "autore": "Beyond My Ken",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Abyssinian_Baptist_Church_132_West_138th_Street.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "CJTCI-umXyU",
+      "titolo": "Il tour di Harlem con messa gospel"
+    },
+    {
+      "id": "sNCvQ3ihtvk",
+      "titolo": "Il gospel in chiesa a Harlem (servizio TV)"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "chinatown-little-italy",
+  "nome": "Chinatown e Little Italy",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Lower Manhattan (Canal Street e Mulberry Street)",
+  "durata": "2 – 3 h",
+  "costo": "ingresso libero; ~15–25 $ a testa per mangiare",
+  "descrizione": "Due quartieri a pochi isolati di distanza, due mondi: a Chinatown insegne rosse, banchi di frutta, ristorantini di ravioli e negozi di tè; a Little Italy le tovaglie a quadretti, i caffè con i tavolini sul marciapiede e i cannoli. Si passa da Pechino a Napoli in dieci minuti a piedi.",
+  "curiosita": "Little Italy oggi è piccolissima, poche strade attorno a Mulberry Street, perché il quartiere è stato assorbito nel tempo da Chinatown, che invece è una delle più grandi comunità cinesi dell'emisfero occidentale.",
+  "daSapere": [
+    "Little Italy nacque a fine Ottocento con l'arrivo di centinaia di migliaia di immigrati italiani, in gran parte dal Sud, che aprirono qui negozi, chiese e botteghe.",
+    "Chinatown cominciò a formarsi intorno al 1870 attorno a Mott Street, la sua strada più storica.",
+    "Il quartiere è pieno di cibo di strada, mercatini e negozi dove si trova di tutto, dal tè ai gadget: confrontate i prezzi dei souvenir prima di comprare.",
+    "A settembre si tiene la Festa di San Gennaro a Little Italy, una delle feste di strada più antiche della città."
+  ],
+  "consigli": [
+    "Visitate al mattino o a metà pomeriggio: a mezzogiorno il caldo di agosto sulle strade strette e affollate è pesante.",
+    "Fate una dolce pausa a Little Italy dopo il pranzo cinese: un cannolo o un gelato sono il modo giusto di chiudere la passeggiata.",
+    "Molti locali storici di Chinatown accettano solo contanti: portate un po' di dollari.",
+    "Tenete d'occhio zaini e borse nella folla, come in ogni luogo molto affollato, e fate attenzione ai banchi che vendono merce contraffatta."
+  ],
+  "posizione": {
+    "lat": 40.716,
+    "lng": -73.9975
+  },
+  "mappa": "Mott Street e Canal Street, Chinatown, New York",
+  "fuso": "America/New_York",
+  "aurora": "Qui puoi fare la \"doppia colazione\": bubble tea a Chinatown e un cannolo a Little Italy, e poi dire che era per \"conoscere le culture\". A Little Italy hanno girato scene de \"Il Padrino\", un film da vedere quando sarai più grande, ma la strada la riconoscerai comunque. Per i social: lanterne rosse, insegne al neon e dolci colorati sono lo sfondo ideale.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/chinatown-little-italy/1.webp",
+      "autore": "Detroit Publishing Co. , publisher",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mulberry_Street_NYC_c1900_LOC_3g04637u_edit.jpg"
+    },
+    {
+      "file": "foto/chinatown-little-italy/2.webp",
+      "autore": "Frank Schulenburg",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Little_Italy,_New_York-L1002082.jpg"
+    },
+    {
+      "file": "foto/chinatown-little-italy/3.webp",
+      "autore": "Famartin",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:2024-05-20_13_32_04_View_west_along_East_Broadway_from_the_Manhattan_Bridge_in_Manhattan,_New_York_City,_New_York.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "8hOhlRAxUT8",
+      "titolo": "Chinatown e Little Italy: due mondi, una città"
+    },
+    {
+      "id": "Ix-YZLHHV6k",
+      "titolo": "Passeggiata a Chinatown e Little Italy (4K)"
+    }
+  ]
+}

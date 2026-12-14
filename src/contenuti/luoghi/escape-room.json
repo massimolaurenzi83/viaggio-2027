@@ -1,0 +1,59 @@
+{
+  "slug": "escape-room",
+  "nome": "Escape room",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Midtown West (Mission Escape Games)",
+  "durata": "1 h di gioco (1 h 30 con arrivo e foto)",
+  "costo": "~40–50 $ a testa (circa, varia con il giorno e il numero di giocatori)",
+  "descrizione": "Un'ora chiusi in una stanza a tema, con cinque persone, per risolvere enigmi e uscire prima che scada il tempo. Mission Escape Games è una delle escape room più note di New York, con più stanze tra cui una rapina in banca (\"Ultimate Bank Heist\"): ottimo per una serata a squadre dopo la giornata di giri.",
+  "curiosita": "Il formato nacque in Giappone nel 2007, a Kyoto, come \"gioco di fuga dal vivo\" ispirato ai videogiochi, e da lì si diffuse in tutto il mondo.",
+  "daSapere": [
+    "Gli indizi sono quasi sempre scritti in inglese semplice e spesso basta ragionare insieme: non serve essere perfetti nella lingua.",
+    "Un animatore segue il gioco e, se serve, dà indizi extra via radio o schermo.",
+    "I gruppi sono formati da privati: se prenotate per cinque, di solito siete soli nella stanza.",
+    "Le stanze hanno livelli di difficoltà diversi: conviene scegliere quella adatta alla vostra esperienza, non per forza la più difficile."
+  ],
+  "consigli": [
+    "Prenotate online con anticipo, specie per sera o weekend, e scegliete una stanza per cinque persone.",
+    "Arrivate 15 minuti prima: c'è una breve spiegazione delle regole.",
+    "Dividetevi i compiti: chi legge gli indizi, chi cerca, chi tiene il filo; Aurora è perfetta per l'inglese.",
+    "Dentro fa fresco e si sta fermi, ma portate comunque scarpe comode e niente borse ingombranti."
+  ],
+  "orari": "Tutti i giorni, a turni orari da prenotare online (di solito da tarda mattinata a sera)",
+  "biglietti": {
+    "prezzo": "~40–50 $ a testa, in base al giorno e al numero di giocatori",
+    "link": "https://missionescapegames.com/",
+    "note": "Prenotazione online obbligatoria con orario fisso. Verificare indirizzo, stanze disponibili e prezzi."
+  },
+  "posizione": {
+    "lat": 40.7517,
+    "lng": -73.9935
+  },
+  "mappa": "Mission Escape Games, New York",
+  "fuso": "America/New_York",
+  "aurora": "Questa è la tua occasione: gli indizi sono in inglese e tu sei la traduttrice ufficiale, quindi la squadra dipende da te. L'unico esame dove copiare dai compagni è incoraggiato e dove gli errori si risolvono ridendo. Se sei brava negli enigmi dei videogiochi, qui vince chi ragiona in squadra.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/escape-room/1.webp",
+      "autore": "Dumas1897",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Escaperoom.jpg"
+    },
+    {
+      "file": "foto/escape-room/2.webp",
+      "autore": "SparkFun Electronics from Boulder, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Conundrum_Escape_Room.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "Vm9LpSralZA",
+      "titolo": "Recensione della stanza \"Ultimate Bank Heist\""
+    }
+  ]
+}

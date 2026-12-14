@@ -1,0 +1,67 @@
+{
+  "slug": "top-of-the-rock",
+  "nome": "Top of the Rock",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Midtown (Rockefeller Center)",
+  "durata": "1 h 30 – 2 h",
+  "costo": "da ~45 $ a testa",
+  "descrizione": "La terrazza panoramica del 30 Rockefeller Plaza, tra il 67° e il 70° piano: tre livelli, di cui due all'aperto, con una vista a 360 gradi su Manhattan. Da qui si vede l'Empire State Building e Central Park come un tappeto verde: molti la preferiscono proprio per questo.",
+  "curiosita": "La famosa foto \"Lunch atop a Skyscraper\", con undici operai seduti su una trave a centinaia di metri da terra, fu scattata nel 1932 durante la costruzione di questo stesso grattacielo.",
+  "daSapere": [
+    "Il grattacielo, oggi chiamato 30 Rockefeller Plaza, fu inaugurato nel 1933 ed è in stile Art Déco.",
+    "La terrazza fu progettata ispirandosi ai ponti dei grandi transatlantici, per questo ha la forma di una nave.",
+    "Dopo anni di chiusura la terrazza fu riaperta al pubblico nel 2005, completamente restaurata.",
+    "Il palazzo ospita gli studi NBC, da dove vanno in onda programmi come Saturday Night Live."
+  ],
+  "consigli": [
+    "Da qui l'Empire State Building si vede, e proprio per questo tanti la preferiscono all'Empire State stesso: scegliete in base a quale vista volete in foto.",
+    "Prenotate online l'orario: nell'ora del tramonto i posti finiscono prima e il biglietto può costare di più.",
+    "Il vento in quota può essere forte anche in estate: portate una felpa leggera e, se avete occhiali da sole, anche un elastico.",
+    "L'ingresso è dentro il Rockefeller Center, con aria condizionata nella coda: la parte più fresca della giornata."
+  ],
+  "orari": "Tutti i giorni, circa dalle 9 a mezzanotte (ultimo ingresso poco prima della chiusura)",
+  "biglietti": {
+    "prezzo": "~45 $ adulti (il biglietto all'ora del tramonto o dell'alba costa di più)",
+    "link": "https://www.rockefellercenter.com/attractions/top-of-the-rock-observation-deck/",
+    "note": "Compreso in alcuni pass turistici (CityPASS, Go City). Prenotare un orario."
+  },
+  "posizione": {
+    "lat": 40.7593,
+    "lng": -73.9794
+  },
+  "mappa": "Top of the Rock, 30 Rockefeller Plaza, New York",
+  "fuso": "America/New_York",
+  "aurora": "Il palazzo sotto di te è il \"30 Rock\" che dà il nome alla serie TV con Tina Fey, ed è anche la sede di \"Saturday Night Live\". Da questa terrazza l'Empire State entra nella foto, cosa che dall'Empire State ovviamente non puoi fare: scegli l'ora giusta, di solito il tramonto, e lo scatto è fatto.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/top-of-the-rock/1.webp",
+      "autore": "Dllu",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu.jpg"
+    },
+    {
+      "file": "foto/top-of-the-rock/2.webp",
+      "autore": "Daniel Schwen",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:NYC_Top_of_the_Rock_Pano.jpg"
+    },
+    {
+      "file": "foto/top-of-the-rock/3.webp",
+      "autore": "Zach Miles zachmiles",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Top_of_the_Rock_(Unsplash).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "UWSJJ0aDnqI",
+      "titolo": "Top of the Rock in 4K"
+    },
+    {
+      "id": "HyJmdEec6pE",
+      "titolo": "Top of the Rock al tramonto"
+    }
+  ]
+}

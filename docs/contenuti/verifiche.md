@@ -12,3 +12,15 @@
 - upper-east-side-gossip-girl: prezzo d'ingresso del Met (~30 $) se si vuole entrare; sedi esatte delle location (le scene della scuola usano l'esterno del Museum of the City of New York).
 - central-park: prezzi di noleggio barche e biciclette al Loeb Boathouse; eventi estivi che possono chiudere aree del parco.
 - caserma-ghostbusters: la caserma è in servizio: l'ingresso deve restare libero; verificare che sia ancora visibile dall'esterno come descritto.
+
+## New York, luoghi 11–20
+
+- messa-gospel-harlem: chiesa da scegliere (Abyssinian Baptist, o altra) e sue regole per i visitatori; orari delle funzioni di agosto, chiusure estive, prenotazione, eventuali tour organizzati (~50–70 $).
+- chinatown-little-italy: nessun prezzo; la Festa di San Gennaro è a settembre, quindi non coincide con il viaggio.
+- ponte-di-brooklyn: lavori sulla passerella pedonale e eventuali chiusure.
+- top-of-the-rock: prezzo adulti (~45 $, di più all'alba o al tramonto), orari (circa 9–24) e link ufficiale.
+- rockefeller-center: orari dei negozi e dell'accesso ai livelli sotterranei; eventi estivi nella piazza.
+- times-square: orari dei negozi; lavori e aree pedonali.
+- coney-island: prezzi delle giostre (~10 $ a giro circa) e dei pacchetti, orari del Luna Park, fuochi d'artificio del venerdì sera.
+- madison-square-garden: calendario di concerti ed eventi di agosto 2027; prezzo e orari del tour (~35 $); tour attivo.
+- escape-room: Mission Escape Games scelta come esempio: confermare indirizzo esatto (coordinate approssimate a Midtown West), stanze disponibili, adatte a 5 persone e a una quindicenne, prezzi (~40–50 $) e prenotazione.

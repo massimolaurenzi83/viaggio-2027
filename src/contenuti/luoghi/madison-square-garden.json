@@ -1,0 +1,69 @@
+{
+  "slug": "madison-square-garden",
+  "nome": "Madison Square Garden",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Midtown (Penn Station, 33ª strada)",
+  "durata": "1 h (tour) – 3 h (evento)",
+  "costo": "tour ~35 $ a testa; eventi da ~50 $ in su",
+  "descrizione": "\"The Garden\" è l'arena più famosa degli Stati Uniti: casa dei New York Knicks (basket NBA) e dei New York Rangers (hockey), ma anche tempio di concerti e grandi eventi. Si trova sopra la stazione di Penn Station, in pieno centro.",
+  "curiosita": "Quella attuale è la quarta arena con questo nome ed è stata inaugurata nel 1968: fu costruita sopra una stazione ferroviaria in funzione.",
+  "daSapere": [
+    "Il nome viene da Madison Square, la piazza dove sorgeva la prima arena, nel 1879.",
+    "È chiamata \"the world's most famous arena\" (l'arena più famosa del mondo) e ha ospitato partite, incontri di pugilato, concerti e perfino convention politiche.",
+    "Elvis Presley tenne qui quattro concerti nel 1972, e Billy Joel vi ha fatto una lunga serie di concerti mensili fino al 2024.",
+    "Sotto l'arena c'è Penn Station, una delle stazioni più trafficate degli Stati Uniti."
+  ],
+  "consigli": [
+    "Ad agosto non ci sono partite di NBA o NHL: se volete vedere un evento dal vivo controllate il calendario dei concerti, che cambia da un anno all'altro.",
+    "Prenotate in anticipo e solo dai canali ufficiali: i biglietti rivenduti da sconosciuti sono rischiosi e costosi.",
+    "Se non c'è nulla in programma, il tour dietro le quinte (spogliatoi, tribune, corridoi) è un'ottima alternativa e dura circa un'ora.",
+    "Controlli di sicurezza all'ingresso: borse piccole e niente zaini grandi."
+  ],
+  "orari": "Tour in genere tutti i giorni, a orari fissi; eventi serali secondo calendario",
+  "biglietti": {
+    "prezzo": "Tour ~35 $; eventi da ~50 $ in su, secondo l'artista",
+    "link": "https://www.msg.com/madison-square-garden/",
+    "note": "Controllare il calendario degli eventi di agosto 2027 e prenotare solo dal sito ufficiale."
+  },
+  "posizione": {
+    "lat": 40.7505,
+    "lng": -73.9934
+  },
+  "mappa": "Madison Square Garden, 4 Pennsylvania Plaza, New York",
+  "fuso": "America/New_York",
+  "aurora": "Se quando andate c'è un concerto di un'artista che ami, questa è un'arena da sogno: gli artisti più famosi del mondo ci sono passati, e per un musicista suonare al Garden è un traguardo. Altrimenti il tour dietro le quinte mostra gli spogliatoi dove si cambiano le squadre e gli artisti.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/madison-square-garden/1.webp",
+      "autore": "Ajay Suresh from New York, NY, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_(MSG)_-_Full_(48124330357).jpg"
+    },
+    {
+      "file": "foto/madison-square-garden/2.webp",
+      "autore": "Vintage Fan 5678",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_in_August_2015_in_New_York_City.jpg"
+    },
+    {
+      "file": "foto/madison-square-garden/3.webp",
+      "autore": "Ludovic Bertron from New York City, Usa",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:MSG_(4051531795).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "Mcbf_YSXXIc",
+      "titolo": "Un giro al Madison Square Garden"
+    },
+    {
+      "id": "Gg8Prnrum9g",
+      "titolo": "Dentro l'arena dei Knicks: i segreti del Garden"
+    }
+  ]
+}

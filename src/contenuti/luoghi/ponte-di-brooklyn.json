@@ -1,0 +1,62 @@
+{
+  "slug": "ponte-di-brooklyn",
+  "nome": "Ponte di Brooklyn",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Lower Manhattan – DUMBO (Brooklyn)",
+  "durata": "1 h – 1 h 30",
+  "costo": "gratis",
+  "descrizione": "Un ponte sospeso del 1883 con grandi archi gotici in pietra e una rete di cavi d'acciaio, da attraversare a piedi su una passerella rialzata sopra le auto. A metà strada hai da un lato lo skyline di Manhattan e dall'altro il fiume East con le sue barche.",
+  "curiosita": "Nel 1884, per dimostrare che il ponte era solido, il circo di P. T. Barnum lo attraversò con 21 elefanti.",
+  "daSapere": [
+    "Quando fu inaugurato, nel 1883, era il ponte sospeso più lungo del mondo, circa 1,8 km.",
+    "Il progettista John Roebling morì prima dell'inizio dei lavori; il figlio Washington prese il suo posto e, quando si ammalò gravemente, fu la moglie Emily a seguire gran parte del cantiere.",
+    "I lavori durarono circa 14 anni e costarono la vita a decine di operai, molti dei quali colpiti dalla malattia dei cassoni (quella dei subacquei).",
+    "Una settimana dopo l'apertura una folla in panico, per la paura di un crollo, provocò una calca che costò la vita a dodici persone."
+  ],
+  "consigli": [
+    "Partite presto al mattino o verso sera: a mezzogiorno d'agosto sul ponte non c'è ombra e fa molto caldo. Portate acqua e cappellino.",
+    "Il lato pedonale è condiviso con le biciclette: restate sulla corsia pedonale (con il disegno dei piedi) e guardatevi intorno prima di fermarvi a fare foto.",
+    "Il modo più comodo è attraversare da Brooklyn a Manhattan: avete lo skyline davanti per tutto il tragitto. Si arriva a DUMBO in metropolitana, per esempio con la linea F o A/C.",
+    "A DUMBO, in Washington Street, c'è il punto fotografico classico con il Manhattan Bridge che incornicia l'Empire State."
+  ],
+  "orari": "Sempre aperto, 24 ore su 24",
+  "posizione": {
+    "lat": 40.7061,
+    "lng": -73.9969
+  },
+  "mappa": "Brooklyn Bridge, New York",
+  "fuso": "America/New_York",
+  "aurora": "Mettete in conto almeno una foto con i cavi che fanno le linee e Manhattan sullo sfondo: è lo sfondo di mille video e foto sui social. Meglio se riuscite a scattarla senza i turisti dietro, ma buona fortuna. Poi a DUMBO c'è la famosa foto tra i mattoni con il Manhattan Bridge, quella che hai già visto su Instagram.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/ponte-di-brooklyn/1.webp",
+      "autore": "User:Postdlf",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Postdlf.jpg"
+    },
+    {
+      "file": "foto/ponte-di-brooklyn/2.webp",
+      "autore": "Martin St-Amant ( S23678 )",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Pont_de_Brooklyn_de_nuit_-_Octobre_2008_edit.jpg"
+    },
+    {
+      "file": "foto/ponte-di-brooklyn/3.webp",
+      "autore": "Christian David",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach,_New_York.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "ONHKpoxNT5o",
+      "titolo": "Ponte di Brooklyn: guida alla visita"
+    },
+    {
+      "id": "ebgiGYr6qdM",
+      "titolo": "Come hanno costruito il Ponte di Brooklyn?"
+    }
+  ]
+}

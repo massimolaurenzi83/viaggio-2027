@@ -1,0 +1,62 @@
+{
+  "slug": "coney-island",
+  "nome": "Coney Island",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Brooklyn (sud)",
+  "durata": "3 – 4 h (più il viaggio)",
+  "costo": "ingresso libero; giostre a pagamento (~10 $ a giro, circa)",
+  "descrizione": "Il luna park storico di New York, sul mare, con lungomare di legno, spiaggia, montagne russe d'epoca e il profumo di zucchero filato e hot dog. È la gita \"fuori Manhattan\" più classica: ci si arriva in metropolitana in poco più di un'ora.",
+  "curiosita": "La montagna russa Cyclone è aperta dal 1927, è in legno e ancora oggi funziona: è stata dichiarata monumento storico nazionale.",
+  "daSapere": [
+    "La ruota panoramica Wonder Wheel, alta circa 45 metri, è del 1920: alcune cabine non sono fisse ma scivolano lungo binari mentre la ruota gira.",
+    "Nathan's Famous vende hot dog qui dal 1916; ogni 4 luglio si tiene la famosa gara di mangiatori di hot dog.",
+    "Tra Ottocento e Novecento Coney Island fu la principale zona di divertimento di New York, con parchi enormi e spettacoli.",
+    "In metropolitana si arriva con le linee D, F, N o Q fino al capolinea Coney Island – Stillwell Avenue."
+  ],
+  "consigli": [
+    "Andate in un giorno feriale e con tempo bello: nei weekend d'agosto la spiaggia e le giostre sono molto affollate.",
+    "Portate crema solare, cappellino, costume e un telo se pensate di fare il bagno: l'ombra sul lungomare è poca.",
+    "Le giostre si pagano singolarmente o con pacchetti: confrontate prima i prezzi al botteghino e decidete cosa vi interessa davvero (il Cyclone vale il biglietto).",
+    "Controllate il calendario: d'estate di solito il venerdì sera ci sono i fuochi d'artificio, e se rimanete fino a sera avete il tramonto sul mare."
+  ],
+  "orari": "Spiaggia e lungomare sempre accessibili; parco divertimenti di solito aperto da tarda mattinata a sera, con orari variabili",
+  "posizione": {
+    "lat": 40.5749,
+    "lng": -73.9859
+  },
+  "mappa": "Luna Park, Coney Island, Brooklyn, New York",
+  "fuso": "America/New_York",
+  "aurora": "Il Cyclone è una montagna russa in legno del 1927 che scricchiola davvero: se ti piacciono le sensazioni forti, è un'esperienza da raccontare. Poi hot dog da Nathan's, piedi nell'acqua dell'Atlantico e foto sulla ruota panoramica: una giornata da \"estate americana\" da film, ma senza dover prendere l'aereo per la California.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/coney-island/1.webp",
+      "autore": "MusikAnimal",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Coney_Island_beach_and_amusement_parks_(June_2016).jpg"
+    },
+    {
+      "file": "foto/coney-island/2.webp",
+      "autore": "Youngking11",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Coney_Island_Wonder_Wheel.jpg"
+    },
+    {
+      "file": "foto/coney-island/3.webp",
+      "autore": "Sixlocal",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:2010-03-21_at_11-00-57.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "5Ck00Be5gpI",
+      "titolo": "Guida di Coney Island, il Luna Park di New York"
+    },
+    {
+      "id": "Hc3ifiSupMo",
+      "titolo": "Coney Island: spiaggia e lungomare"
+    }
+  ]
+}
