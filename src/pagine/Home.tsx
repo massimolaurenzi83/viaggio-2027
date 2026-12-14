@@ -9,6 +9,8 @@ import { useVoti } from '../lib/useVoti'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 
 const PARTENZA = new Date('2027-08-15T00:00:00+02:00')
+/** Il luogo che fa da copertina a ogni paese. */
+const SIMBOLO: Record<Paese, string> = { ny: 'empire-state-building', mx: 'chichen-itza' }
 const PAESI: { paese: Paese; nome: string; sotto: string }[] = [
   { paese: 'ny', nome: 'New York', sotto: '4 giorni nella città che non dorme mai' },
   { paese: 'mx', nome: 'Messico', sotto: '10 giorni tra cenote, piramidi e Caraibi' },
@@ -99,7 +101,7 @@ export default function Home({ nome, isAdmin = false }: { nome: string; isAdmin?
       <div className="mt-8 flex flex-col gap-4">
         {PAESI.map(({ paese, nome: nomePaese, sotto }, i) => {
           const luoghi = luoghiDi(paese)
-          const foto = luoghi.find((l) => l.categoria === 'luogo')?.foto[0] ?? luoghi[0]?.foto[0]
+          const foto = (luoghi.find((l) => l.slug === SIMBOLO[paese]) ?? luoghi.find((l) => l.categoria === 'luogo') ?? luoghi[0])?.foto[0]
           return (
             <motion.div key={paese} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.12 }}>
               <Link to={`/luoghi/${paese}`} className="group relative block h-52 overflow-hidden rounded-3xl bg-superficie ring-1 ring-white/10">

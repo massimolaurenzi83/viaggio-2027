@@ -8,7 +8,7 @@ type Props = { a: string; giorno: number; data: string; luoghi: Luogo[]; base?: 
 /** Copertina "da locandina" di un giorno: foto della tappa principale, numero enorme, data e titolo della zona. */
 export default function CopertinaGiorno({ a, giorno, data, luoghi, base, indice }: Props) {
   const principale = luoghi.find((l) => l.categoria === 'luogo') ?? luoghi[0]
-  const zone = [...new Set(luoghi.filter((l) => l.categoria === 'luogo').map((l) => l.zona))].slice(0, 2)
+  const zone = [...new Set(luoghi.filter((l) => l.categoria === 'luogo').map((l) => l.zona.replace(/\s*\(.*?\)/g, '').split(/[,–-]/)[0].trim()))].slice(0, 2)
   const foto = principale?.foto[0]
   return (
     <motion.li initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: indice * 0.06, duration: 0.35 }}
