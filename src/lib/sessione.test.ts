@@ -23,7 +23,7 @@ describe('accediConCodice', () => {
     const p = await accediConCodice(c, 'k7m2-qx9p')
     expect(c.auth.signInAnonymously).toHaveBeenCalledOnce()
     expect(c.rpc).toHaveBeenCalledWith('redeem_invite', { codice: 'K7M2QX9P' })
-    expect(p).toEqual({ id: 'p1', nome: 'Ciccio', colore: '#FF4FA0', isAdmin: true })
+    expect(p).toEqual({ id: 'p1', nome: 'Ciccio', colore: '#FF4FA0', isAdmin: true, avatar: null, preferenze: {}, trailerVisto: false })
   })
 
   it('con zero righe lancia ErroreCodice', async () => {
@@ -68,8 +68,16 @@ describe('caricaPartecipante', () => {
 
   it('mappa is_admin in isAdmin', async () => {
     const c = clientFinto({ rpc: vi.fn(async () => ({ data: [CICCIO], error: null })) })
-    expect(await caricaPartecipante(c)).toEqual({ id: 'p1', nome: 'Ciccio', colore: '#FF4FA0', isAdmin: true })
+    expect(await caricaPartecipante(c)).toEqual({
+      id: 'p1', nome: 'Ciccio', colore: '#FF4FA0', isAdmin: true, avatar: null, preferenze: {}, trailerVisto: false,
+    })
     expect(c.rpc).toHaveBeenCalledWith('chi_sono')
+  })
+
+  it('mappa anche il profilo (avatar, preferenze, trailer visto)', async () => {
+    const riga = { ...CICCIO, avatar: 'camera', preferenze: { audioguida: 'express' }, trailer_visto: true }
+    const c = clientFinto({ rpc: vi.fn(async () => ({ data: [riga], error: null })) })
+    expect(await caricaPartecipante(c)).toMatchObject({ avatar: 'camera', preferenze: { audioguida: 'express' }, trailerVisto: true })
   })
 
   it('se il rinnovo della sessione fallisce per la rete lancia ErroreServer, non null', async () => {

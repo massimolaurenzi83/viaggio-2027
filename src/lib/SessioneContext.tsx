@@ -9,6 +9,8 @@ export type Sessione = {
   /** Rilancia ErroreCodice / ErroreTroppiTentativi / ErroreServer: le pagine mostrano il messaggio. */
   accedi(input: string): Promise<void>
   riprova(): void
+  /** Aggiorna i dati locali del partecipante (es. dopo aver salvato il profilo). */
+  aggiorna(modifiche: Partial<Partecipante>): void
 }
 
 const Contesto = createContext<Sessione | null>(null)
@@ -40,8 +42,9 @@ export function SessioneProvider({ children, client }: { children: ReactNode; cl
   }, [c])
 
   const riprova = useCallback(() => setGiro((g) => g + 1), [])
+  const aggiorna = useCallback((m: Partial<Partecipante>) => setPartecipante((p) => (p ? { ...p, ...m } : p)), [])
 
-  return <Contesto.Provider value={{ stato, partecipante, accedi, riprova }}>{children}</Contesto.Provider>
+  return <Contesto.Provider value={{ stato, partecipante, accedi, riprova, aggiorna }}>{children}</Contesto.Provider>
 }
 
 export function useSessione(): Sessione {

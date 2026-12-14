@@ -7,5 +7,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.{ts,mjs}', 'tests/**/*.test.ts'],
+    // I database in memoria (PGlite) con tutte le migrazioni impiegano qualche secondo a partire.
+    hookTimeout: 30_000,
+    testTimeout: 15_000,
   },
 })

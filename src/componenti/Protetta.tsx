@@ -5,12 +5,19 @@ import type { Partecipante } from '../lib/sessione'
 import AvvisoServer from './AvvisoServer'
 import Pagina from './Pagina'
 
-/** Mostra il contenuto solo a un dispositivo collegato a un partecipante. */
-export default function Protetta({ children }: { children: (p: Partecipante) => ReactNode }) {
+/**
+ * Mostra il contenuto solo a un dispositivo collegato a un partecipante.
+ * Alla prima apertura porta al trailer e poi a "Chi sei" (pagine che usano `primaApertura` per non rimandare a sé stesse).
+ */
+export default function Protetta({ children, primaApertura = false }: { children: (p: Partecipante) => ReactNode; primaApertura?: boolean }) {
   const { stato, partecipante, riprova } = useSessione()
   if (stato === 'ospite') return <Navigate to="/accedi" replace />
   if (stato === 'errore') return <Pagina><AvvisoServer onRiprova={riprova} /></Pagina>
-  if (stato === 'pronto' && partecipante) return <>{children(partecipante)}</>
+  if (stato === 'pronto' && partecipante) {
+    if (!primaApertura && !partecipante.trailerVisto) return <Navigate to="/trailer" replace />
+    if (!primaApertura && !partecipante.avatar) return <Navigate to="/chi-sei" replace />
+    return <>{children(partecipante)}</>
+  }
   return (
     <div className="grid min-h-dvh place-items-center bg-notte" aria-busy="true">
       <span className="size-10 animate-spin rounded-full border-4 border-white/20 border-t-fucsia" />

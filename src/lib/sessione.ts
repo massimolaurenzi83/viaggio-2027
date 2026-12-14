@@ -1,6 +1,10 @@
 import { estraiCodice } from './codici'
 
-export type Partecipante = { id: string; nome: string; colore: string; isAdmin: boolean }
+export type Partecipante = {
+  id: string; nome: string; colore: string; isAdmin: boolean
+  /** Profilo scelto in "Chi sei" (Fase 3). */
+  avatar: string | null; preferenze: Record<string, unknown>; trailerVisto: boolean
+}
 
 /** Rete assente, Supabase in pausa o non raggiungibile. */
 export class ErroreServer extends Error { name = 'ErroreServer' }
@@ -9,7 +13,10 @@ export class ErroreTroppiTentativi extends Error { name = 'ErroreTroppiTentativi
 /** Codice inesistente, revocato o scritto male. */
 export class ErroreCodice extends Error { name = 'ErroreCodice' }
 
-type RigaPartecipante = { id: string; nome: string; colore: string; is_admin: boolean }
+type RigaPartecipante = {
+  id: string; nome: string; colore: string; is_admin: boolean
+  avatar?: string | null; preferenze?: Record<string, unknown> | null; trailer_visto?: boolean
+}
 type RispostaRpc = { data: unknown; error: { message: string } | null }
 
 /** La parte del client Supabase usata qui (così i test passano un client finto). */
@@ -21,7 +28,10 @@ export type ClientSessione = {
   rpc(funzione: string, argomenti?: Record<string, unknown>): PromiseLike<RispostaRpc>
 }
 
-const mappa = (r: RigaPartecipante): Partecipante => ({ id: r.id, nome: r.nome, colore: r.colore, isAdmin: r.is_admin })
+const mappa = (r: RigaPartecipante): Partecipante => ({
+  id: r.id, nome: r.nome, colore: r.colore, isAdmin: r.is_admin,
+  avatar: r.avatar ?? null, preferenze: r.preferenze ?? {}, trailerVisto: r.trailer_visto ?? false,
+})
 
 async function chiama(client: ClientSessione, funzione: string, argomenti?: Record<string, unknown>) {
   let risposta: RispostaRpc

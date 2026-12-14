@@ -17,9 +17,19 @@ function apri() {
 
 describe('Protetta', () => {
   it('con un partecipante collegato mostra il contenuto', () => {
-    sessione.mockReturnValue({ stato: 'pronto', partecipante: { id: 'p', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false }, riprova: vi.fn() })
+    sessione.mockReturnValue({ stato: 'pronto', partecipante: { id: 'p', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: 'sun', preferenze: {}, trailerVisto: true }, riprova: vi.fn() })
     apri()
     expect(screen.getByText('Ciao Aurora')).toBeInTheDocument()
+  })
+  it('alla prima apertura (trailer mai visto) porta al trailer', () => {
+    sessione.mockReturnValue({ stato: 'pronto', partecipante: { id: 'p', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: null, preferenze: {}, trailerVisto: false }, riprova: vi.fn() })
+    apri()
+    expect(screen.getByTestId('dove')).toHaveTextContent('/trailer')
+  })
+  it('trailer visto ma senza avatar: porta a "Chi sei"', () => {
+    sessione.mockReturnValue({ stato: 'pronto', partecipante: { id: 'p', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: null, preferenze: {}, trailerVisto: true }, riprova: vi.fn() })
+    apri()
+    expect(screen.getByTestId('dove')).toHaveTextContent('/chi-sei')
   })
   it('senza partecipante (link revocato) porta a /accedi', () => {
     sessione.mockReturnValue({ stato: 'ospite', partecipante: null, riprova: vi.fn() })

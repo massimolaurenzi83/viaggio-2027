@@ -5,7 +5,7 @@
 set -euo pipefail
 HP="hplab@${HP_HOST:-192.168.1.182}"
 SSH=(ssh -F none -i "$HOME/.ssh/hplab_ed25519" -o UserKnownHostsFile="$HOME/.ssh/hplab_known_hosts")
-DEST="progetti/viaggio-2027"
+DEST="${HP_DEST:-progetti/viaggio-2027}"  # HP_DEST: cartella diversa per non disturbare un altro lavoro in corso
 RADICE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 "${SSH[@]}" "$HP" "mkdir -p ~/$DEST && find ~/$DEST -mindepth 1 -maxdepth 1 ! -name node_modules -exec rm -rf {} +"
