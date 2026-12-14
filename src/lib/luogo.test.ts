@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ETICHETTE, linkMappa, oraLocale } from './luogo'
+import { ETICHETTE, linkMappa, oraLocale, urlFoto } from './luogo'
 
 const AGOSTO = new Date('2027-08-20T12:00:00Z')
 
@@ -19,6 +19,13 @@ describe('linkMappa', () => {
   it('cerca il luogo su Google Maps', () => {
     expect(linkMappa({ mappa: 'Cenote Suytun, Valladolid' }))
       .toBe('https://www.google.com/maps/search/?api=1&query=Cenote%20Suytun%2C%20Valladolid')
+  })
+})
+
+describe('urlFoto', () => {
+  it('aggiunge la base dell\'app e sceglie la versione piccola', () => {
+    expect(urlFoto('foto/pizza/1.webp')).toBe('/foto/pizza/1.webp')
+    expect(urlFoto('foto/pizza/1.webp', true)).toBe('/foto/pizza/1-piccola.webp')
   })
 })
 

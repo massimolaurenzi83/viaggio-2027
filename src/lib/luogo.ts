@@ -21,6 +21,11 @@ export function oraLocale(fuso: Fuso, adesso: Date): { ora: string; differenza: 
   return { ora, differenza }
 }
 
+/** Indirizzo di una foto del catalogo (versione piccola per carte e anteprime). */
+export function urlFoto(file: string, piccola = false): string {
+  return import.meta.env.BASE_URL + (piccola ? file.replace(/\.webp$/, '-piccola.webp') : file)
+}
+
 export function linkMappa(l: Pick<Luogo, 'mappa'>): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.mappa)}`
 }

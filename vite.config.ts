@@ -13,6 +13,17 @@ export default defineConfig(({ mode }) => {
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // Le foto dei luoghi non entrano nel pacchetto iniziale: si salvano quando si guardano (anche offline dopo).
+        globIgnores: ['**/foto/**', '**/icona-1024.png'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/foto/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'foto', expiration: { maxEntries: 600 } },
+          },
+        ],
+      },
       includeAssets: ['icona.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
         name: 'NYC × Mexico 2027',
