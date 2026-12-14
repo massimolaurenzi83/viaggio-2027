@@ -16,6 +16,8 @@ import Itinerario from './pagine/Itinerario'
 import Giorno from './pagine/Giorno'
 import Attivita from './pagine/Attivita'
 import Prenotazioni from './pagine/Prenotazioni'
+import Passaporto from './pagine/Passaporto'
+import Punti from './pagine/Punti'
 import NuovaPrenotazione from './pagine/NuovaPrenotazione'
 import Protetta from './componenti/Protetta'
 
@@ -30,6 +32,8 @@ export const router = createHashRouter([
   { path: '/itinerario/:paese', element: <Protetta>{() => <Itinerario />}</Protetta> },
   { path: '/giorno/:paese/:n', element: <Protetta>{() => <Giorno />}</Protetta> },
   { path: '/attivita', element: <Protetta>{() => <Attivita />}</Protetta> },
+  { path: '/passaporto', element: <Protetta>{() => <Passaporto />}</Protetta> },
+  { path: '/punti', element: <Protetta>{() => <Punti />}</Protetta> },
   { path: '/prenotazioni', element: <Protetta>{() => <Prenotazioni />}</Protetta> },
   { path: '/prenotazioni/nuova', element: <Protetta>{() => <NuovaPrenotazione />}</Protetta> },
   { path: '/luoghi/:paese', element: <Protetta>{() => <Catalogo />}</Protetta> },

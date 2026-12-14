@@ -14,6 +14,7 @@ import VideoYoutube from '../componenti/VideoYoutube'
 import { usePrenotazioni } from '../lib/ApiPrenotazioniContext'
 import { usePartecipanteOpzionale } from '../lib/SessioneContext'
 import { AudioguidaScheda } from '../audio/Lettore'
+import TimbraPassaporto from '../giochi/TimbraPassaporto'
 
 function Sezione({ titolo, icona, children }: { titolo: string; icona: ReactNode; children: ReactNode }) {
   return (
@@ -104,6 +105,7 @@ export default function Scheda() {
           <p className="text-[15px] leading-relaxed"><strong className="text-turchese">Lo sapevi? </strong>{luogo.curiosita}</p>
         </div>
 
+        <TimbraPassaporto luogo={luogo} />
         <AudioguidaScheda slug={luogo.slug} preferita={preferita} />
         <div className="mt-8"><LatoAurora testo={luogo.aurora} /></div>
 

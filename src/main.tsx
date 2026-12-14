@@ -12,14 +12,14 @@ async function avvia() {
   let app: ReactNode = <SessioneProvider><RouterProvider router={router} /></SessioneProvider>
   // Modalità dimostrativa: solo in sviluppo con VITE_DEMO=1; nella build pubblicata questo ramo non esiste.
   if (import.meta.env.DEV && import.meta.env.VITE_DEMO === '1') {
-    const [{ clientDemo, apiVotiDemo, apiItinerarioDemo, apiPrenotazioniDemo }, { ApiVotiProvider }, { ApiItinerarioProvider }, { ApiPrenotazioniProvider }] = await Promise.all([
-      import('./demo/demo'), import('./lib/ApiVotiContext'), import('./lib/ApiItinerarioContext'), import('./lib/ApiPrenotazioniContext'),
+    const [{ clientDemo, apiVotiDemo, apiItinerarioDemo, apiPrenotazioniDemo, apiGiochiDemo }, { ApiVotiProvider }, { ApiItinerarioProvider }, { ApiPrenotazioniProvider }, { ApiGiochiProvider }] = await Promise.all([
+      import('./demo/demo'), import('./lib/ApiVotiContext'), import('./lib/ApiItinerarioContext'), import('./lib/ApiPrenotazioniContext'), import('./lib/ApiGiochiContext'),
     ])
     app = (
       <SessioneProvider client={clientDemo}>
         <ApiVotiProvider api={apiVotiDemo}>
           <ApiItinerarioProvider api={apiItinerarioDemo}>
-            <ApiPrenotazioniProvider api={apiPrenotazioniDemo}><RouterProvider router={router} /></ApiPrenotazioniProvider>
+            <ApiPrenotazioniProvider api={apiPrenotazioniDemo}><ApiGiochiProvider api={apiGiochiDemo}><RouterProvider router={router} /></ApiGiochiProvider></ApiPrenotazioniProvider>
           </ApiItinerarioProvider>
         </ApiVotiProvider>
       </SessioneProvider>

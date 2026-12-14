@@ -10,6 +10,9 @@ import type { Attivita, Impostazioni, Voce } from '../lib/itinerario'
 import { genera, type Momento, type Tappa } from '../itinerario/genera'
 import type { ApiPrenotazioniConAscolto } from '../lib/ApiPrenotazioniContext'
 import type { Prenotazione } from '../lib/prenotazioni'
+import type { ApiGiochiConAscolto } from '../lib/ApiGiochiContext'
+import { STATO_VUOTO, type StatoGiochi } from '../lib/giochi'
+import { linee, PUNTI } from '../giochi/regole'
 
 type Persona = { id: string; nome: string; colore: string; avatar: string | null; isAdmin: boolean }
 const PERSONE: Persona[] = [
@@ -172,4 +175,66 @@ export const apiPrenotazioniDemo: ApiPrenotazioniConAscolto = {
   caricaAllegato: async (f) => URL.createObjectURL(f),
   linkAllegato: async (percorso) => percorso,
   ascolta: (f) => { ascoltatoriPren.add(f); return () => ascoltatoriPren.delete(f) },
+}
+
+// Giochi (demo): stato in memoria con qualche timbro degli altri; i punti si calcolano come nel database.
+const giochi: StatoGiochi = { ...STATO_VUOTO }
+giochi.timbri = [
+  { partecipante: 'p5', slug: 'empire-state-building', vicino: true, il: '2027-08-16T14:00:00Z' },
+  { partecipante: 'p5', slug: 'central-park', vicino: true, il: '2027-08-16T19:00:00Z' },
+  { partecipante: 'p3', slug: 'empire-state-building', vicino: false, il: '2027-08-16T14:05:00Z' },
+  { partecipante: IO.id, slug: 'empire-state-building', vicino: true, il: '2027-08-16T14:02:00Z' },
+]
+giochi.parole = [{ partecipante: 'p5', parola: 'en-awesome', confermatoDa: 'p2' }]
+const ascoltatoriGiochi = new Set<() => void>()
+const avvisaGiochi = () => ascoltatoriGiochi.forEach((f) => f())
+function puntiDemo(): StatoGiochi['punteggi'] {
+  return PERSONE.map((p) => {
+    const timbri = PUNTI.timbro * giochi.timbri.filter((t) => t.partecipante === p.id).length
+    const quiz = PUNTI.quiz * giochi.risposte.filter((r) => r.partecipante === p.id && r.giusta).length
+    const sfide = giochi.sfide.filter((s) => s.partecipante === p.id).reduce((n, s) => n + PUNTI.sfida + PUNTI.cuore * s.cuori.length, 0)
+    const parole = PUNTI.parola * giochi.parole.filter((w) => w.partecipante === p.id && w.confermatoDa).length
+    const bingo = PUNTI.linea * linee(giochi.segni.filter((s) => s.partecipante === p.id).map((s) => s.casella)).length
+    return { id: p.id, nome: p.nome, colore: p.colore, timbri, quiz, sfide, parole, bingo, totale: timbri + quiz + sfide + parole + bingo, primaLinea: bingo ? new Date().toISOString() : null }
+  }).sort((a, b) => b.totale - a.totale || a.nome.localeCompare(b.nome))
+}
+const cambia = (f: () => void) => async () => { f(); avvisaGiochi() }
+export const apiGiochiDemo: ApiGiochiConAscolto = {
+  stato: async () => ({ ...giochi, punteggi: puntiDemo() }),
+  checkIn: async (slug, vicino) => cambia(() => {
+    if (!giochi.timbri.some((t) => t.partecipante === IO.id && t.slug === slug)) giochi.timbri = [...giochi.timbri, { partecipante: IO.id, slug, vicino, il: new Date().toISOString() }]
+  })(),
+  rispondiQuiz: async (slug, domanda, giusta) => cambia(() => {
+    if (!giochi.risposte.some((r) => r.partecipante === IO.id && r.slug === slug && r.domanda === domanda)) giochi.risposte = [...giochi.risposte, { partecipante: IO.id, slug, domanda, giusta }]
+  })(),
+  inviaSfida: async (slug, foto) => {
+    const id = `s${Date.now()}`
+    giochi.sfide = [...giochi.sfide.filter((s) => !(s.partecipante === IO.id && s.slug === slug)), { id, partecipante: IO.id, slug, foto: URL.createObjectURL(foto), il: new Date().toISOString(), cuori: [] }]
+    avvisaGiochi()
+    return id
+  },
+  linkFoto: async (p) => p,
+  cuoreSfida: async (id) => cambia(() => {
+    giochi.sfide = giochi.sfide.map((s) => s.id !== id ? s : { ...s, cuori: s.cuori.includes(IO.id) ? s.cuori.filter((c) => c !== IO.id) : [...s.cuori, IO.id] })
+  })(),
+  hoUsato: async (parola) => cambia(() => {
+    if (!giochi.parole.some((w) => w.partecipante === IO.id && w.parola === parola)) giochi.parole = [...giochi.parole, { partecipante: IO.id, parola, confermatoDa: null }]
+  })(),
+  confermaParola: async (chi, parola) => cambia(() => { giochi.parole = giochi.parole.map((w) => w.partecipante === chi && w.parola === parola ? { ...w, confermatoDa: IO.id } : w) })(),
+  cartellaBingo: async (caselle) => {
+    const c = giochi.cartelle.find((x) => x.partecipante === IO.id)
+    if (c) return c.caselle
+    giochi.cartelle = [...giochi.cartelle, { partecipante: IO.id, caselle }]
+    return caselle
+  },
+  segnaBingo: async (casella, segnato) => cambia(() => {
+    giochi.segni = giochi.segni.filter((s) => !(s.partecipante === IO.id && s.casella === casella))
+    if (segnato) giochi.segni = [...giochi.segni, { partecipante: IO.id, casella }]
+  })(),
+  proponiBrano: async (b) => cambia(() => { giochi.brani = [...giochi.brani, { ...b, id: `br${Date.now()}`, partecipante: IO.id }] })(),
+  togliBrano: async (id) => cambia(() => { giochi.brani = giochi.brani.filter((b) => b.id !== id) })(),
+  impostaPlaylist: async (paese, giorno, link) => cambia(() => {
+    giochi.playlist = [...giochi.playlist.filter((p) => !(p.paese === paese && p.giorno === giorno)), ...(link ? [{ paese, giorno, link }] : [])]
+  })(),
+  ascolta: (f) => { ascoltatoriGiochi.add(f); return () => ascoltatoriGiochi.delete(f) },
 }
