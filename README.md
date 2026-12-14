@@ -7,7 +7,10 @@ Progetto completo: `docs/superpowers/specs/2026-12-14-viaggio-2027-design.md`. P
 - **Frontend**: React + Vite + TypeScript + Tailwind + Framer Motion, pubblicato su **GitHub Pages** (indirizzi con `#/`).
 - **Dati**: **Supabase**. Ogni telefono entra con una sessione anonima; il link personale la collega a uno dei 5 partecipanti (`supabase/migrations/`).
 - **Pubblicazione**: automatica a ogni push su `main` (`.github/workflows/pubblica.yml`).
-- **Sveglia**: ogni 3 giorni una chiamata tiene attivo il progetto Supabase gratuito (`.github/workflows/sveglia-supabase.yml`).
+- **Sveglia**: ogni 3 giorni una chiamata tiene attivo il progetto Supabase gratuito, da due parti:
+  - GitHub Actions (`.github/workflows/sveglia-supabase.yml`): GitHub però **disattiva le azioni pianificate dopo 60 giorni senza commit**;
+  - per questo c'è anche una riga nel `crontab` del server HP (`scripts/sveglia-hp.sh`), che non scade.
+  Se Supabase va comunque in pausa, si riattiva gratis dal suo pannello.
 
 ## Come si lavora
 - Il repository vero è su questo PC: le modifiche si fanno solo qui.

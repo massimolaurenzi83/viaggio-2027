@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router'
+import { Link, Navigate, useLocation } from 'react-router'
+import { ambienteCorrente } from '../lib/ambiente'
 import { Copy, Share, Smartphone, SquarePlus } from 'lucide-react'
 import { formattaCodice } from '../lib/codici'
 import TitoloGradiente from '../componenti/TitoloGradiente'
@@ -14,6 +15,9 @@ const PASSI = [
 /** Istruzioni per iPhone: l'app installata non vede la sessione di Safari, quindi serve il codice. */
 export default function Installa() {
   const codice = (useLocation().state as { codice?: string } | null)?.codice
+  // iOS può avviare l'app installata sulla pagina aperta al momento dell'installazione (questa):
+  // lì le istruzioni non servono più, si va all'avvio (che chiede il codice se serve).
+  if (ambienteCorrente().installata) return <Navigate to="/" replace />
   return (
     <Pagina>
       <TitoloGradiente className="text-5xl">Installa l'app</TitoloGradiente>

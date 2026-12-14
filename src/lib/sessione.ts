@@ -39,9 +39,13 @@ async function chiama(client: ClientSessione, funzione: string, argomenti?: Reco
 
 async function haSessione(client: ClientSessione): Promise<boolean> {
   try {
-    const { data } = await client.auth.getSession()
+    const { data, error } = await client.auth.getSession()
+    // Un rinnovo del token fallito (rete assente, Supabase in pausa) non vuol dire "non collegato":
+    // la sessione resta salvata e va riprovata, non sostituita con una nuova.
+    if (error) throw new ErroreServer(String((error as { message?: string }).message ?? error))
     return data.session != null
   } catch (e) {
+    if (e instanceof ErroreServer) throw e
     throw new ErroreServer(String(e))
   }
 }

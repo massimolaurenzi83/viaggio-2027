@@ -11,6 +11,7 @@ function Sonda() {
       <span data-testid="stato">{s.stato}</span>
       <span data-testid="nome">{s.partecipante?.nome ?? '-'}</span>
       <button onClick={s.riprova}>riprova</button>
+      <button onClick={() => s.accedi('K7M2QX9P')}>accedi</button>
     </div>
   )
 }
@@ -44,5 +45,19 @@ describe('SessioneProvider', () => {
     await waitFor(() => expect(screen.getByTestId('stato')).toHaveTextContent('errore'))
     await userEvent.click(screen.getByText('riprova'))
     await waitFor(() => expect(screen.getByTestId('stato')).toHaveTextContent('ospite'))
+  })
+
+  it("un caricamento iniziale lento non annulla l'accesso appena fatto", async () => {
+    let rispondiChiSono!: (v: unknown) => void
+    const rpc = vi.fn((fn: string) => fn === 'chi_sono'
+      ? new Promise((r) => { rispondiChiSono = r })
+      : Promise.resolve({ data: [{ id: 'p1', nome: 'Biagio', colore: '#28E0C8', is_admin: false }], error: null }))
+    render(<SessioneProvider client={client(rpc)}><Sonda /></SessioneProvider>)
+    await userEvent.click(screen.getByText('accedi'))
+    await waitFor(() => expect(screen.getByTestId('stato')).toHaveTextContent('pronto'))
+    rispondiChiSono({ data: [], error: null })
+    await new Promise((r) => setTimeout(r, 20))
+    expect(screen.getByTestId('stato')).toHaveTextContent('pronto')
+    expect(screen.getByTestId('nome')).toHaveTextContent('Biagio')
   })
 })

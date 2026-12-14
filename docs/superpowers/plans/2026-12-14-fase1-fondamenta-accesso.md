@@ -281,6 +281,7 @@ Questo task richiede azioni di Ciccio, perché crea account e servizi a suo nome
 - [ ] **Step 3 (Ciccio): repository GitHub.** Crea il repository pubblico `viaggio-2027`. In *Settings → Pages* sceglie come sorgente **GitHub Actions**; in *Settings → Secrets and variables → Actions → Variables* inserisce `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. Poi scrive `APP_URL=https://<utente>.github.io/viaggio-2027/` in `.env.local`.
 - [ ] **Step 4: Primo push.** Esegui `git remote add origin https://github.com/<utente>/viaggio-2027.git`, `git branch -M main` e `git push -u origin main`. Verifica: l'azione "pubblica" diventa verde e la pagina mostra l'accesso (perché senza sessione porta a `#/accedi`).
 - [ ] **Step 5: Avvia a mano la sveglia** dalla scheda Actions (`workflow_dispatch`). Risultato atteso: verde.
+- [ ] **Step 5b: Sveglia di riserva sull'HP.** Esegui `bash scripts/sveglia-hp.sh`. Risultato atteso: `1` (la riga è nel crontab dell'HP).
 - [ ] **Step 6: Genera i link.** Esegui `node scripts/genera-inviti.mjs Ciccio`. Risultato atteso: viene stampato il link con il codice.
 - [ ] **Step 7 (Ciccio): prova su Android.** Apri il link su Android e verifica il saluto "Ciao Ciccio". Installa l'app, riaprila dall'icona e verifica che sia ancora collegata.
 - [ ] **Step 8 (Ciccio): prova su iPhone.** Apri il link in Safari: deve comparire la schermata di installazione con il codice. Installa l'app, aprila e inserisci il codice: deve comparire "Ciao Ciccio".

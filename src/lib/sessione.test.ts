@@ -72,6 +72,12 @@ describe('caricaPartecipante', () => {
     expect(c.rpc).toHaveBeenCalledWith('chi_sono')
   })
 
+  it('se il rinnovo della sessione fallisce per la rete lancia ErroreServer, non null', async () => {
+    const c = clientFinto()
+    c.auth.getSession.mockResolvedValueOnce({ data: { session: null }, error: { message: 'Failed to fetch' } } as never)
+    await expect(caricaPartecipante(c)).rejects.toBeInstanceOf(ErroreServer)
+  })
+
   it('con server irraggiungibile lancia ErroreServer', async () => {
     const c = clientFinto({ rpc: vi.fn(async () => { throw new TypeError('Load failed') }) })
     await expect(caricaPartecipante(c)).rejects.toBeInstanceOf(ErroreServer)
