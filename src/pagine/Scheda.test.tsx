@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import Scheda from './Scheda'
 
@@ -27,8 +27,16 @@ describe('Scheda', () => {
     expect(screen.getByRole('link', { name: /Apri in Google Maps/ }).getAttribute('href')).toContain('query=Empire%20State%20Building')
     expect(screen.getByRole('link', { name: /Biglietti/ })).toHaveAttribute('href', 'https://www.esbnyc.com')
     expect(screen.getByText(/rispetto all'Italia/)).toBeInTheDocument()
-    expect(screen.getByTitle('Empire State in 4K').getAttribute('src')).toContain('youtube-nocookie.com/embed/abcdefghijk')
     expect(screen.getByText(/Dati indicativi, da verificare per agosto 2027/)).toBeInTheDocument()
+  })
+
+  it('il video parte solo al tocco: prima anteprima, poi il lettore YouTube', () => {
+    apri('empire-state-building')
+    expect(screen.queryByTitle('Empire State in 4K')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Guarda: Empire State in 4K' }))
+    const lettore = screen.getByTitle('Empire State in 4K')
+    expect(lettore.getAttribute('src')).toContain('youtube-nocookie.com/embed/abcdefghijk')
+    expect(lettore.getAttribute('src')).toContain('autoplay=1')
   })
 
   it('con una foto e senza video non mostra la sezione video', () => {

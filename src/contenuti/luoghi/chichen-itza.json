@@ -1,0 +1,70 @@
+{
+  "slug": "chichen-itza",
+  "nome": "Chichén Itzá",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 30,
+  "zona": "Chichén Itzá",
+  "durata": "3 – 4 ore",
+  "costo": "~660 pesos a testa (circa 33 €)",
+  "daCancun": "2 h 30",
+  "descrizione": "La grande città dei Maya e una delle sette meraviglie del mondo moderno. Al centro c'è la piramide di Kukulcán, il \"serpente piumato\": intorno, il campo della pelota più grande della Mesoamerica, il Tempio dei Guerrieri con le sue mille colonne, l'osservatorio di El Caracol e il Cenote Sacro.",
+  "curiosita": "La piramide è un calendario di pietra: quattro scalinate da 91 gradini più la piattaforma in cima fanno 365, i giorni dell'anno.",
+  "daSapere": [
+    "La città visse il suo periodo d'oro tra il 900 e il 1200 dopo Cristo ed è patrimonio UNESCO dal 1988.",
+    "Agli equinozi il sole disegna sulla scalinata nord un serpente d'ombra che scende fino alla testa scolpita alla base.",
+    "Nel 2007 è stata votata tra le sette nuove meraviglie del mondo, insieme al Colosseo e al Machu Picchu.",
+    "Dentro la piramide ce n'è un'altra più antica, e dentro quella forse una terza: un po' come una matrioska."
+  ],
+  "consigli": [
+    "Arrivate all'apertura delle 8: ad agosto alle 11 fa già caldissimo e arrivano i pullman da Cancún.",
+    "Portate acqua, cappello e crema: all'interno l'ombra è pochissima.",
+    "Le piramidi non si possono scalare; un ottimo abbinamento è il bagno nel Cenote Ik Kil, a pochi minuti.",
+    "Una guida ufficiale all'ingresso (in spagnolo o inglese) rende la visita molto più interessante: si contratta il prezzo per il gruppo."
+  ],
+  "orari": "Tutti i giorni dalle 8 alle 17 (ultimo ingresso alle 16)",
+  "biglietti": {
+    "prezzo": "~660 pesos a testa per gli stranieri (biglietto federale + biglietto dello Yucatán)",
+    "link": "https://www.chichenitza.com",
+    "note": "Si pagano due biglietti all'ingresso; i prezzi salgono ogni anno: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.6843,
+    "lng": -88.5678
+  },
+  "mappa": "Chichén Itzá, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Batti le mani davanti alla scalinata: l'eco torna indietro come il verso del quetzal, l'uccello sacro dei Maya, ed è uno dei video più girati del posto. Pensa che qui si giocava a pelota con una palla di gomma pesante e senza usare le mani: altro che padel.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/chichen-itza/1.webp",
+      "autore": "Daniel Schwen",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg"
+    },
+    {
+      "file": "foto/chichen-itza/2.webp",
+      "autore": "Daniel Schwen",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_4.jpg"
+    },
+    {
+      "file": "foto/chichen-itza/3.webp",
+      "autore": "Manuel de Corselas",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:001_El_Castillo_o_templo_de_Kukulkan._Chich%C3%A9n_Itz%C3%A1,_M%C3%A9xico._MPLC.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "BOBRQqdz20g",
+      "titolo": "La piramide dentro la piramide dentro la piramide"
+    },
+    {
+      "id": "Gb1DIlOTZkU",
+      "titolo": "Chichén Itzá, i segreti della città perduta dei Maya (4K)"
+    }
+  ]
+}

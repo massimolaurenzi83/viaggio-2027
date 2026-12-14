@@ -21,7 +21,10 @@ export function creditoDaImageinfo(info) {
   const meta = info?.extmetadata ?? {}
   const licenza = senzaHtml(meta.LicenseShortName?.value)
   if (!licenzaAmmessa(licenza)) return null
-  const autore = senzaHtml(meta.Artist?.value) || 'Autore sconosciuto (vedi fonte)'
+  const autore = senzaHtml(meta.Artist?.value)
+    .replace(/\(?\s*https?:\/\/\S+\s*\)?/g, '')
+    .replace(/[\s:;,-]+$/, '')
+    .trim() || 'Autore sconosciuto (vedi fonte)'
   return { autore: autore.slice(0, 120), licenza, fonte: info.descriptionurl }
 }
 

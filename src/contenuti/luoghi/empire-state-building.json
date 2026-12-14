@@ -1,0 +1,65 @@
+{
+  "slug": "empire-state-building",
+  "nome": "Empire State Building",
+  "paese": "ny",
+  "categoria": "luogo",
+  "zona": "Midtown",
+  "durata": "1 h 30 – 2 h",
+  "costo": "da ~48 $ a testa",
+  "descrizione": "Il grattacielo più famoso del mondo: 443 metri di Art Déco su cui sono saliti King Kong, migliaia di innamorati e milioni di turisti. Dall'osservatorio all'aperto dell'86° piano si vede tutta Manhattan, da Central Park fino alla Statua della Libertà.",
+  "curiosita": "Fu costruito in appena 410 giorni, tra il 1930 e il 1931: nei momenti di punta saliva di più di quattro piani a settimana.",
+  "daSapere": [
+    "Per quasi 40 anni, dal 1931 al 1970, è stato l'edificio più alto del mondo.",
+    "La guglia in cima era pensata come attracco per i dirigibili: l'idea fu abbandonata perché il vento in quota era troppo forte.",
+    "Le luci della cima cambiano colore per feste, eventi sportivi e ricorrenze: sul sito ufficiale c'è il calendario."
+  ],
+  "consigli": [
+    "Il momento migliore è un'ora prima del tramonto: si vede la città di giorno, al tramonto e con le luci accese, con un solo biglietto.",
+    "L'86° piano è all'aperto e basta e avanza; il 102° piano costa parecchio in più e ha le vetrate chiuse.",
+    "Comprate il biglietto online con l'orario: la fila alla cassa d'agosto può superare l'ora."
+  ],
+  "orari": "Tutti i giorni, circa dalle 10 a mezzanotte (ultimo ascensore verso le 23:15)",
+  "biglietti": {
+    "prezzo": "~48 $ adulti per l'86° piano; il 102° piano ~35 $ in più",
+    "link": "https://www.esbnyc.com/buy-tickets",
+    "note": "Compreso nei principali pass turistici di New York (CityPASS, Go City)."
+  },
+  "posizione": {
+    "lat": 40.7484,
+    "lng": -73.9857
+  },
+  "mappa": "Empire State Building, 20 W 34th St, New York",
+  "fuso": "America/New_York",
+  "aurora": "King Kong ci è salito senza biglietto, voi no. Nel finale di \"Insonnia d'amore\" Tom Hanks e Meg Ryan si incontrano proprio qui, e in \"Elf\" il papà di Buddy lavora in questo palazzo. Foto obbligatoria: braccia aperte con la guglia alle spalle, versione \"main character\".",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/empire-state-building/1.webp",
+      "autore": "Anthony Quintano",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:ESBandDowntown2015.jpg"
+    },
+    {
+      "file": "foto/empire-state-building/2.webp",
+      "autore": "DanielPenfield",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:EmpireStateBuilding20205thAvenueEntrance.jpg"
+    },
+    {
+      "file": "foto/empire-state-building/3.webp",
+      "autore": "DanielPenfield",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:EmpireStateBuilding202080thFloorSouthEastCorner.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "KpdwWvlDItU",
+      "titolo": "L'Empire State visto dal drone, in 4K"
+    },
+    {
+      "id": "SK71PvmlBE8",
+      "titolo": "L'importanza dell'Empire State Building (Curiosity Stream)"
+    }
+  ]
+}

@@ -24,6 +24,11 @@ describe('creditoDaImageinfo', () => {
   it('scarta le licenze non libere', () => {
     expect(creditoDaImageinfo(pagina('File:Kukulcan NC.jpg').imageinfo[0])).toBeNull()
   })
+  it('toglie i link dal nome dell\'autore', () => {
+    const info = (artista) => ({ descriptionurl: 'x', extmetadata: { Artist: { value: artista }, LicenseShortName: { value: 'CC BY 2.0' } } })
+    expect(creditoDaImageinfo(info('Anthony Quintano: https://www.flickr.com/photos/quintanomedia/')).autore).toBe('Anthony Quintano')
+    expect(creditoDaImageinfo(info('Mario Rossi (https://example.org)')).autore).toBe('Mario Rossi')
+  })
   it('senza autore usa "Autore sconosciuto"', () => {
     expect(creditoDaImageinfo(pagina('File:Grande.jpg').imageinfo[0]).autore).toBe('Autore sconosciuto (vedi fonte)')
   })

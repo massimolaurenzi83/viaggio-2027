@@ -1,0 +1,48 @@
+{
+  "slug": "cochinita-pibil",
+  "nome": "Cochinita pibil",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 50,
+  "zona": "In tutto lo Yucatán",
+  "durata": "Una colazione o un pranzo",
+  "costo": "~40 pesos il taco, ~150 pesos il piatto (2–8 €)",
+  "descrizione": "Il piatto simbolo dello Yucatán: maiale marinato nell'achiote e nel succo d'arancia amara, avvolto in foglie di banano e cotto per ore finché si sfilaccia con la forchetta. Si mangia in tacos o in panini (\"tortas\"), con cipolla rossa in agrodolce e, per chi osa, salsa di habanero.",
+  "curiosita": "\"Pibil\" viene dalla parola maya \"pib\", il forno scavato nella terra con le pietre roventi: la cottura tradizionale dura tutta la notte.",
+  "daSapere": [
+    "L'achiote è un seme rosso usato dai Maya come colorante e spezia: è lui a dare il colore arancione alla carne.",
+    "Nello Yucatán la cochinita è un piatto da mattina: le taquerías migliori aprono presto e chiudono quando è finita, spesso prima di pranzo.",
+    "La cipolla rossa con l'arancia amara non è un contorno: è parte del piatto."
+  ],
+  "consigli": [
+    "Andateci la mattina, tra le 8 e le 11: dopo è facile trovarla finita.",
+    "L'habanero è davvero piccante: provate prima mezza goccia.",
+    "Ottima da provare nei mercati di Valladolid e Mérida, dove costa poco ed è fatta come una volta."
+  ],
+  "posizione": {
+    "lat": 20.6896,
+    "lng": -88.2022
+  },
+  "mappa": "cochinita pibil Valladolid, Yucatán",
+  "aurora": "È il \"Taco Tuesday\" dello Yucatán, ma si fa di domenica mattina. Se la vedi su TikTok con il filo di cipolla rosa sopra, sei nel posto giusto: è il piatto più fotografato del viaggio dopo i cenote.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cochinita-pibil/1.webp",
+      "autore": "Popo le Chien",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cochinita_pibil_2.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "k3c2XArIzDM",
+      "titolo": "Come preparare i veri tacos di cochinita pibil"
+    },
+    {
+      "id": "bfbyF_IBOao",
+      "titolo": "La cochinita cotta sotto terra, nel pib"
+    }
+  ]
+}

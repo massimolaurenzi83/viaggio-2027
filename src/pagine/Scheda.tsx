@@ -10,6 +10,7 @@ import Pagina from '../componenti/Pagina'
 import Galleria from '../componenti/Galleria'
 import Etichette from '../componenti/Etichette'
 import LatoAurora from '../componenti/LatoAurora'
+import VideoYoutube from '../componenti/VideoYoutube'
 
 function Sezione({ titolo, icona, children }: { titolo: string; icona: ReactNode; children: ReactNode }) {
   return (
@@ -28,8 +29,12 @@ function OraLocale({ fuso }: { fuso: Fuso }) {
   }, [])
   const { ora, differenza } = oraLocale(fuso, adesso)
   return (
-    <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-superficie px-3 py-1.5 text-sm ring-1 ring-white/10">
-      <Clock size={15} className="text-turchese" aria-hidden /> Ora locale <strong>{ora}</strong> · {differenza}
+    <p className="mt-5 flex items-center gap-3 rounded-2xl bg-superficie px-4 py-3 ring-1 ring-white/10">
+      <Clock size={20} className="shrink-0 text-turchese" aria-hidden />
+      <span className="leading-tight">
+        <span className="text-sm">Ora locale </span><strong className="text-lg tabular-nums">{ora}</strong>
+        <span className="block text-xs text-white/60">{differenza}</span>
+      </span>
     </p>
   )
 }
@@ -129,17 +134,7 @@ export default function Scheda() {
           <section className="mt-10">
             <h2 className="font-titolo text-3xl uppercase tracking-wide text-arancio">Video</h2>
             <div className="mt-4 flex flex-col gap-4">
-              {luogo.video.map((v) => (
-                <iframe
-                  key={v.id}
-                  title={v.titolo}
-                  src={`https://www.youtube-nocookie.com/embed/${v.id}`}
-                  loading="lazy"
-                  allow="encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                  className="aspect-video w-full rounded-2xl bg-superficie"
-                />
-              ))}
+              {luogo.video.map((v) => <VideoYoutube key={v.id} video={v} />)}
             </div>
           </section>
         )}

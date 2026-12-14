@@ -6,7 +6,7 @@ type Props = { children: ReactNode; className?: string; livello?: 1 | 2 }
 export default function TitoloGradiente({ children, className = '', livello = 1 }: Props) {
   const Tag = livello === 1 ? 'h1' : 'h2'
   return (
-    <Tag className={`gradiente-tramonto font-titolo uppercase leading-[0.95] tracking-wide ${className}`}>
+    <Tag className={`gradiente-tramonto font-titolo uppercase pt-[0.12em] leading-[1] tracking-wide ${className}`}>
       {children}
     </Tag>
   )

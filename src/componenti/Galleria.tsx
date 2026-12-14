@@ -29,7 +29,7 @@ export default function Galleria({ foto }: { foto: Foto[] }) {
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-notte via-transparent to-notte/50" />
       {foto.length > 1 && (
-        <div className="absolute inset-x-0 bottom-16 flex justify-center gap-1.5" aria-hidden>
+        <div className="absolute right-4 top-[max(1.6rem,calc(env(safe-area-inset-top)+0.6rem))] flex gap-1.5 rounded-full bg-notte/50 px-2.5 py-2 backdrop-blur" aria-hidden>
           {foto.map((f, i) => (
             <span key={f.file} className={`h-1.5 rounded-full transition-all ${i === attiva ? 'w-6 bg-white' : 'w-1.5 bg-white/40'}`} />
           ))}
