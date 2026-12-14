@@ -185,10 +185,19 @@ end
 $$;
 
 -- Annulla ------------------------------------------------------------------------------
--- Le migrazioni successive (es. prenotazioni) ridefiniscono _annulla_altro per i loro tipi di attività.
+-- Gli altri tipi di attività si annullano con una funzione public._annulla_<tipo> (trattini → trattini bassi),
+-- definita dalla migrazione che introduce quel tipo (es. _annulla_prenota): nessuna migrazione deve riscrivere le altre.
 create or replace function public._annulla_altro(a public.activity)
 returns void language plpgsql volatile security definer set search_path = public, extensions
-as $$ begin raise exception 'non più annullabile'; end $$;
+as $$
+declare f text := '_annulla_' || replace(a.tipo, '-', '_');
+begin
+  if not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = f) then
+    raise exception 'non più annullabile';
+  end if;
+  execute format('select public.%I($1)', f) using a;
+end
+$$;
 
 create or replace function public.annulla(p_activity_id bigint)
 returns void language plpgsql volatile security definer set search_path = public, extensions

@@ -60,13 +60,12 @@ begin
 end
 $$;
 
--- Annulla per le prenotazioni: si annulla solo se la prenotazione è ancora com'era subito dopo la modifica.
-create or replace function public._annulla_altro(a public.activity)
+-- Annulla per le prenotazioni (chiamate da _annulla_altro): si annulla solo se la prenotazione è ancora com'era subito dopo la modifica.
+create or replace function public._annulla_prenota(a public.activity)
 returns void language plpgsql volatile security definer set search_path = public, extensions
 as $$
 declare r public.bookings%rowtype;
 begin
-  if a.tipo = 'prenota' then
     select * into r from public.bookings where id = (a.dati ->> 'id')::uuid;
     if not found or r.aggiornato_il <> (a.dati -> 'dopo' ->> 'aggiornato_il')::timestamptz then raise exception 'non più annullabile'; end if;
     if a.dati -> 'prima' = 'null'::jsonb then
@@ -76,19 +75,23 @@ begin
       set tipo = x.tipo, titolo = x.titolo, dati = x.dati, data = x.data, fuso = x.fuso, slug = x.slug, allegato = x.allegato, aggiornato_il = now()
       from jsonb_populate_record(null::public.bookings, a.dati -> 'prima') x where b.id = r.id;
     end if;
-  elsif a.tipo = 'prenota-togli' then
-    if exists (select 1 from public.bookings where id = (a.dati -> 'riga' ->> 'id')::uuid) then raise exception 'non più annullabile'; end if;
-    insert into public.bookings select * from jsonb_populate_record(null::public.bookings, a.dati -> 'riga');
-  else
-    raise exception 'non più annullabile';
-  end if;
+end
+$$;
+
+create or replace function public._annulla_prenota_togli(a public.activity)
+returns void language plpgsql volatile security definer set search_path = public, extensions
+as $$
+begin
+  if exists (select 1 from public.bookings where id = (a.dati -> 'riga' ->> 'id')::uuid) then raise exception 'non più annullabile'; end if;
+  insert into public.bookings select * from jsonb_populate_record(null::public.bookings, a.dati -> 'riga');
 end
 $$;
 
 do $$
 declare f text;
 begin
-  execute 'revoke execute on function public._annulla_altro(public.activity) from public, anon, authenticated';
+  execute 'revoke execute on function public._annulla_prenota(public.activity) from public, anon, authenticated';
+  execute 'revoke execute on function public._annulla_prenota_togli(public.activity) from public, anon, authenticated';
   foreach f in array array[
     'public.salva_prenotazione(uuid, text, text, jsonb, date, text, text, text)', 'public.togli_prenotazione(uuid)'
   ] loop
