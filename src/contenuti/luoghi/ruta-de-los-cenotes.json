@@ -1,0 +1,64 @@
+{
+  "slug": "ruta-de-los-cenotes",
+  "nome": "Ruta de los Cenotes (Puerto Morelos)",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 9,
+  "zona": "Puerto Morelos",
+  "durata": "Mezza giornata o più",
+  "costo": "~200–500 pesos per cenote (circa 10–25 €)",
+  "daCancun": "45 min",
+  "descrizione": "Una strada che si addentra nella giungla da Puerto Morelos e costeggia una serie di cenote piccoli e più tranquilli di quelli famosi della costa. Alcuni sono aperti al cielo, altri in grotta, con acqua limpida e scenari verdi.",
+  "curiosita": "Nella zona c'è il Cenote Zapote, noto per le \"Hells Bells\": formazioni a campana che si trovano in profondità e che di solito vedono solo i sub.",
+  "daSapere": [
+    "I cenote sono doline naturali del calcare yucateco, collegate da fiumi sotterranei: l'acqua è dolce e fresca rispetto al mare.",
+    "Per i Maya i cenote erano luoghi sacri e fonti d'acqua, perché nella penisola non ci sono fiumi in superficie.",
+    "Lungo la strada si trovano cenote come Siete Bocas, Boca del Puma e Verde Lucero, spesso con zipline e altre attività.",
+    "Tariffe e formule cambiano da posto a posto: si può pagare solo l'ingresso o un pacchetto con attività."
+  ],
+  "consigli": [
+    "Portate contanti in pesos: nei cenote piccoli la carta spesso non funziona.",
+    "Fate la doccia prima di entrare e non usate creme o repellenti: proteggono l'ecosistema.",
+    "Andate al mattino presto per trovare meno gente; ad agosto i pomeriggi sono spesso temporaleschi.",
+    "Con un'auto a noleggio o un tour organizzato si vedono più cenote in una giornata."
+  ],
+  "posizione": {
+    "lat": 20.88,
+    "lng": -87
+  },
+  "mappa": "Ruta de los Cenotes, Puerto Morelos, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Cenote in mezzo alla giungla e acqua trasparente: sembra l'ambientazione di un videogioco di esplorazione. Occhio però: l'acqua è fresca e la maschera da snorkeling è la tua migliore amica.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/ruta-de-los-cenotes/1.webp",
+      "autore": "Wotancito",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_en_Puerto_Morelos.jpg"
+    },
+    {
+      "file": "foto/ruta-de-los-cenotes/2.webp",
+      "autore": "Wotancito",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_en_Puerto_Morelos_02.jpg"
+    },
+    {
+      "file": "foto/ruta-de-los-cenotes/3.webp",
+      "autore": "Wotancito",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_en_Puerto_Morelos_03.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "JoBz6lbOU0M",
+      "titolo": "La Ruta de los Cenotes a Puerto Morelos"
+    },
+    {
+      "id": "HJKt-dLA7T4",
+      "titolo": "Il Cenote Verde Lucero sulla Ruta de los Cenotes"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "holbox",
+  "nome": "Holbox",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "A",
+  "numero": 5,
+  "zona": "Holbox",
+  "durata": "2 giorni (almeno una notte)",
+  "costo": "~300 pesos il traghetto A/R + alloggio (circa 15 € a testa)",
+  "daCancun": "2 h + traghetto da Chiquilá",
+  "descrizione": "Un'isola lunga e sottile senza auto, con strade di sabbia, golf cart e biciclette. Spiagge bianche con acqua bassa, murales colorati, locali sulla sabbia e, di sera, un cielo pieno di stelle.",
+  "curiosita": "Nelle notti senza luna il mare può accendersi di una luce azzurra: sono i microrganismi bioluminescenti del plancton, che brillano quando si muovono.",
+  "daSapere": [
+    "Holbox fa parte della riserva di Yum Balam, un'area protetta di mangrovie e lagune; \"Yum Balam\" in maya significa \"signore giaguaro\".",
+    "Il nome Holbox viene dal maya e vuol dire \"buco nero\", per le acque scure di una sorgente vicina.",
+    "Lungo la costa, verso Punta Mosquito, si possono vedere fenicotteri rosa.",
+    "Da giugno a settembre è la base per le uscite in mare con lo squalo balena."
+  ],
+  "consigli": [
+    "Il traghetto parte da Chiquilá, circa 25 minuti di traversata; gli orari vanno controllati, soprattutto per l'ultima corsa.",
+    "Ad agosto sono probabili acquazzoni e zanzare: portate repellente e una giacca leggera.",
+    "Per vedere il plancton bioluminescente scegliete una notte senza luna, su una spiaggia lontana dalle luci.",
+    "Le strade sono di sabbia: meglio sandali o scarpe leggere e valigie piccole."
+  ],
+  "posizione": {
+    "lat": 21.523,
+    "lng": -87.379
+  },
+  "mappa": "Isla Holbox, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Qui non circolano auto, solo golf cart, un po' come in \"Animal Crossing\" ma con la sabbia vera. Di notte, se la fortuna ti assiste, il mare si illumina come in un film fantasy: e senza effetti speciali.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/holbox/1.webp",
+      "autore": "Dr Marin",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Isla_Hol-Box.jpeg"
+    },
+    {
+      "file": "foto/holbox/2.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Aerial_of_the_island_of_Holbox,_Mexico_(28707744657).jpg"
+    },
+    {
+      "file": "foto/holbox/3.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Beaches_of_Isla_Holbox_(42877731844).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "oAZrsbT0e3o",
+      "titolo": "Holbox, il paradiso selvaggio del Messico"
+    },
+    {
+      "id": "uHFzG2Q1AhI",
+      "titolo": "Isla Holbox dal drone in 4K"
+    }
+  ]
+}

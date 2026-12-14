@@ -1,0 +1,70 @@
+{
+  "slug": "xplor-xenses-xavage",
+  "nome": "Xplor, Xenses e Xavage",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 14,
+  "zona": "Playa del Carmen",
+  "durata": "Mezza giornata o una giornata",
+  "costo": "~1.800–2.500 pesos a testa (circa 90–125 €)",
+  "daCancun": "1 h 10",
+  "descrizione": "Tre parchi avventura dello stesso gruppo di Xcaret: Xplor con zipline, veicoli anfibi e rafting nelle grotte; Xenses con percorsi sensoriali tra acqua e fango; Xavage con attività più estreme per chi cerca l'adrenalina.",
+  "curiosita": "Xplor ha anche una versione serale, Xplor Fuego, in cui si fa il percorso alla luce di torce e fuochi.",
+  "daSapere": [
+    "Le attività di Xplor si svolgono in caverne naturali, tra stalattiti e fiumi sotterranei.",
+    "Xenses è pensato come un gioco per i sensi, con percorsi che ingannano vista ed equilibrio.",
+    "Xavage ha una sede propria: conviene controllare dove si trova prima di prenotare.",
+    "Per le attività più impegnative ci sono limiti di età e di altezza."
+  ],
+  "consigli": [
+    "Scegliete un solo parco per giornata: ognuno richiede energie e tempo.",
+    "Portate costume, scarpe chiuse da acqua, un cambio e un telo: ci si bagna e ci si sporca.",
+    "Arrivate presto per evitare le code alle zipline e le ore più calde.",
+    "Verificate in anticipo le regole su età e altezza per tutti i componenti del gruppo."
+  ],
+  "orari": "Di solito dal mattino al pomeriggio (Xplor Fuego nel tardo pomeriggio): da verificare",
+  "biglietti": {
+    "prezzo": "~1.800–2.500 pesos a testa secondo il parco",
+    "link": "https://www.xplor.travel",
+    "note": "Prezzi, formule e orari cambiano ogni anno: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.601,
+    "lng": -87.125
+  },
+  "mappa": "Parque Xplor, Playa del Carmen",
+  "fuso": "America/Cancun",
+  "aurora": "Zipline in mezzo alla giungla e jeep anfibie tra le grotte: il posto giusto per chi non resta fermo cinque minuti. Occasione per un video da urlo, ma tieni il telefono ben legato.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/xplor-xenses-xavage/1.webp",
+      "autore": "Николай Максимович",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Xplor,_Mexico_-_panoramio.jpg"
+    },
+    {
+      "file": "foto/xplor-xenses-xavage/2.webp",
+      "autore": "Николай Максимович",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Xplor,_Mexico_-_panoramio_(1).jpg"
+    },
+    {
+      "file": "foto/xplor-xenses-xavage/3.webp",
+      "autore": "Николай Максимович",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Xplor,_Mexico_-_panoramio_(3).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "qpo3vRpu7vs",
+      "titolo": "Xenses, la guida completa in meno di 5 minuti"
+    },
+    {
+      "id": "pLwyT9VJ3-g",
+      "titolo": "Xavage, il parco avventura estremo"
+    }
+  ]
+}

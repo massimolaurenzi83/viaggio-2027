@@ -1,0 +1,66 @@
+{
+  "slug": "puerto-morelos",
+  "nome": "Puerto Morelos",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 8,
+  "zona": "Puerto Morelos",
+  "durata": "Mezza giornata o una giornata",
+  "costo": "~600–900 pesos lo snorkeling in barca (circa 30–45 €)",
+  "daCancun": "30 min",
+  "descrizione": "Un tranquillo villaggio di pescatori, con la piazza e il faro storico, i localini sul mare e le barche colorate. A poche centinaia di metri dalla riva c'è la grande barriera corallina, protetta e perfetta per lo snorkeling.",
+  "curiosita": "Il faro del paese pende da una parte: dopo un uragano si è inclinato e oggi tutti lo chiamano \"el faro inclinado\".",
+  "daSapere": [
+    "La barriera davanti a Puerto Morelos fa parte del Sistema Arrecifal Mesoamericano, una delle barriere coralline più grandi del mondo, ed è parco nazionale.",
+    "Il villaggio è nato come porto per il trasporto di legname e merci.",
+    "A differenza di Cancún e Playa del Carmen, qui l'atmosfera è lenta, molto locale e meno turistica.",
+    "Il molo e il lungomare si girano in pochi minuti a piedi."
+  ],
+  "consigli": [
+    "Prenotate lo snorkeling al mattino: il mare è più calmo e la visibilità migliore.",
+    "Usate solo creme solari biodegradabili e non toccate i coralli: il parco marino è tutelato.",
+    "Cenate sul lungomare, spesso con pesce fresco, e fate una passeggiata al faro nel tardo pomeriggio.",
+    "Controllate il sargasso: ad agosto può arrivare in spiaggia, ma oltre la barriera l'acqua è di solito pulita."
+  ],
+  "posizione": {
+    "lat": 20.847,
+    "lng": -86.875
+  },
+  "mappa": "Puerto Morelos, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Il faro che pende è la Torre di Pisa del Messico: la foto con la prospettiva storta è obbligatoria. Per il resto è un paese in cui nessuno ha fretta, una vera pausa dai social.",
+  "etichette": [
+    "sargassum"
+  ],
+  "foto": [
+    {
+      "file": "foto/puerto-morelos/1.webp",
+      "autore": "Luis Fernández García",
+      "licenza": "CC BY-SA 2.5 es",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Puerto-Morelos-plaza.jpg"
+    },
+    {
+      "file": "foto/puerto-morelos/2.webp",
+      "autore": "Alfonzo Buscemi",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:PoMo_from_the_sea_-_panoramio.jpg"
+    },
+    {
+      "file": "foto/puerto-morelos/3.webp",
+      "autore": "Jaontiveros",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Muelle_de_Puerto_Morelos.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "JWHnnV2JOrk",
+      "titolo": "Puerto Morelos, snorkeling economico sulla barriera"
+    },
+    {
+      "id": "qRLYhQXSILk",
+      "titolo": "Snorkeling a Puerto Morelos"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "isla-mujeres",
+  "nome": "Isla Mujeres",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "A",
+  "numero": 3,
+  "zona": "Isla Mujeres",
+  "durata": "Una giornata",
+  "costo": "~200–250 pesos il traghetto andata e ritorno + ~900 pesos il golf cart (circa 10–12 € + 45 € il cart)",
+  "daCancun": "20 min di traghetto",
+  "descrizione": "Un'isola lunga e stretta a pochi minuti di traghetto da Cancún, con atmosfera da paesino di mare. Si gira in golf cart: Playa Norte con l'acqua bassa e calma, la scogliera di Punta Sur, il paese con i localini.",
+  "curiosita": "Il nome significa \"isola delle donne\": nel 1517 gli spagnoli vi trovarono statuette di una dea maya, probabilmente Ixchel, dea della luna e della fertilità.",
+  "daSapere": [
+    "Punta Sur, all'estremità sud, ha rovine di un santuario dedicato a Ixchel, un parco di sculture e un panorama sul mare aperto.",
+    "L'isola è lunga circa 7 km e larga meno di 1: si fa tutta in poche ore.",
+    "Playa Norte è nota per l'acqua poco profonda e tranquilla, ideale per i ragazzi.",
+    "Nei dintorni si organizzano snorkeling e immersioni sulla barriera e al vicino museo subacqueo MUSA."
+  ],
+  "consigli": [
+    "Prendete il traghetto la mattina presto, da Puerto Juárez o dalla Zona Hotelera: ad agosto le ore centrali sono roventi.",
+    "Il golf cart si noleggia con la patente e di solito si lascia un documento o una cauzione.",
+    "Portate costume, telo, acqua e crema: a Punta Sur l'ombra è poca.",
+    "Controllate la situazione del sargasso: ad agosto l'alga può comparire sul lato est."
+  ],
+  "posizione": {
+    "lat": 21.2316,
+    "lng": -86.7311
+  },
+  "mappa": "Isla Mujeres, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Girare l'isola in golf cart è come essere in un videogioco in modalità \"esplora\": a 20 all'ora e senza ansia. Fai una pausa a Playa Norte: l'acqua è così bassa e calma che sembra una piscina gigante.",
+  "etichette": [
+    "sargassum"
+  ],
+  "foto": [
+    {
+      "file": "foto/isla-mujeres/1.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_Glimpse_of_Isla_Mujeres,_Mexico_(41791699070).jpg"
+    },
+    {
+      "file": "foto/isla-mujeres/2.webp",
+      "autore": "CesarNS1980",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Coast_of_Mujeres_Island_in_Punta_Sur.jpg"
+    },
+    {
+      "file": "foto/isla-mujeres/3.webp",
+      "autore": "Kleidy Yomara Cruz Ordoñes",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Isla_Mujeres,_M%C3%A9xico.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "peUx3QmQSDI",
+      "titolo": "Isla Mujeres, il paradiso del Messico"
+    },
+    {
+      "id": "qeYrz20WTEo",
+      "titolo": "Isla Mujeres in 4K"
+    }
+  ]
+}

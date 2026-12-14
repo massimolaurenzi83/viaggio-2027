@@ -1,0 +1,70 @@
+{
+  "slug": "xel-ha",
+  "nome": "Xel-Há",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 13,
+  "zona": "Tulum nord",
+  "durata": "Un'intera giornata (6–8 ore)",
+  "costo": "~2.000–2.500 pesos a testa tutto incluso (circa 100–125 €)",
+  "daCancun": "1 h 40",
+  "descrizione": "Un parco acquatico naturale in una grande insenatura di acqua trasparente: si fa snorkeling tra i pesci, si scivola sui tubi lungo il fiume, ci si lancia dalle corde e dalle zipline. Cibo e bevande sono compresi nel biglietto.",
+  "curiosita": "Xel-Há in maya si traduce di solito come \"dove nasce l'acqua\": è una laguna dove l'acqua dolce dei fiumi sotterranei si mescola con quella del mare.",
+  "daSapere": [
+    "Il parco si trova in un'insenatura naturale che per i Maya era un luogo sacro e un porto.",
+    "Nel parco sono obbligatorie creme solari biodegradabili.",
+    "Fa parte dello stesso gruppo di Xcaret e ha formule che includono attrezzature, ristoranti e bevande.",
+    "Tra le attività più amate c'è la discesa in tubo lungo il fiume lento tra le mangrovie."
+  ],
+  "consigli": [
+    "Arrivate all'apertura e cominciate con le attività più richieste, come i tubi e lo snorkeling.",
+    "Portate costume, telo, scarpe da acqua e un cambio: la giornata è molto bagnata.",
+    "Ad agosto fa molto caldo: bevete tanta acqua e riparatevi nelle ore centrali.",
+    "Il parco è fuori città e il tragitto è lungo: valutate un trasporto organizzato."
+  ],
+  "orari": "Di solito dalla mattina al tardo pomeriggio: da verificare",
+  "biglietti": {
+    "prezzo": "~2.000–2.500 pesos a testa con formula tutto incluso",
+    "link": "https://www.xelha.com",
+    "note": "Prezzi e formule cambiano ogni anno: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.3203,
+    "lng": -87.3607
+  },
+  "mappa": "Parque Xel-Há, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Parco tutto incluso: cibo, snorkeling e scivoli a volontà. Le bevande alcoliche sono per gli adulti, tu ti godrai le versioni analcoliche e una buona dose di frullati.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/xel-ha/1.webp",
+      "autore": "O.Mustafin",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Xelha02.jpg"
+    },
+    {
+      "file": "foto/xel-ha/2.webp",
+      "autore": "O.Mustafin",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Xelha04.jpg"
+    },
+    {
+      "file": "foto/xel-ha/3.webp",
+      "autore": "Lee Vilenski",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Xelha_Eco_Park,_2019.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "Aw1Wwv8LqAg",
+      "titolo": "Xel-Há, il parco acquatico della Riviera Maya"
+    },
+    {
+      "id": "UH2i1fvpY4E",
+      "titolo": "25 cose da fare al parco Xel-Há"
+    }
+  ]
+}

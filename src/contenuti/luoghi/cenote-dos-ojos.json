@@ -1,0 +1,70 @@
+{
+  "slug": "cenote-dos-ojos",
+  "nome": "Cenote Dos Ojos e Sac Actun",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 16,
+  "zona": "Tulum nord",
+  "durata": "2 – 3 ore",
+  "costo": "~500 pesos a testa (circa 25 €)",
+  "daCancun": "1 h 45",
+  "descrizione": "Due cenote collegati da una grotta, con acqua cristallina e formazioni di stalattiti e stalagmiti. Si fa snorkeling in un mondo di luce azzurra, tra gallerie e squarci di luce, mentre i sub più esperti si addentrano nei tunnel.",
+  "curiosita": "\"Dos Ojos\" significa \"due occhi\": il nome viene dalle due grandi aperture rotonde dei cenote, che da sopra sembrano gli occhi di un viso.",
+  "daSapere": [
+    "Dos Ojos è collegato a un enorme sistema di grotte sommerse, tra i più lunghi conosciuti al mondo.",
+    "I Maya consideravano i cenote ingressi al mondo sotterraneo, luoghi sacri e fonti d'acqua dolce.",
+    "In una delle grotte, la \"Cueva de los Murciélagos\", vivono pipistrelli e ci sono stalattiti.",
+    "L'acqua è dolce, limpida e fresca tutto l'anno, di solito intorno ai 25 gradi."
+  ],
+  "consigli": [
+    "Andate al mattino presto: si evitano i gruppi e la luce nei cenote è migliore.",
+    "Fate la doccia prima di entrare e non usate crema solare né repellenti: proteggono la purezza dell'acqua.",
+    "Portate scarpe da acqua e maschera: le rocce sono scivolose e il fondale è irregolare.",
+    "Il giubbotto salvagente è obbligatorio o consigliato: l'acqua è profonda."
+  ],
+  "orari": "Di solito dalle 8 alle 17 circa: da verificare",
+  "biglietti": {
+    "prezzo": "~500 pesos a testa (snorkeling con attrezzatura a pagamento)",
+    "link": "https://www.dosojos.com",
+    "note": "Prezzi e orari cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.328,
+    "lng": -87.391
+  },
+  "mappa": "Cenote Dos Ojos, Tulum, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Acqua così limpida da sembrare una scena di un film fantasy: stalattiti sopra di te e raggi di luce che scendono. Se hai paura del buio, tieni la torcia a portata di mano. Per i selfie in acqua: attenzione al telefono.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-dos-ojos/1.webp",
+      "autore": "Dag Lindgren",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Entrance_to_Dos_Ojos.JPG"
+    },
+    {
+      "file": "foto/cenote-dos-ojos/2.webp",
+      "autore": "Serge Melki from Indianapolis, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Dos_Ojos_Cenote_(4313199137).jpg"
+    },
+    {
+      "file": "foto/cenote-dos-ojos/3.webp",
+      "autore": "Serge Melki from Indianapolis, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Dos_Ojos_Cenote_(4313934532).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "R89kxH1CBfs",
+      "titolo": "Cenote Dos Ojos, tutto quello che c'è da sapere"
+    },
+    {
+      "id": "OHW4Dn5t-8g",
+      "titolo": "Cenote Dos Ojos a Tulum, costi e consigli"
+    }
+  ]
+}

@@ -37,3 +37,22 @@
 - tgi-fridays: se la sede di Times Square è ancora aperta (la catena ha chiuso diversi locali); coordinate indicative.
 - five-guys: sede di Manhattan più comoda (coordinate indicative di Times Square); prezzi.
 - mcdonalds: indirizzo esatto del locale di Times Square (coordinate indicative); prezzi.
+
+## Messico, sezioni A e B (lotto 4)
+
+- cancun-zona-hotelera: situazione del sargasso ad agosto; coordinate (Playa Delfines) indicative.
+- musa-museo-subacqueo: prezzi dei tour (~700–1.200 pesos) e quale sala si visita (Nizuc o Manchones); coordinate indicative (Punta Nizuc).
+- isla-mujeres: prezzo traghetto (~200–250 pesos A/R), noleggio golf cart (~900 pesos), orari delle corse da Puerto Juárez.
+- isla-contoy: prezzo della gita (~1.800–2.500 pesos), tetto giornaliero di visitatori, giorni di chiusura del parco, obbligo di prenotare con operatore autorizzato.
+- holbox: orari e prezzo del traghetto da Chiquilá (~300 pesos A/R, ultima corsa), mesi migliori per il plancton bioluminescente.
+- squalo-balena: stagione (giugno–settembre), prezzo del tour (~2.500–3.500 pesos), regole su numero di nuotatori e giubbotto.
+- coco-bongo: età minima per i minorenni (Aurora ha 15 anni), prezzi, formule e orari degli spettacoli (circa 22–3).
+- puerto-morelos: prezzo dello snorkeling (~600–900 pesos) e tassa del parco marino.
+- ruta-de-los-cenotes: prezzi per cenote (~200–500 pesos) e quali sono aperti; coordinate indicative della strada.
+- playa-del-carmen: situazione del sargasso sulle spiagge.
+- cozumel: prezzo traghetto (~400 pesos A/R) e orari delle corse da Playa del Carmen, prezzo dello snorkeling a Palancar.
+- xcaret: prezzo (~2.500–3.300 pesos), formule, orario e inizio dello spettacolo México Espectacular.
+- xel-ha: prezzo tutto incluso (~2.000–2.500 pesos), orari, formule.
+- xplor-xenses-xavage: prezzi, orari, limiti di età e altezza; sede esatta di Xavage (coordinate indicative di Xplor).
+- akumal: prezzo del tour con guida (~500–900 pesos), regole su guida e giubbotto obbligatori, tassa d'ingresso alla baia.
+- cenote-dos-ojos: prezzo d'ingresso (~500 pesos) e orari (circa 8–17).

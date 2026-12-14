@@ -1,0 +1,64 @@
+{
+  "slug": "isla-contoy",
+  "nome": "Isla Contoy",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "A",
+  "numero": 4,
+  "zona": "Isla Mujeres",
+  "durata": "Una giornata intera",
+  "costo": "~1.800–2.500 pesos a testa con la gita (circa 90–125 €)",
+  "daCancun": "Gita in barca di un giorno",
+  "descrizione": "Una piccola isola deserta e protetta, il paradiso degli uccelli marini: pellicani, fregate e cormorani tra mangrovie e spiagge senza nessun hotel. Si va solo con escursioni autorizzate da Isla Mujeres o Cancún, con snorkeling e pranzo a base di pesce.",
+  "curiosita": "Sull'isola nidificano più di cento specie di uccelli e sulle sue spiagge depongono le uova diverse specie di tartarughe marine.",
+  "daSapere": [
+    "Isla Contoy è parco nazionale dal 1998: non c'è alcuna struttura turistica oltre a un piccolo centro visitatori.",
+    "Ogni giorno possono entrare solo un numero limitato di visitatori, per questo bisogna prenotare con anticipo.",
+    "Le barche partono di solito da Isla Mujeres e il viaggio dura circa un'ora e mezza, con soste per snorkeling.",
+    "Sull'isola si cammina su sentieri e c'è una torre per osservare gli uccelli."
+  ],
+  "consigli": [
+    "Prenotate con un operatore autorizzato dal parco e con largo anticipo: i posti sono limitati.",
+    "Portate crema solare biodegradabile: le creme normali sono spesso vietate perché danneggiano l'ecosistema.",
+    "Il mare può essere mosso: chi soffre il mal di mare prenda una pastiglia prima.",
+    "Cappello, occhiali e maglietta anti-UV: sull'isola ci sono poche ombre."
+  ],
+  "posizione": {
+    "lat": 21.49,
+    "lng": -86.799
+  },
+  "mappa": "Isla Contoy, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Un'isola deserta vera, tipo \"Cast Away\" (che però è stato girato alle Figi). Qui non troverai Wilson, ma pellicani e fregate che sembrano usciti da un documentario.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/isla-contoy/1.webp",
+      "autore": "Peter Maas 16:07, 3 December 2006 (UTC)",
+      "licenza": "CC BY-SA 2.5",
+      "fonte": "https://commons.wikimedia.org/wiki/File:IslaContoy-PeterMaas.JPG"
+    },
+    {
+      "file": "foto/isla-contoy/2.webp",
+      "autore": "Suwanosejima",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Fragatas_en_vuelo,_Parque_Nacional_Isla_Contoy,_Quintana_Roo.jpg"
+    },
+    {
+      "file": "foto/isla-contoy/3.webp",
+      "autore": "Giorgio Galeotti",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Isla_Contoy_-_Quintana_Roo,_Mexico_-_August_18,_2014_01.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "8pTy1koJ5os",
+      "titolo": "Incredibile Isla Contoy"
+    },
+    {
+      "id": "xQBPL2qnO7o",
+      "titolo": "Isla Contoy e Isla Mujeres, due isole da sogno"
+    }
+  ]
+}

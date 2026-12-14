@@ -1,0 +1,66 @@
+{
+  "slug": "cancun-zona-hotelera",
+  "nome": "Cancún – Zona Hotelera e spiagge",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "A",
+  "numero": 1,
+  "zona": "Cancún",
+  "durata": "Una mezza giornata o più",
+  "costo": "Gratis (le spiagge sono pubbliche)",
+  "daCancun": "0 min",
+  "descrizione": "Una lunga lingua di sabbia a forma di sette, stretta tra il mare caraibico e la laguna, con spiagge bianche e acqua turchese. Qui si trovano i grandi hotel, ma anche le spiagge pubbliche come Playa Delfines e Playa Tortugas, con il mare più bello e senza biglietto d'ingresso.",
+  "curiosita": "Fino ai primi anni Settanta qui c'erano quasi solo palme e pescatori: la Zona Hotelera è stata progettata a tavolino dal governo messicano per creare una nuova meta turistica.",
+  "daSapere": [
+    "La zona si percorre tutta lungo il Boulevard Kukulcán, una strada di circa 20 km con i \"chilometri\" come indicazioni per trovare hotel e locali.",
+    "In Messico le spiagge sono pubbliche: anche davanti agli hotel si può passare sulla sabbia.",
+    "Il nome Cancún viene dal maya e si traduce di solito con \"nido di serpenti\".",
+    "Il mare più calmo è sul lato nord, verso Playa Tortugas; Playa Delfines è la più aperta e ventosa, con onde più grandi."
+  ],
+  "consigli": [
+    "Ad agosto fa molto caldo e umido: andate al mare la mattina presto o nel tardo pomeriggio, con cappello, crema e tanta acqua.",
+    "Prima di partire controllate online come sta il sargasso: ad agosto può comparire in alcune spiagge.",
+    "Con il vento forte Playa Delfines può avere correnti: nuotate dove ci sono i bagnini.",
+    "Gli autobus urbani percorrono la Zona Hotelera e costano poco, ma sono affollati: in 5 un taxi o un'app possono convenire."
+  ],
+  "posizione": {
+    "lat": 21.0585,
+    "lng": -86.779
+  },
+  "mappa": "Playa Delfines, Cancún",
+  "fuso": "America/Cancun",
+  "aurora": "Fatti la foto di rito con la grande scritta colorata CANCÚN a Playa Delfines: è il momento perfetto per una storia. Il mare è quel turchese che di solito vedi solo con i filtri, ma qui è vero.",
+  "etichette": [
+    "sargassum"
+  ],
+  "foto": [
+    {
+      "file": "foto/cancun-zona-hotelera/1.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22143397586).jpg"
+    },
+    {
+      "file": "foto/cancun-zona-hotelera/2.webp",
+      "autore": "Matthew T Rader",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_beautiful_beach_in_Cancun,_Mexico.jpg"
+    },
+    {
+      "file": "foto/cancun-zona-hotelera/3.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22179809191).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "CARg2w-pDmE",
+      "titolo": "Le spiagge della Zona Hotelera in 6 minuti"
+    },
+    {
+      "id": "pFOfJoDpYw0",
+      "titolo": "Cancún vista dal drone, tutta la Zona Hotelera"
+    }
+  ]
+}

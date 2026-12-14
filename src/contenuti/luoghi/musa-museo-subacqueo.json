@@ -1,0 +1,58 @@
+{
+  "slug": "musa-museo-subacqueo",
+  "nome": "MUSA – Museo Subacqueo",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "A",
+  "numero": 2,
+  "zona": "Cancún / Isla Mujeres",
+  "durata": "Mezza giornata",
+  "costo": "~700–1.200 pesos a testa con barca o snorkeling (circa 35–60 €)",
+  "daCancun": "0–30 min",
+  "descrizione": "Un museo d'arte sotto il mare: centinaia di statue a grandezza naturale, adagiate sul fondale sabbioso a pochi metri di profondità. Si vedono con la maschera da snorkeling oppure dalla barca con il fondo di vetro, e col passare degli anni coralli e alghe le stanno trasformando in una barriera vivente.",
+  "curiosita": "Molte statue sono calchi di persone reali, tra cui abitanti dell'isola: il loro volto è davvero sotto il mare, trasformato piano piano in un piccolo reef.",
+  "daSapere": [
+    "Il MUSA è stato creato nel 2009 dallo scultore britannico Jason deCaires Taylor, insieme al parco marino messicano.",
+    "Le sculture sono in cemento speciale a pH neutro, pensato per far attaccare coralli e altri organismi marini.",
+    "Il museo ha più sale: una a Punta Nizuc, vicino a Cancún, e una a Manchones, vicino a Isla Mujeres, più profonda.",
+    "Le statue servono anche ad attirare i visitatori lontano dalle barriere naturali, che così soffrono meno."
+  ],
+  "consigli": [
+    "Prenotate un'escursione con gruppo piccolo e al mattino: l'acqua è più limpida e c'è meno vento.",
+    "Non toccate le statue e non salite sopra: i coralli sono vivi e fragili.",
+    "Usate solo crema solare biodegradabile (spesso obbligatoria) e portate una maglietta anti-UV.",
+    "Se qualcuno non vuole fare snorkeling, la barca con il fondo di vetro permette di vedere comunque il museo."
+  ],
+  "posizione": {
+    "lat": 21.0035,
+    "lng": -86.7745
+  },
+  "mappa": "MUSA Museo Subacuático de Arte, Punta Nizuc, Cancún",
+  "fuso": "America/Cancun",
+  "aurora": "Statue sotto il mare con facce di persone vere: sembra l'ambientazione di un gioco di avventura. È un museo dove nessuno ti dice \"silenzio\", ma in compenso hai il boccaglio in bocca e non puoi parlare comunque.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/musa-museo-subacqueo/1.webp",
+      "autore": "allenran 917 from Tampa, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:DSCN0626_(14108251890).jpg"
+    },
+    {
+      "file": "foto/musa-museo-subacqueo/2.webp",
+      "autore": "Andy Blackledge from Scottsdale, AZ, USA",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Volkswagen_Underwater_(21722501543).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "hmreYJdeIIs",
+      "titolo": "Il Museo Subacqueo di Cancún"
+    },
+    {
+      "id": "KdYcGILxuhc",
+      "titolo": "MUSA visto da vicino durante un'escursione"
+    }
+  ]
+}

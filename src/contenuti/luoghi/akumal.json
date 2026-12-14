@@ -1,0 +1,60 @@
+{
+  "slug": "akumal",
+  "nome": "Akumal",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 15,
+  "zona": "Akumal",
+  "durata": "Mezza giornata",
+  "costo": "~500–900 pesos a testa con guida (circa 25–45 €)",
+  "daCancun": "1 h 30",
+  "descrizione": "Una baia tranquilla e ricca di vita, famosa per le tartarughe marine verdi che brucano l'erba sul fondale. Si nuota con maschera e boccaglio, accompagnati da una guida e seguendo regole precise a tutela degli animali.",
+  "curiosita": "Akumal in maya si traduce di solito come \"luogo delle tartarughe\": le tartarughe verdi qui vengono a mangiare le praterie di erba marina.",
+  "daSapere": [
+    "La baia è una zona protetta e le tartarughe sono animali selvatici: non vanno toccate né disturbate.",
+    "Con la guida si impara a nuotare senza avvicinarsi troppo; il giubbotto salvagente è di solito obbligatorio.",
+    "Nei mesi estivi le tartarughe marine vengono a deporre le uova di notte sulle spiagge della zona, ma si osservano solo con escursioni guidate.",
+    "Intorno alla baia ci sono anche cenote e grotte, da visitare con tour organizzati."
+  ],
+  "consigli": [
+    "Andate al mattino presto: ci sono meno persone e le tartarughe sono più attive.",
+    "Niente crema solare in acqua: usate una maglietta anti-UV e una protezione biodegradabile messa in anticipo.",
+    "Seguite sempre le istruzioni della guida e non inseguite gli animali.",
+    "Ad agosto controllate se c'è molto sargasso in baia: può ridurre la visibilità."
+  ],
+  "posizione": {
+    "lat": 20.396,
+    "lng": -87.315
+  },
+  "mappa": "Akumal Bay, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Nuotare con le tartarughe è come finire dentro \"Alla ricerca di Nemo\", tra Crush e compagni. Le regole sono semplici: guardare con rispetto e niente selfie da troppo vicino.",
+  "etichette": [
+    "sargassum"
+  ],
+  "foto": [
+    {
+      "file": "foto/akumal/1.webp",
+      "autore": "Ken Thomas",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Akumal_Half-moon_Bay-27527-2.jpg"
+    },
+    {
+      "file": "foto/akumal/2.webp",
+      "autore": "Andresvilla92",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:GreenSeaTurtlesAkumalCancunMexico05.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "U3g0OED4Ro8",
+      "titolo": "Nuotare con le tartarughe ad Akumal"
+    },
+    {
+      "id": "DwqcQbCvnUU",
+      "titolo": "Akumal, un paradiso tra le tartarughe"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "coco-bongo",
+  "nome": "Coco Bongo",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "A",
+  "numero": 7,
+  "zona": "Cancún",
+  "durata": "Circa 3 ore (serata)",
+  "costo": "~1.500–3.000 pesos a testa (circa 75–150 €)",
+  "daCancun": "0 min",
+  "descrizione": "Il locale-spettacolo più famoso di Cancún: musica a volume altissimo, acrobati che volano sopra il pubblico, imitazioni di cantanti e personaggi del cinema, coriandoli e luci. Più che una discoteca è un vero show a ritmo continuo.",
+  "curiosita": "Il Coco Bongo ha aperto a Cancún nel 1997 ed è considerato un'istituzione della città: da allora ha aperto sedi anche in altre località e all'estero.",
+  "daSapere": [
+    "Lo spettacolo alterna numeri di acrobati, ballerini e imitatori che ripropongono canzoni e film famosi.",
+    "Il locale si trova nel centro commerciale Forum by the Sea, in Zona Hotelera, il cuore della vita notturna di Cancún.",
+    "Ci sono diverse formule di biglietto: la più economica è con posti in piedi, quelle più care includono tavoli e altri extra.",
+    "Il pubblico è fatto in gran parte di turisti da tutto il mondo."
+  ],
+  "consigli": [
+    "Verificate prima l'età minima: il locale è pensato per un pubblico adulto e per i minorenni potrebbero esserci limiti o orari specifici.",
+    "Prenotate online con anticipo per evitare le code e scegliere la formula.",
+    "Portate pochi oggetti: borse e zaini grandi di solito non si possono tenere e il locale è affollato.",
+    "Bevete acqua e vestitevi a strati: fuori fa caldo, dentro l'aria condizionata è forte."
+  ],
+  "orari": "Di solito la sera, con più spettacoli (circa dalle 22 alle 3 di notte): da verificare",
+  "biglietti": {
+    "prezzo": "~1.500–3.000 pesos a testa secondo la formula",
+    "link": "https://www.cocobongo.com",
+    "note": "Prezzi e orari cambiano spesso; da verificare anche la regola sull'età minima."
+  },
+  "posizione": {
+    "lat": 21.1355,
+    "lng": -86.7466
+  },
+  "mappa": "Coco Bongo Cancún, Forum by the Sea, Boulevard Kukulcán",
+  "fuso": "America/Cancun",
+  "aurora": "Le formule \"open bar\" sono pensate per i maggiorenni: tu avrai l'analcolico, ma di sicuro i posti migliori per i video. Prepara un racconto da condividere con la classe.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/coco-bongo/1.webp",
+      "autore": "MARELBU",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Boulevard_Kukulcan,_Zona_Hotelera,_Canc%C3%BAn,_Mexico_-_panoramio_(23).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "HVcHieI2kWw",
+      "titolo": "Lo spettacolo del Coco Bongo a Cancún"
+    },
+    {
+      "id": "MZrefd2qPJA",
+      "titolo": "I momenti migliori dello show del Coco Bongo"
+    }
+  ]
+}

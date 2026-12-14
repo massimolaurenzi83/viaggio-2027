@@ -1,0 +1,60 @@
+{
+  "slug": "playa-del-carmen",
+  "nome": "Playa del Carmen e la Quinta Avenida",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 10,
+  "zona": "Playa del Carmen",
+  "durata": "Mezza giornata o una serata",
+  "costo": "Gratis; spese per cibo e shopping",
+  "daCancun": "1 h",
+  "descrizione": "La città più vivace della Riviera Maya, con una lunga strada pedonale piena di negozi, locali, musica e artisti di strada: la Quinta Avenida. A pochi passi ci sono la spiaggia e il molo dei traghetti per Cozumel.",
+  "curiosita": "Fino agli anni Settanta era un villaggio di poche case: oggi è una delle città del Messico che crescono più in fretta.",
+  "daSapere": [
+    "Il luogo era un porto per i pellegrini maya diretti a Cozumel, e si chiamava Xaman-Ha, \"acque del nord\".",
+    "La Quinta Avenida è pedonale per vari chilometri ed è il cuore del passeggio serale.",
+    "Il molo da cui partono i traghetti per Cozumel è vicino al Parque Los Fundadores.",
+    "Le spiagge più tranquille sono verso nord, lontano dalla folla della Quinta."
+  ],
+  "consigli": [
+    "Passeggiate alla sera quando il caldo cala: ad agosto di giorno sulla Quinta si soffre.",
+    "Nei negozi i prezzi sono spesso trattabili: chiedete uno sconto con gentilezza.",
+    "Venditori e procacciatori possono essere insistenti: dire \"no, gracias\" con calma di solito basta.",
+    "Controllate il sargasso sulla spiaggia: ad agosto può esserci in alcune zone."
+  ],
+  "posizione": {
+    "lat": 20.6285,
+    "lng": -87.073
+  },
+  "mappa": "Quinta Avenida, Playa del Carmen",
+  "fuso": "America/Cancun",
+  "aurora": "Lungo la Quinta ci sono negozi di braccialetti, gonne colorate e dolci per ogni gusto: è la zona ideale per i souvenir. In più ci sono artisti di strada e musicisti: il tuo feed avrà di che sfamarsi.",
+  "etichette": [
+    "sargassum"
+  ],
+  "foto": [
+    {
+      "file": "foto/playa-del-carmen/1.webp",
+      "autore": "Amber Funderburk Vyn",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:PalmTreesWhiteSandPlayadelCarmen.jpg"
+    },
+    {
+      "file": "foto/playa-del-carmen/2.webp",
+      "autore": "Northwest",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Quinta_Avenida_(2026).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "9_yY1QUp64g",
+      "titolo": "La Quinta Avenida di Playa del Carmen, guida"
+    },
+    {
+      "id": "qjULG0zfPXM",
+      "titolo": "Cosa vedere sulla Quinta Avenida"
+    }
+  ]
+}

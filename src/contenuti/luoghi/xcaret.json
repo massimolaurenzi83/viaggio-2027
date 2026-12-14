@@ -1,0 +1,72 @@
+{
+  "slug": "xcaret",
+  "nome": "Parco Xcaret",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 12,
+  "zona": "Playa del Carmen",
+  "durata": "Un'intera giornata (8–10 ore)",
+  "costo": "~2.500–3.300 pesos a testa (circa 125–165 €)",
+  "daCancun": "1 h 10",
+  "descrizione": "Un enorme parco eco-archeologico: fiumi sotterranei da percorrere a nuoto, cenote, spiagge, un acquario, animali messicani e rovine maya. La sera si chiude con México Espectacular, un grande show con centinaia di artisti.",
+  "curiosita": "Al posto del parco c'era un'antica località maya chiamata Polé, uno dei porti da cui si partiva per Cozumel: le rovine sono ancora nel parco.",
+  "daSapere": [
+    "Il nome \"Xcaret\" viene dal maya e si traduce di solito come \"piccola baia\" o \"caleta\".",
+    "Il parco è nato nel 1990 e oggi è il centro di un gruppo che gestisce anche Xel-Há, Xplor e altri parchi.",
+    "Per proteggere i fiumi sotterranei si usano solo creme solari biodegradabili, che si trovano all'ingresso.",
+    "México Espectacular racconta storia e tradizioni del Messico con musica, danze e giochi, in uno spettacolo di circa un'ora e mezza."
+  ],
+  "consigli": [
+    "Arrivate all'apertura: il parco è grande e ci sono molte code, soprattutto per i fiumi.",
+    "Portate costume, scarpe da acqua, asciugamano e un cambio: ad agosto si passa molto tempo bagnati.",
+    "Decidete prima quali attività fare: in una giornata non si riesce a vedere tutto.",
+    "Per lo spettacolo serale conviene prendere i posti con anticipo; inizia di solito verso sera."
+  ],
+  "orari": "Di solito dalla mattina fino a sera tarda, con lo spettacolo serale: da verificare",
+  "biglietti": {
+    "prezzo": "~2.500–3.300 pesos a testa secondo la formula (con o senza pasti e trasporto)",
+    "link": "https://www.xcaret.com",
+    "note": "Prezzi e formule cambiano ogni anno: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.579,
+    "lng": -87.119
+  },
+  "mappa": "Parque Xcaret, Playa del Carmen",
+  "fuso": "America/Cancun",
+  "aurora": "C'è il fiume sotterraneo dove si nuota nel buio, tra le grotte: bellissimo, ma il telefono tienilo in una custodia stagna. Lo spettacolo serale è una piccola enciclopedia del Messico messa in scena.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/xcaret/1.webp",
+      "autore": "Tativert",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Xcaret_Letras.jpg"
+    },
+    {
+      "file": "foto/xcaret/2.webp",
+      "autore": "Kikanona22",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Entrada_al_Parque_de_Xcaret.jpg"
+    },
+    {
+      "file": "foto/xcaret/3.webp",
+      "autore": "Silvio Chiozini",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:2009_Xcaret_-_Mexico_-_panoramio.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "ANAm8mHilhQ",
+      "titolo": "30 cose da fare al parco Xcaret"
+    },
+    {
+      "id": "d-fT8cwQq2g",
+      "titolo": "Le attrazioni del parco Xcaret"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "squalo-balena",
+  "nome": "Nuotata con lo squalo balena",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "A",
+  "numero": 6,
+  "zona": "Holbox / Isla Mujeres",
+  "durata": "Una giornata (gita di 5–6 ore in mare)",
+  "costo": "~2.500–3.500 pesos a testa (circa 125–175 €)",
+  "daCancun": "Gita di un giorno",
+  "descrizione": "Nuotare accanto al pesce più grande del mondo, un gigante gentile che si nutre filtrando il plancton. Le gite partono da Holbox, Isla Mujeres o Cancún nei mesi estivi: si sale in barca, si cerca lo squalo e, in piccoli gruppi con la guida, ci si tuffa con maschera e boccaglio.",
+  "curiosita": "Lo squalo balena può superare i 12 metri, ma è innocuo per l'uomo: si nutre filtrando l'acqua e non caccia pesci grandi né persone.",
+  "daSapere": [
+    "Il periodo migliore è circa da giugno a settembre, quando grandi gruppi si radunano al largo di Holbox e Isla Mujeres per nutrirsi.",
+    "Per tutelare gli animali entrano in acqua pochi turisti per volta, con la guida, e si deve restare a distanza.",
+    "Il giubbotto salvagente è quasi sempre obbligatorio e gli squali non si toccano.",
+    "Non esistono garanzie di incontro: è un animale selvatico, ma in stagione gli avvistamenti sono molto frequenti."
+  ],
+  "consigli": [
+    "Prenotate un'agenzia seria, con permesso, gruppi piccoli e regole chiare sul rispetto degli animali.",
+    "Partite al mattino: il mare è più calmo e c'è meno rischio di temporali pomeridiani.",
+    "Prendete una pastiglia contro il mal di mare e portate crema solare biodegradabile (spesso obbligatoria).",
+    "Niente flash e niente inseguimenti: nuotate piano e a distanza, secondo le indicazioni della guida."
+  ],
+  "posizione": {
+    "lat": 21.59,
+    "lng": -87.28
+  },
+  "mappa": "Holbox, tour squalo balena, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Ricordi Destiny, lo squalo balena miope di \"Alla ricerca di Dory\"? Qui ne trovi di veri, enormi e tranquillissimi. Spoiler: nessuno ti chiederà di parlare la loro lingua.",
+  "etichette": [
+    "in-stagione"
+  ],
+  "foto": [
+    {
+      "file": "foto/squalo-balena/1.webp",
+      "autore": "Glaoadare",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Oeil_et_spiracle_requin-baleine.JPG"
+    },
+    {
+      "file": "foto/squalo-balena/2.webp",
+      "autore": "Shiyam ElkCloner",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Dharavandhoo_Thila_-_hanifaru_Bay_-_Snorkeling_with_whale_shark.JPG"
+    },
+    {
+      "file": "foto/squalo-balena/3.webp",
+      "autore": "Crystaldive",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Whaleshark_at_Koh_Tao.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "ykqcCCqOaGY",
+      "titolo": "Nuotare con lo squalo balena a Holbox"
+    },
+    {
+      "id": "6r68ATfWve8",
+      "titolo": "Snorkeling con lo squalo balena a Holbox"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "cozumel",
+  "nome": "Cozumel",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "B",
+  "numero": 11,
+  "zona": "Cozumel",
+  "durata": "Una giornata",
+  "costo": "~400 pesos il traghetto A/R + ~1.000 pesos lo snorkeling (circa 20 € + 50 €)",
+  "daCancun": "1 h + 45 min di traghetto",
+  "descrizione": "La più grande isola del Messico caraibico, famosa nel mondo per le sue barriere coralline. Si arriva in traghetto da Playa del Carmen e si può fare snorkeling o immersione, oppure girare l'isola in auto fra spiagge e il paese di San Miguel.",
+  "curiosita": "Cozumel è stata resa celebre dal navigatore Jacques Cousteau, che negli anni Sessanta ne fece conoscere le barriere, Palancar in primis.",
+  "daSapere": [
+    "Per i Maya era un'isola sacra: le donne vi andavano in pellegrinaggio per onorare Ixchel, dea della luna e della fertilità.",
+    "La barriera di Palancar è una delle più belle del mondo, con pareti, canyon e grotte sottomarine.",
+    "Cozumel è anche meta di grandi navi da crociera, che affollano il centro nelle ore centrali.",
+    "Il lato est dell'isola è selvaggio e battuto dal vento; quello ovest ha acque calme e limpide."
+  ],
+  "consigli": [
+    "Partite con i primi traghetti per godervi l'isola prima della folla delle navi da crociera.",
+    "Per lo snorkeling scegliete un tour con barca e guida: la corrente è spesso forte lungo la barriera.",
+    "Per girare l'isola si noleggiano scooter, auto o golf cart: valutate bene caldo e sole.",
+    "Mettete crema biodegradabile e non toccate i coralli."
+  ],
+  "orari": "I traghetti da Playa del Carmen partono circa ogni ora, dalla mattina alla sera (da verificare)",
+  "posizione": {
+    "lat": 20.51,
+    "lng": -86.949
+  },
+  "mappa": "Cozumel, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Sulle barriere ci sono più pesci che persone (almeno finché non arrivano le navi da crociera): sembra la scena di un documentario. Sott'acqua la regola è \"guarda, non toccare\".",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cozumel/1.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Beautiful_Cozumel_reef_(21381884252).jpg"
+    },
+    {
+      "file": "foto/cozumel/2.webp",
+      "autore": "Bz3rk",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cozumel_Panorama.jpg"
+    },
+    {
+      "file": "foto/cozumel/3.webp",
+      "autore": "Matthew T Rader",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Arrecifes_de_Cozumel_National_Park.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "1Ev4NmEBF0U",
+      "titolo": "I 3 migliori spot di snorkeling a Cozumel"
+    },
+    {
+      "id": "8lN-hrxZnB4",
+      "titolo": "Snorkeling a Cozumel: Palancar, Columbia e El Cielo"
+    }
+  ]
+}
