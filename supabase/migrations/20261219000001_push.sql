@@ -19,7 +19,9 @@ create table public.push_queue (
   url text not null default '/',
   quando timestamptz not null default now(),
   chiave text unique,
-  inviata boolean not null default false
+  inviata boolean not null default false,
+  -- Prenotata da un invio in corso (la funzione del server): un altro invio sovrapposto non la riprende.
+  in_invio_dal timestamptz
 );
 create index push_queue_da_inviare on public.push_queue (quando) where not inviata;
 
@@ -88,6 +90,30 @@ $$;
 create trigger avvisa_gruppo after insert on public.activity for each row execute function public._avvisa_gruppo();
 
 -- Notifiche programmate (da chiamare ogni giorno, per il giorno dopo e per oggi) -----------------------
+/** Fuso del posto in cui si è quel giorno: New York, Cancún (Messico) o Roma fuori dal viaggio. */
+create or replace function public._fuso_del_giorno(p_giorno date)
+returns text language sql stable security definer set search_path = public, extensions
+as $$
+  select case
+    when s.data_inizio is null then 'Europe/Rome'
+    when p_giorno >= s.data_inizio + case when s.ordine = 'ny-mx' then 0 else 10 end
+     and p_giorno < s.data_inizio + case when s.ordine = 'ny-mx' then 4 else 14 end then 'America/New_York'
+    when p_giorno >= s.data_inizio and p_giorno < s.data_inizio + 14 then 'America/Cancun'
+    else 'Europe/Rome' end
+  from public.itinerary_settings s where s.id = 1
+$$;
+
+/** Prenotazione cambiata o tolta: via i promemoria non ancora inviati (prepara_notifiche li riscrive se servono). */
+create or replace function public._pulisci_promemoria()
+returns trigger language plpgsql security definer set search_path = public, extensions
+as $$
+begin
+  delete from public.push_queue where chiave like 'pren-' || old.id || '-%' and not inviata;
+  return null;
+end
+$$;
+create trigger pulisci_promemoria after update or delete on public.bookings for each row execute function public._pulisci_promemoria();
+
 create or replace function public.prepara_notifiche(p_oggi date)
 returns void language plpgsql volatile security definer set search_path = public, extensions
 as $$
@@ -102,11 +128,16 @@ begin
   inizio_mx := s.data_inizio + case when s.ordine = 'ny-mx' then 4 else 0 end;
   fine := s.data_inizio + 14;
 
-  -- Promemoria delle prenotazioni di domani: alle 20 di oggi, ora del luogo della prenotazione.
+  -- Promemoria delle prenotazioni di domani: alle 20 di oggi, nell'ora del posto in cui si è stasera
+  -- (la sera prima del volo d'andata si è ancora in Italia). Una sola notifica per prenotazione e persona:
+  -- se la prenotazione cambia, quella non ancora inviata si riscrive.
   for b in select * from public.bookings where data = p_oggi + 1 loop
     for p in select id from public.participants loop
-      perform public._accoda(p.id, 'promemoria', 'Domani: ' || b.titolo, coalesce('Ore ' || (b.dati ->> 'ora'), 'Controlla i dettagli') || ' · apri la prenotazione',
-        '/prenotazioni', (p_oggi + time '20:00') at time zone coalesce(b.fuso, 'Europe/Rome'), 'pren-' || b.id || '-' || b.aggiornato_il || '-' || p.id);
+      delete from public.push_queue where chiave = 'pren-' || b.id || '-' || p.id and not inviata;
+      perform public._accoda(p.id, 'promemoria', 'Domani: ' || b.titolo,
+        coalesce('Ore ' || coalesce(b.dati ->> 'partenza', b.dati ->> 'ora', b.dati ->> 'oraRitiro'),
+                 case when b.tipo = 'hotel' then 'Check-in' else 'Controlla i dettagli' end) || ' · apri la prenotazione',
+        '/prenotazioni', (p_oggi + time '20:00') at time zone public._fuso_del_giorno(p_oggi), 'pren-' || b.id || '-' || p.id);
     end loop;
   end loop;
 
@@ -155,14 +186,29 @@ end
 $$;
 
 -- Per la funzione del server (service_role) ------------------------------------------------------
+/**
+ * Le notifiche da mandare adesso, "prenotate" per questo invio: un invio sovrapposto non le riprende,
+ * e se nessuno conferma (segna_inviate) tornano disponibili dopo 10 minuti. Le preferenze si ricontrollano qui:
+ * chi ha appena spento un tipo non riceve nemmeno quelle già in coda.
+ */
 create or replace function public.da_inviare(p_ora timestamptz)
 returns table (id bigint, partecipante uuid, tipo text, titolo text, testo text, url text)
-language sql stable security definer set search_path = public, extensions
+language plpgsql volatile security definer set search_path = public, extensions
 as $$
-  select q.id, q.partecipante, q.tipo, q.titolo, q.testo, q.url from public.push_queue q
-  where not q.inviata and q.quando <= p_ora and q.quando > p_ora - interval '6 hours'
-    and not (q.tipo = 'parola' and exists (select 1 from public.push_stato st where st.partecipante = q.partecipante and st.ascolto_fino > p_ora))
-  order by q.quando
+begin
+  return query
+  with scelte as (
+    select q.id from public.push_queue q
+    where not q.inviata and q.quando <= p_ora and q.quando > p_ora - interval '6 hours'
+      and (q.in_invio_dal is null or q.in_invio_dal < p_ora - interval '10 minutes')
+      and public._vuole(q.partecipante, q.tipo)
+      and not (q.tipo = 'parola' and exists (select 1 from public.push_stato st where st.partecipante = q.partecipante and st.ascolto_fino > p_ora))
+    order by q.quando
+    for update of q skip locked
+  )
+  update public.push_queue u set in_invio_dal = p_ora from scelte where u.id = scelte.id
+  returning u.id, u.partecipante, u.tipo, u.titolo, u.testo, u.url;
+end
 $$;
 
 create or replace function public.segna_inviate(p_ids bigint[])
@@ -174,6 +220,7 @@ declare f text;
 begin
   foreach f in array array[
     'public._vuole(uuid, text)', 'public._accoda(uuid, text, text, text, text, timestamptz, text)', 'public._avvisa_gruppo()',
+    'public._fuso_del_giorno(date)', 'public._pulisci_promemoria()',
     'public.prepara_notifiche(date)', 'public.da_inviare(timestamptz)', 'public.segna_inviate(bigint[])'
   ] loop
     execute format('revoke execute on function %s from public, anon, authenticated', f);

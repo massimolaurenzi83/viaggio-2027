@@ -29,7 +29,7 @@ describe('Sfida fotografica', () => {
     render(<ApiGiochiProvider api={api}><SfidaFoto slug="chichen-itza" /></ApiGiochiProvider>)
     const file = new File(['x'], 'foto.jpg', { type: 'image/jpeg' })
     await userEvent.upload(await screen.findByLabelText('Scatta la foto della sfida'), file)
-    expect(api.inviaSfida).toHaveBeenCalledWith('chichen-itza', expect.any(Blob))
+    expect(api.inviaSfida).toHaveBeenCalledWith('chichen-itza', expect.any(Blob), undefined)
     expect(await screen.findByText(/\+15 punti/)).toBeInTheDocument()
   })
 

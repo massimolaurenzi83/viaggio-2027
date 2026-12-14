@@ -70,6 +70,14 @@ begin
 end
 $$;
 
+/** Per il servizio dell'HP: la foto è di chi chiama ed è ancora in attesa dell'originale? */
+create or replace function public.originale_atteso(p_id uuid)
+returns boolean language sql stable security definer set search_path = public, extensions
+as $$
+  select exists (select 1 from public.photos where id = p_id and stato_hp = 'attesa'
+    and autore = public.current_participant_id())
+$$;
+
 /** Byte usati su Supabase: album più le foto delle sfide (stimate a 300 KB l'una, già ridotte allo stesso modo). */
 create or replace function public.spazio_album()
 returns bigint language plpgsql stable security definer set search_path = public, extensions
@@ -85,7 +93,7 @@ declare f text;
 begin
   foreach f in array array[
     'public.aggiungi_foto(text, text, int, text, timestamptz, int)', 'public.togli_foto(uuid)', 'public.cuore_foto(uuid)',
-    'public.segna_originale(uuid)', 'public.spazio_album()'
+    'public.segna_originale(uuid)', 'public.spazio_album()', 'public.originale_atteso(uuid)'
   ] loop
     execute format('revoke execute on function %s from public, anon', f);
     execute format('grant execute on function %s to authenticated', f);
@@ -103,6 +111,10 @@ begin
       using (bucket_id = 'album' and public.current_participant_id() is not null)$p$;
     execute $p$create policy "album: caricamento partecipanti" on storage.objects for insert to authenticated
       with check (bucket_id = 'album' and public.current_participant_id() is not null)$p$;
+    -- Si cancellano solo i file che nessuna foto dell'album usa più (foto tolte o caricamenti a metà).
+    execute $p$create policy "album: pulizia orfani" on storage.objects for delete to authenticated
+      using (bucket_id = 'album' and public.current_participant_id() is not null
+        and not exists (select 1 from public.photos f where f.percorso = name))$p$;
   end if;
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
     alter publication supabase_realtime add table public.photos, public.photo_hearts;

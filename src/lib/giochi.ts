@@ -24,6 +24,7 @@ export type ClientGiochi = {
   storage: {
     from(bucket: string): {
       upload(percorso: string, file: Blob, opzioni?: Record<string, unknown>): PromiseLike<Risposta>
+      remove?(percorsi: string[]): PromiseLike<Risposta>
       createSignedUrl(percorso: string, secondi: number): PromiseLike<{ data: { signedUrl: string } | null; error: { message: string } | null }>
     }
   }
@@ -59,10 +60,15 @@ export function creaApiGiochi(client: ClientGiochi) {
     },
     checkIn: async (slug: string, vicino: boolean) => { await rpc('check_in', { p_slug: slug, p_vicino: vicino }) },
     rispondiQuiz: async (slug: string, domanda: number, giusta: boolean) => { await rpc('rispondi_quiz', { p_slug: slug, p_domanda: domanda, p_giusta: giusta }) },
-    async inviaSfida(slug: string, foto: Blob): Promise<string> {
+    /** Carica la foto e la registra; la foto precedente (o quella appena caricata, se la registrazione fallisce) si toglie da Storage. */
+    async inviaSfida(slug: string, foto: Blob, precedente?: string): Promise<string> {
       const percorso = `${slug}/${crypto.randomUUID()}.jpg`
+      const togli = (p: string) => { void Promise.resolve(client.storage.from('sfide').remove?.([p])).catch(() => {}) }
       await attendi(client.storage.from('sfide').upload(percorso, foto, { contentType: 'image/jpeg', upsert: false }))
-      return (await rpc('invia_sfida', { p_slug: slug, p_foto: percorso })) as string
+      let id: string
+      try { id = (await rpc('invia_sfida', { p_slug: slug, p_foto: percorso })) as string } catch (e) { togli(percorso); throw e }
+      if (precedente) togli(precedente)
+      return id
     },
     async linkFoto(percorso: string): Promise<string> {
       const r = await client.storage.from('sfide').createSignedUrl(percorso, 3600)

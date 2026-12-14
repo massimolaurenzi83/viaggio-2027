@@ -100,6 +100,55 @@ describe('notifiche programmate', () => {
 })
 
 describe('invio (funzione del server)', () => {
+  it('promemoria del volo di andata: alle 20 dove si è la sera prima (Roma), con l\'ora di partenza', async () => {
+    await t.come('Biagio')
+    await q(`select public.salva_prenotazione(null, 'volo', 'Volo AZ610', '{"partenza": "10:30", "da": "FCO", "a": "JFK"}', '2027-08-15', 'America/New_York', null, null)`)
+    await t.comeAmministratoreDb()
+    await q("delete from public.push_queue")
+    await q("select public.prepara_notifiche('2027-08-14')")
+    const r = await coda('promemoria')
+    expect(r).toHaveLength(5)
+    expect(r[0]).toMatchObject({ quando: '2027-08-14T18:00', testo: 'Ore 10:30 · apri la prenotazione' })
+  })
+
+  it('prenotazione cambiata o tolta: niente promemoria vecchi o doppi', async () => {
+    await t.come('Biagio')
+    const id = (await t.righe<{ id: string }>(`select public.salva_prenotazione(null, 'biglietto', 'Empire', '{"ora": "19:30"}', '2027-08-16', 'America/New_York', null, null) as id`))[0].id
+    await t.comeAmministratoreDb()
+    await q("delete from public.push_queue")
+    await q("select public.prepara_notifiche('2027-08-15')")
+    await t.come('Biagio')
+    await q(`select public.salva_prenotazione($1, 'biglietto', 'Empire', '{"ora": "21:00"}', '2027-08-16', 'America/New_York', null, null)`, [id])
+    await t.comeAmministratoreDb()
+    await q("select public.prepara_notifiche('2027-08-15')")
+    const r = await coda('promemoria')
+    expect(r).toHaveLength(5)
+    expect(r.every((x) => x.testo.startsWith('Ore 21:00'))).toBe(true)
+    await t.come('Biagio')
+    await q(`select public.salva_prenotazione($1, 'biglietto', 'Empire', '{"ora": "21:00"}', '2027-08-20', 'America/New_York', null, null)`, [id])
+    await t.comeAmministratoreDb()
+    expect(await coda('promemoria')).toEqual([])
+  })
+
+  it('chi spegne un tipo di notifica non riceve nemmeno quelle già in coda', async () => {
+    await t.comeAmministratoreDb()
+    await q(`insert into public.push_queue (partecipante, tipo, titolo, testo, url, quando, chiave)
+             select id, 'parola', 'p', 't', '/parole', '2027-08-20T15:00Z', 'x-' || nome from public.participants where nome in ('Aurora', 'Biagio')`)
+    await q(`update public.participants set preferenze = '{"parole": false}' where nome = 'Aurora'`)
+    const r = await t.righe<{ nome: string }>("select p.nome from public.da_inviare('2027-08-20T16:00Z') d join public.participants p on p.id = d.partecipante")
+    expect(r).toEqual([{ nome: 'Biagio' }])
+  })
+
+  it('due invii sovrapposti non mandano due volte; se l\'invio non va a buon fine si riprova più tardi', async () => {
+    await t.comeAmministratoreDb()
+    await q(`insert into public.push_queue (partecipante, tipo, titolo, testo, url, quando, chiave)
+             select id, 'gruppo', 'g', 't', '/', '2027-08-20T15:00Z', 'z' from public.participants where nome = 'Aurora'`)
+    expect(await t.righe("select id from public.da_inviare('2027-08-20T16:00Z')")).toHaveLength(1)
+    expect(await t.righe("select id from public.da_inviare('2027-08-20T16:01Z')")).toHaveLength(0)
+    // Nessuna conferma di invio: dopo 10 minuti torna disponibile.
+    expect(await t.righe("select id from public.da_inviare('2027-08-20T16:12Z')")).toHaveLength(1)
+  })
+
   it('da_inviare: solo quelle scadute; le parole aspettano se uno sta ascoltando un\'audioguida', async () => {
     await t.comeAmministratoreDb()
     await q(`insert into public.push_queue (partecipante, tipo, titolo, testo, url, quando, chiave)

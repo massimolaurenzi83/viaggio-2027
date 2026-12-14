@@ -8,7 +8,7 @@ import { useAlbum, useApiAlbum } from '../lib/ApiAlbumContext'
 import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
 import { useItinerario } from '../lib/useItinerario'
 import { useSessione } from '../lib/SessioneContext'
-import { riduciFoto } from '../lib/immagini'
+import { ErroreFoto, riduciFoto } from '../lib/immagini'
 import { giornoDellaFoto } from '../album/giorno'
 import { accodaOriginale, inviaOriginali } from '../album/coda'
 import { creaZip } from '../album/zip'
@@ -33,8 +33,9 @@ export default function Album() {
   const { impostazioni } = useItinerario()
   const [filtro, setFiltro] = useState('tutte')
   const [link, setLink] = useState<Record<string, string>>({})
-  const [aperta, setAperta] = useState<number | null>(null)
-  const [carico, setCarico] = useState<{ fatte: number; totale: number; errori: number } | null>(null)
+  // La foto aperta si ricorda per chiave: se arriva una foto nuova l'elenco si riordina, ma la foto sotto il dito resta la stessa.
+  const [apertaChiave, setApertaChiave] = useState<string | null>(null)
+  const [carico, setCarico] = useState<{ fatte: number; totale: number; errori: number; formato: number } | null>(null)
   const nome = (id: string) => stato.punteggi.find((p) => p.id === id)?.nome ?? '?'
 
   const voci: Voce[] = useMemo(() => [
@@ -71,12 +72,14 @@ export default function Album() {
     ]
   }, [voci, impostazioni])
   const visibili = filtro === 'tutte' ? voci : voci.filter((v) => gruppo(v) === filtro)
-  const corrente = aperta !== null ? visibili[aperta] : null
+  const aperta = apertaChiave === null ? -1 : visibili.findIndex((v) => v.chiave === apertaChiave)
+  const corrente = aperta >= 0 ? visibili[aperta] : null
+  const setAperta = (i: number | null) => setApertaChiave(i === null ? null : visibili[i]?.chiave ?? null)
 
   async function carica(files: FileList | null) {
     const lista = [...(files ?? [])].filter((f) => f.type.startsWith('image/'))
     if (!lista.length) return
-    setCarico({ fatte: 0, totale: lista.length, errori: 0 })
+    setCarico({ fatte: 0, totale: lista.length, errori: 0, formato: 0 })
     for (const f of lista) {
       try {
         const scatto = new Date(f.lastModified)
@@ -84,8 +87,8 @@ export default function Album() {
         const id = await api.carica(await riduciFoto(f), { paese: g?.paese ?? null, giorno: g?.giorno ?? null, slug: null, scattataIl: Number.isNaN(scatto.getTime()) ? null : scatto.toISOString() })
         await accodaOriginale(id, f).catch(() => {})
         setCarico((c) => c && { ...c, fatte: c.fatte + 1 })
-      } catch {
-        setCarico((c) => c && { ...c, errori: c.errori + 1 })
+      } catch (e) {
+        setCarico((c) => c && (e instanceof ErroreFoto ? { ...c, formato: c.formato + 1 } : { ...c, errori: c.errori + 1 }))
       }
     }
     void ricarica()
@@ -96,15 +99,30 @@ export default function Album() {
   async function scarica() {
     setArchivio('Preparo l\'archivio…')
     try {
-      const file = await Promise.all(voci.filter((v) => link[v.chiave]).map(async (v, i) => ({
-        nome: `${v.paese && v.giorno ? `${NOME_PAESE[v.paese]} giorno ${v.giorno}` : 'Altre'}/${String(i + 1).padStart(2, '0')}-${nome(v.autore)}${v.sfida ? '-sfida' : ''}.jpg`,
-        dati: await (await fetch(link[v.chiave])).blob(),
-      })))
+      // Link nuovi adesso (quelli della pagina scadono dopo un'ora); una foto alla volta per non esaurire la memoria del telefono.
+      const album = voci.filter((v) => !v.sfida)
+      const mappa = await api.links(album.map((v) => v.percorso))
+      const file: { nome: string; dati: Blob }[] = []
+      let mancanti = 0
+      for (const [i, v] of voci.entries()) {
+        try {
+          const url = v.sfida ? await apiGiochi.linkFoto(v.percorso) : mappa[v.percorso]
+          if (!url) { mancanti++; continue }
+          const r = await fetch(url)
+          if (!r.ok) { mancanti++; continue }
+          file.push({
+            nome: `${v.paese && v.giorno ? `${NOME_PAESE[v.paese]} giorno ${v.giorno}` : 'Altre'}/${String(i + 1).padStart(2, '0')}-${nome(v.autore)}${v.sfida ? '-sfida' : ''}.jpg`,
+            dati: await r.blob(),
+          })
+          setArchivio(`Preparo l'archivio… ${i + 1} di ${voci.length}`)
+        } catch { mancanti++ }
+      }
+      if (!file.length) throw new Error('nessuna foto')
       const url = URL.createObjectURL(await creaZip(file))
       const a = document.createElement('a')
       a.href = url; a.download = 'album-viaggio-2027.zip'; a.click()
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
-      setArchivio(null)
+      setArchivio(mancanti ? `Archivio pronto, ma ${mancanti} foto non sono arrivate: riprova con una rete migliore.` : null)
     } catch {
       setArchivio('Archivio non riuscito: serve la rete, riprova.')
     }
@@ -126,8 +144,9 @@ export default function Album() {
       </label>
       {carico && (
         <p role="status" className="mt-2 text-center text-sm text-white/70">
-          {carico.fatte + carico.errori < carico.totale ? `Carico ${carico.fatte + carico.errori + 1} di ${carico.totale}…` : `${carico.fatte} foto caricate`}
+          {carico.fatte + carico.errori + carico.formato < carico.totale ? `Carico ${carico.fatte + carico.errori + carico.formato + 1} di ${carico.totale}…` : `${carico.fatte} foto caricate`}
           {carico.errori > 0 && <span className="text-fucsia"> · {carico.errori} non riuscite: serve la rete</span>}
+          {carico.formato > 0 && <span className="text-fucsia"> · {carico.formato} troppo grandi o in un formato non supportato (prova a farne uno screenshot)</span>}
         </p>
       )}
 
@@ -141,7 +160,7 @@ export default function Album() {
             ))}
           </div>
           {voci.length > 0 && (
-            <button type="button" onClick={() => void scarica()} disabled={archivio === 'Preparo l\'archivio…'} className="mt-3 flex items-center gap-2 text-sm font-semibold text-turchese">
+            <button type="button" onClick={() => void scarica()} disabled={!!archivio?.startsWith('Preparo')} className="mt-3 flex items-center gap-2 text-sm font-semibold text-turchese">
               <Download size={16} aria-hidden /> Scarica l'album ({voci.length} foto)
             </button>
           )}
@@ -161,7 +180,7 @@ export default function Album() {
       )}
 
       <AnimatePresence>
-        {corrente && aperta !== null && (
+        {corrente && (
           <motion.div role="dialog" aria-label="Foto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex flex-col bg-black/95 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
             <div className="flex items-center justify-between px-4">
@@ -184,7 +203,7 @@ export default function Album() {
               )}
               {!corrente.sfida && (corrente.autore === io?.id || io?.isAdmin) && (
                 <button type="button" aria-label="Togli la foto" className="flex items-center gap-1 text-sm text-white/60"
-                  onClick={() => { if (window.confirm('Togliere questa foto dall\'album per tutti?')) void api.togli(corrente).then(() => { setAperta(null); return ricarica() }).catch(() => {}) }}>
+                  onClick={() => { if (window.confirm(`Togliere dall'album, per tutti, questa foto di ${nome(corrente.autore)}?`)) void api.togli(corrente).then(() => { setAperta(null); return ricarica() }).catch(() => {}) }}>
                   <Trash2 size={18} aria-hidden /> Togli
                 </button>
               )}

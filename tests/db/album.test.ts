@@ -46,6 +46,17 @@ describe('album', () => {
     expect(await t.righe('select stato_hp from public.photos')).toEqual([{ stato_hp: 'inviato' }])
   })
 
+  it('servizio HP: originale atteso solo per l\'autore e finché non è arrivato', async () => {
+    const id = await aggiungi('a/1.jpg')
+    expect(await t.righe('select public.originale_atteso($1) as ok', [id])).toEqual([{ ok: true }])
+    await t.come('Biagio')
+    expect(await t.righe('select public.originale_atteso($1) as ok', [id])).toEqual([{ ok: false }])
+    await t.come('sconosciuto')
+    expect(await t.righe('select public.originale_atteso($1) as ok', [id])).toEqual([{ ok: false }])
+    await t.come('Aurora'); await q('select public.segna_originale($1)', [id])
+    expect(await t.righe('select public.originale_atteso($1) as ok', [id])).toEqual([{ ok: false }])
+  })
+
   it('spazio usato: solo l\'admin, somma di album e sfide', async () => {
     await aggiungi('a/1.jpg', null, 300_000)
     await aggiungi('a/2.jpg', null, 200_000)

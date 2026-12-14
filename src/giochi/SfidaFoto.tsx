@@ -31,7 +31,7 @@ export default function SfidaFoto({ slug }: { slug: string }) {
     if (!f.type.startsWith('image/')) { setErrore('Serve una foto (JPG, PNG o HEIC).'); return }
     setErrore(null); setStato2('invio')
     try {
-      await api.inviaSfida(slug, await riduci(f))
+      await api.inviaSfida(slug, await riduci(f), mia?.foto)
       setStato2('fatto'); void ricarica()
     } catch {
       setStato2('fermo'); setErrore('Foto non inviata: serve la rete. Riprova.')

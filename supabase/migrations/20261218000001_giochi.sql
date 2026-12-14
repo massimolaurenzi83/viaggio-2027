@@ -114,17 +114,23 @@ returns void language plpgsql volatile security definer set search_path = public
 as $$
 begin
   if p_domanda not between 0 and 2 then raise exception 'domanda inesistente'; end if;
+  if not exists (select 1 from public.places where slug = p_slug) then raise exception 'luogo inesistente'; end if;
   insert into public.quiz_answers (partecipante, slug, domanda, giusta) values (public._partecipante(), p_slug, p_domanda, p_giusta)
   on conflict do nothing;
 end
 $$;
 
 create or replace function public.invia_sfida(p_slug text, p_foto text)
-returns uuid language sql volatile security definer set search_path = public, extensions
+returns uuid language plpgsql volatile security definer set search_path = public, extensions
 as $$
+declare v_id uuid;
+begin
+  if not exists (select 1 from public.places where slug = p_slug) then raise exception 'luogo inesistente'; end if;
   insert into public.challenge_entries (partecipante, slug, foto) values (public._partecipante(), p_slug, p_foto)
   on conflict (partecipante, slug) do update set foto = excluded.foto, il = now()
-  returning id
+  returning id into v_id;
+  return v_id;
+end
 $$;
 
 /** Mette o toglie il cuore (alterna). */
@@ -290,6 +296,10 @@ begin
       using (bucket_id = 'sfide' and public.current_participant_id() is not null)$p$;
     execute $p$create policy "sfide: caricamento partecipanti" on storage.objects for insert to authenticated
       with check (bucket_id = 'sfide' and public.current_participant_id() is not null)$p$;
+    -- Si cancellano solo i file che nessuna sfida usa più (foto sostituite o registrazioni fallite).
+    execute $p$create policy "sfide: pulizia orfani" on storage.objects for delete to authenticated
+      using (bucket_id = 'sfide' and public.current_participant_id() is not null
+        and not exists (select 1 from public.challenge_entries e where e.foto = name))$p$;
   end if;
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
     alter publication supabase_realtime add table public.checkins, public.challenge_entries, public.challenge_votes,

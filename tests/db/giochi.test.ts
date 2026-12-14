@@ -14,6 +14,11 @@ const q = (sql: string, p: unknown[] = []) => t.db.query(sql, p)
 beforeEach(async () => { t = await creaDb(); await t.come('Aurora') }, 30000)
 
 describe('passaporto', () => {
+  it('quiz e sfide solo su luoghi veri (niente punti inventati)', async () => {
+    await expect(t.db.query("select public.rispondi_quiz('luogo-finto-1', 0, true)")).rejects.toThrow(/luogo inesistente/)
+    await expect(t.db.query("select public.invia_sfida('luogo-finto-1', 'x/1.jpg')")).rejects.toThrow(/luogo inesistente/)
+  })
+
   it('timbro una volta sola, scritto nel registro, annullabile; vale 10 punti', async () => {
     await q("select public.check_in('chichen-itza', true)")
     const a = await ultima()
