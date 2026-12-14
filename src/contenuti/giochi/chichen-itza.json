@@ -1,0 +1,29 @@
+{
+  "slug": "chichen-itza",
+  "quiz": [
+    {
+      "domanda": "Quanti gradini ha in tutto la piramide di Kukulkán, contando la piattaforma in cima?",
+      "risposte": ["365", "260", "91", "52"],
+      "giusta": 0,
+      "spiega": "Quattro scalinate da 91 gradini più la piattaforma: 365, come i giorni dell'anno."
+    },
+    {
+      "domanda": "Cosa succede se battete le mani davanti alla scalinata?",
+      "risposte": ["Non succede niente", "L'eco torna come il fischio del quetzal", "Si accendono le luci", "Risponde un giaguaro"],
+      "giusta": 1,
+      "spiega": "L'eco 'cinguettante' ricorda il verso del quetzal, l'uccello sacro dalle piume verdi."
+    },
+    {
+      "domanda": "Nel gioco della palla maya, come si poteva colpire la palla?",
+      "risposte": ["Con le mani", "Con i piedi", "Con fianchi, ginocchia e gomiti", "Con una mazza di legno"],
+      "giusta": 2,
+      "spiega": "Niente mani né piedi: solo fianchi, ginocchia e gomiti, per far passare la palla nell'anello di pietra."
+    }
+  ],
+  "sfida": "Foto di gruppo mentre battete le mani davanti alla scalinata nord: vince chi cattura l'eco… o almeno le facce più sorprese.",
+  "brani": [
+    { "titolo": "Bésame Mucho", "artista": "Consuelo Velázquez", "perche": "Il bolero messicano più famoso del mondo, per l'arrivo nello Yucatán." },
+    { "titolo": "La Llorona", "artista": "Chavela Vargas", "perche": "Leggenda e malinconia: perfetta tra le rovine al tramonto." },
+    { "titolo": "Cielito Lindo", "artista": "Pedro Infante", "perche": "Da cantare tutti insieme in auto verso il cenote Ik Kil." }
+  ]
+}

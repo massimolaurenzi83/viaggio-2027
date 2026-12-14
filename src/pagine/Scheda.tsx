@@ -15,6 +15,8 @@ import { usePrenotazioni } from '../lib/ApiPrenotazioniContext'
 import { usePartecipanteOpzionale } from '../lib/SessioneContext'
 import { AudioguidaScheda } from '../audio/Lettore'
 import TimbraPassaporto from '../giochi/TimbraPassaporto'
+import Quiz from '../giochi/Quiz'
+import SfidaFoto from '../giochi/SfidaFoto'
 
 function Sezione({ titolo, icona, children }: { titolo: string; icona: ReactNode; children: ReactNode }) {
   return (
@@ -107,6 +109,8 @@ export default function Scheda() {
 
         <TimbraPassaporto luogo={luogo} />
         <AudioguidaScheda slug={luogo.slug} preferita={preferita} />
+        <Quiz slug={luogo.slug} />
+        <SfidaFoto slug={luogo.slug} />
         <div className="mt-8"><LatoAurora testo={luogo.aurora} /></div>
 
         {luogo.consigli.length > 0 && (
