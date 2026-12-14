@@ -6,10 +6,28 @@ import Installa from './pagine/Installa'
 import Catalogo from './pagine/Catalogo'
 import Scheda from './pagine/Scheda'
 import Crediti from './pagine/Crediti'
+import Trailer from './pagine/Trailer'
+import ChiSei from './pagine/ChiSei'
+import Vota from './pagine/Vota'
+import Classifica from './pagine/Classifica'
+import MieiVoti from './pagine/MieiVoti'
+import Admin from './pagine/Admin'
+import Itinerario from './pagine/Itinerario'
+import Giorno from './pagine/Giorno'
+import Attivita from './pagine/Attivita'
 import Protetta from './componenti/Protetta'
 
 export const router = createHashRouter([
-  { path: '/', element: <Protetta>{(p) => <Home nome={p.nome} />}</Protetta> },
+  { path: '/', element: <Protetta>{(p) => <Home nome={p.nome} isAdmin={p.isAdmin} />}</Protetta> },
+  { path: '/trailer', element: <Protetta primaApertura>{() => <Trailer />}</Protetta> },
+  { path: '/chi-sei', element: <Protetta primaApertura>{() => <ChiSei />}</Protetta> },
+  { path: '/vota/:paese', element: <Protetta>{() => <Vota />}</Protetta> },
+  { path: '/classifica/:paese', element: <Protetta>{() => <Classifica />}</Protetta> },
+  { path: '/miei-voti/:paese', element: <Protetta>{() => <MieiVoti />}</Protetta> },
+  { path: '/admin', element: <Protetta>{() => <Admin />}</Protetta> },
+  { path: '/itinerario/:paese', element: <Protetta>{() => <Itinerario />}</Protetta> },
+  { path: '/giorno/:paese/:n', element: <Protetta>{() => <Giorno />}</Protetta> },
+  { path: '/attivita', element: <Protetta>{() => <Attivita />}</Protetta> },
   { path: '/luoghi/:paese', element: <Protetta>{() => <Catalogo />}</Protetta> },
   { path: '/luogo/:slug', element: <Protetta>{() => <Scheda />}</Protetta> },
   { path: '/crediti', element: <Protetta>{() => <Crediti />}</Protetta> },

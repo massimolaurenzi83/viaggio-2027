@@ -26,3 +26,14 @@ html, body, #root {
   background-clip: text;
   color: transparent;
 }
+
+/* Mappa del giorno: tessere OpenStreetMap in versione scura e segnaposti numerati con il gradiente tramonto. */
+.mappa-scura .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6); }
+.mappa-scura.leaflet-container { background: #14101f; font-family: inherit; }
+.mappa-scura .leaflet-control-attribution { background: rgb(0 0 0 / 0.55); color: rgb(255 255 255 / 0.7); font-size: 9px; }
+.mappa-scura .leaflet-control-attribution a { color: #28e0c8; }
+.segnaposto-giorno span {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px;
+  background: linear-gradient(135deg, #ff4fa0, #ff9a3c); color: #0b0814; font-weight: 800; font-size: 14px;
+  box-shadow: 0 0 0 3px rgb(11 8 20 / 0.8), 0 6px 18px rgb(255 79 160 / 0.5);
+}
