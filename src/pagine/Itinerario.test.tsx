@@ -3,6 +3,8 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import Itinerario from './Itinerario'
+import { ApiPrenotazioniProvider } from '../lib/ApiPrenotazioniContext'
+import { apiPrenotazioniFinta } from '../test/apiPrenotazioniFinta'
 import { ApiVotiProvider } from '../lib/ApiVotiContext'
 import { ApiItinerarioProvider } from '../lib/ApiItinerarioContext'
 import { apiFinta, STATO_APERTO } from '../test/apiFinta'
@@ -27,7 +29,7 @@ const CLASSIFICA: RigaClassifica[] = [
 function apri({ voti = apiFinta({ classifica: vi.fn(async () => CLASSIFICA) }), it = apiItinerarioFinta() } = {}) {
   const router = createMemoryRouter([{ path: '/itinerario/:paese', element: <Itinerario /> }], { initialEntries: ['/itinerario/ny'] })
   render(
-    <ApiVotiProvider api={voti}><ApiItinerarioProvider api={it}><RouterProvider router={router} /></ApiItinerarioProvider></ApiVotiProvider>,
+    <ApiVotiProvider api={voti}><ApiItinerarioProvider api={it}><ApiPrenotazioniProvider api={apiPrenotazioniFinta()}><RouterProvider router={router} /></ApiPrenotazioniProvider></ApiItinerarioProvider></ApiVotiProvider>,
   )
   return { voti, it }
 }

@@ -22,6 +22,12 @@ export default defineConfig(({ mode }) => {
             handler: 'CacheFirst',
             options: { cacheName: 'foto', expiration: { maxEntries: 600 } },
           },
+          {
+            // Allegati delle prenotazioni: dalla rete quando c'è, altrimenti l'ultima copia (il token del link cambia: si ignora la query).
+            urlPattern: ({ url }) => url.pathname.includes('/storage/v1/object/sign/allegati/'),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'allegati', matchOptions: { ignoreSearch: true }, expiration: { maxEntries: 100 }, cacheableResponse: { statuses: [200] } },
+          },
         ],
       },
       includeAssets: ['icona.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],

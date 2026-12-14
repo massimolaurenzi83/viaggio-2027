@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowRight, CalendarDays, Clapperboard, Download, ListChecks, Settings2, ShieldCheck, Trophy, UserRound, Vote } from 'lucide-react'
+import { ArrowRight, CalendarDays, Plane, Clapperboard, Download, ListChecks, Settings2, ShieldCheck, Trophy, UserRound, Vote } from 'lucide-react'
 import { ambienteCorrente } from '../lib/ambiente'
 import { LUOGHI, luoghiDi } from '../contenuti/catalogo'
 import type { Paese } from '../contenuti/tipi'
@@ -121,6 +121,7 @@ export default function Home({ nome, isAdmin = false }: { nome: string; isAdmin?
       </div>
 
       <nav aria-label="Altro" className="mt-10 grid grid-cols-2 gap-2 text-sm">
+        <Link to="/prenotazioni" className="col-span-2 flex items-center gap-2 rounded-2xl bg-superficie p-3 font-semibold ring-1 ring-turchese/40"><Plane size={16} className="text-turchese" aria-hidden /> Prenotazioni: voli, hotel, biglietti</Link>
         <Link to="/chi-sei" className="flex items-center gap-2 rounded-2xl bg-superficie p-3 ring-1 ring-white/10"><UserRound size={16} className="text-fucsia" aria-hidden /> Il mio profilo</Link>
         <Link to="/trailer" className="flex items-center gap-2 rounded-2xl bg-superficie p-3 ring-1 ring-white/10"><Clapperboard size={16} className="text-arancio" aria-hidden /> Rivedi il trailer</Link>
         {isAdmin && <Link to="/admin" className="flex items-center gap-2 rounded-2xl bg-superficie p-3 ring-1 ring-white/10"><ShieldCheck size={16} className="text-turchese" aria-hidden /> Admin</Link>}

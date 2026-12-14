@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { AnimatePresence, motion, Reorder } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, Clock, GripVertical, MoveRight, Navigation, Plus, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, Clock, GripVertical, Lock, MoveRight, Navigation, Plus, Trash2, X } from 'lucide-react'
 import { luoghiDi, luogoPerSlug } from '../contenuti/catalogo'
 import type { Luogo, Paese } from '../contenuti/tipi'
 import { useApiItinerario } from '../lib/ApiItinerarioContext'
@@ -10,6 +10,8 @@ import { useSessione } from '../lib/SessioneContext'
 import { cambioOrologio, dataDelGiorno, etichettaData, GIORNI, linkPortamiLi, type Voce } from '../lib/itinerario'
 import { urlFoto } from '../lib/luogo'
 import type { Momento } from '../itinerario/genera'
+import { usePrenotazioni } from '../lib/ApiPrenotazioniContext'
+import { effetti } from '../prenotazioni/effetti'
 import Pagina from '../componenti/Pagina'
 import AvvisoAttivita from '../componenti/AvvisoAttivita'
 
@@ -22,8 +24,8 @@ const sistema = () => (/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'ios' : 'a
 
 type Foglio = { tipo: 'sposta'; voce: Voce } | { tipo: 'aggiungi'; momento: Momento } | null
 
-function Carta({ voce, luogo, primo, ultimo, onSu, onGiu, onSposta, onTogli, onFineTrascina }: {
-  voce: Voce; luogo: Luogo; primo: boolean; ultimo: boolean; onSu(): void; onGiu(): void; onSposta(): void; onTogli(): void; onFineTrascina(): void
+function Carta({ voce, luogo, prenotato, primo, ultimo, onSu, onGiu, onSposta, onTogli, onFineTrascina }: {
+  voce: Voce; luogo: Luogo; prenotato?: string; primo: boolean; ultimo: boolean; onSu(): void; onGiu(): void; onSposta(): void; onTogli(): void; onFineTrascina(): void
 }) {
   return (
     <Reorder.Item value={voce.id} as="li" className="list-none" whileDrag={{ scale: 1.03, zIndex: 10 }} onDragEnd={onFineTrascina}>
@@ -35,6 +37,7 @@ function Carta({ voce, luogo, primo, ultimo, onSu, onGiu, onSposta, onTogli, onF
         <div className="min-w-0 flex-1">
           <Link to={`/luogo/${luogo.slug}`} className="block truncate font-titolo text-xl uppercase leading-tight">{luogo.nome}</Link>
           <p className="mt-0.5 flex items-center gap-1 text-xs text-white/60"><Clock size={12} aria-hidden /> {luogo.durata} · {luogo.zona}</p>
+          {prenotato && <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-turchese px-2 py-0.5 text-[11px] font-bold text-notte"><Lock size={11} aria-hidden /> {prenotato}</p>}
           <p className="mt-1 line-clamp-2 text-xs text-turchese">{voce.motivo}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <a href={linkPortamiLi(luogo, sistema())} target="_blank" rel="noreferrer"
@@ -58,6 +61,12 @@ export default function Giorno() {
   const api = useApiItinerario()
   const { partecipante } = useSessione()
   const { pronto, impostazioni, voci, novita, ricarica } = useItinerario()
+  const { lista: prenotazioni } = usePrenotazioni()
+  const bloccate = impostazioni ? effetti(prenotazioni, impostazioni).bloccate : new Map<string, { data: string; ora: string }>()
+  const etichettaPrenotata = (slug: string) => {
+    const b = bloccate.get(slug)
+    return b ? `Prenotato ${b.data.split('-').reverse().slice(0, 2).join('/')}${b.ora ? ` alle ${b.ora}` : ''}` : undefined
+  }
   const [ordini, setOrdiniStato] = useState<Record<string, string[]>>({})
   const ordiniRef = useRef<Record<string, string[]>>({})
   const setOrdini = (f: Record<string, string[]> | ((o: Record<string, string[]>) => Record<string, string[]>)) => {
@@ -143,7 +152,7 @@ export default function Giorno() {
                     const luogo = voce && luogoPerSlug(voce.slug)
                     if (!voce || !luogo) return null
                     return (
-                      <Carta key={id} voce={voce} luogo={luogo} primo={i === 0} ultimo={i === ids.length - 1}
+                      <Carta key={id} voce={voce} luogo={luogo} prenotato={etichettaPrenotata(luogo.slug)} primo={i === 0} ultimo={i === ids.length - 1}
                         onSu={() => scambia(m.valore, i, i - 1)} onGiu={() => scambia(m.valore, i, i + 1)}
                         onSposta={() => setFoglio({ tipo: 'sposta', voce })} onTogli={() => void esegui(() => api.togli(voce.id))}
                         onFineTrascina={() => salvaSeCambiato(m.valore)} />

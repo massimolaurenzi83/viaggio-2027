@@ -11,6 +11,7 @@ import Galleria from '../componenti/Galleria'
 import Etichette from '../componenti/Etichette'
 import LatoAurora from '../componenti/LatoAurora'
 import VideoYoutube from '../componenti/VideoYoutube'
+import { usePrenotazioni } from '../lib/ApiPrenotazioniContext'
 
 function Sezione({ titolo, icona, children }: { titolo: string; icona: ReactNode; children: ReactNode }) {
   return (
@@ -44,6 +45,8 @@ const pulsante = 'inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm 
 /** Scheda completa di un luogo. */
 export default function Scheda() {
   const luogo = luogoPerSlug(useParams().slug ?? '')
+  const { lista } = usePrenotazioni()
+  const pagato = luogo ? lista.find((p) => p.slug === luogo.slug) : undefined
   if (!luogo) {
     return (
       <Pagina>
@@ -76,6 +79,11 @@ export default function Scheda() {
         className="relative -mt-16 px-6"
       >
         <Etichette lista={luogo.etichette} className="mb-3" />
+        {pagato && (
+          <Link to="/prenotazioni" className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-turchese px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-notte">
+            <CircleCheck size={14} aria-hidden /> Già pagato · {pagato.data.split('-').reverse().slice(0, 2).join('/')}{pagato.dati.ora && ` ore ${pagato.dati.ora}`}
+          </Link>
+        )}
         <TitoloGradiente className="text-5xl break-words">{luogo.nome}</TitoloGradiente>
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/80">
           <span className="inline-flex items-center gap-1.5"><MapPin size={15} className="text-fucsia" aria-hidden /> {luogo.zona}</span>

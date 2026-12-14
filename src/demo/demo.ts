@@ -8,6 +8,8 @@ import type { ApiItinerarioConAscolto } from '../lib/ApiItinerarioContext'
 import type { Avanzamento, RigaClassifica, StatoVoto, Valore } from '../lib/voti'
 import type { Attivita, Impostazioni, Voce } from '../lib/itinerario'
 import { genera, type Momento, type Tappa } from '../itinerario/genera'
+import type { ApiPrenotazioniConAscolto } from '../lib/ApiPrenotazioniContext'
+import type { Prenotazione } from '../lib/prenotazioni'
 
 type Persona = { id: string; nome: string; colore: string; avatar: string | null; isAdmin: boolean }
 const PERSONE: Persona[] = [
@@ -149,4 +151,25 @@ export const apiItinerarioDemo: ApiItinerarioConAscolto = {
     return registra(IO, 'viaggio', `Ciccio ha impostato la partenza al ${dataInizio.split('-').reverse().join('/')}, ritmo ${ritmo}`)
   },
   ascolta: (f) => { ascoltatoriIt.add(f); return () => ascoltatoriIt.delete(f) },
+}
+
+// Prenotazioni in memoria: il volo di andata già inserito da Biagio.
+let prenotazioni: Prenotazione[] = [{
+  id: 'b1', tipo: 'volo', titolo: 'Volo AZ610 FCO → JFK', data: '2027-08-15', fuso: 'America/New_York', slug: null, allegato: null, creatoDa: 'p3',
+  dati: { compagnia: 'ITA Airways', codice: 'AZ610', data: '2027-08-15', da: 'FCO', partenza: '10:30', a: 'JFK', arrivo: '14:05', pnr: 'K7M2QX' },
+}]
+const ascoltatoriPren = new Set<() => void>()
+export const apiPrenotazioniDemo: ApiPrenotazioniConAscolto = {
+  lista: async () => [...prenotazioni].sort((a, b) => a.data.localeCompare(b.data)),
+  salva: async (p) => {
+    const id = p.id ?? `b${Date.now()}`
+    prenotazioni = [...prenotazioni.filter((x) => x.id !== id), { id, tipo: p.tipo, titolo: p.titolo, dati: p.dati, data: p.data, fuso: p.fuso ?? null, slug: p.slug ?? null, allegato: p.allegato ?? null, creatoDa: IO.id }]
+    registra(IO, 'prenota', `Ciccio ha aggiunto ${p.titolo}`)
+    ascoltatoriPren.forEach((f) => f())
+    return id
+  },
+  togli: async (id) => { prenotazioni = prenotazioni.filter((x) => x.id !== id); ascoltatoriPren.forEach((f) => f()) },
+  caricaAllegato: async (f) => URL.createObjectURL(f),
+  linkAllegato: async (percorso) => percorso,
+  ascolta: (f) => { ascoltatoriPren.add(f); return () => ascoltatoriPren.delete(f) },
 }

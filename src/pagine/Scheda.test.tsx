@@ -2,6 +2,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import Scheda from './Scheda'
+import { ApiPrenotazioniProvider } from '../lib/ApiPrenotazioniContext'
+import { apiPrenotazioniFinta } from '../test/apiPrenotazioniFinta'
+import type { Prenotazione } from '../lib/prenotazioni'
 
 vi.mock('../contenuti/catalogo', async () => {
   const { TUTTI } = await import('../test/luoghiFinti')
@@ -12,9 +15,9 @@ vi.mock('../contenuti/catalogo', async () => {
 }
 })
 
-function apri(slug: string) {
+function apri(slug: string, prenotazioni: Prenotazione[] = []) {
   const router = createMemoryRouter([{ path: '/luogo/:slug', element: <Scheda /> }], { initialEntries: [`/luogo/${slug}`] })
-  render(<RouterProvider router={router} />)
+  render(<ApiPrenotazioniProvider api={apiPrenotazioniFinta({ lista: vi.fn(async () => prenotazioni) })}><RouterProvider router={router} /></ApiPrenotazioniProvider>)
 }
 
 describe('Scheda', () => {
@@ -54,5 +57,13 @@ describe('Scheda', () => {
     apri('non-esiste')
     expect(screen.getByText('Luogo non trovato')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Torna ai luoghi/ })).toHaveAttribute('href', '/luoghi/ny')
+  })
+
+  it('con un biglietto prenotato mostra "Già pagato"', async () => {
+    apri('empire-state-building', [{
+      id: 'b1', tipo: 'biglietto', titolo: 'Biglietto Empire State Building', data: '2027-08-16', fuso: null, slug: 'empire-state-building',
+      allegato: null, creatoDa: 'c', dati: { luogo: 'empire-state-building', data: '2027-08-16', ora: '19:30', codice: 'Q1' },
+    }])
+    expect(await screen.findByRole('link', { name: /Già pagato · 16\/08 ore 19:30/ })).toHaveAttribute('href', '/prenotazioni')
   })
 })

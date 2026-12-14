@@ -3,6 +3,8 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import Giorno from './Giorno'
+import { ApiPrenotazioniProvider } from '../lib/ApiPrenotazioniContext'
+import { apiPrenotazioniFinta } from '../test/apiPrenotazioniFinta'
 import { ApiItinerarioProvider } from '../lib/ApiItinerarioContext'
 import { apiItinerarioFinta, VOCI } from '../test/apiItinerarioFinta'
 import type { Voce } from '../lib/itinerario'
@@ -27,7 +29,7 @@ const DUE_MATTINA: Voce[] = [
 
 function apri(api = apiItinerarioFinta({ voci: vi.fn(async () => VOCI) }), percorso = '/giorno/ny/1') {
   const router = createMemoryRouter([{ path: '/giorno/:paese/:n', element: <Giorno /> }], { initialEntries: [percorso] })
-  render(<ApiItinerarioProvider api={api}><RouterProvider router={router} /></ApiItinerarioProvider>)
+  render(<ApiItinerarioProvider api={api}><ApiPrenotazioniProvider api={apiPrenotazioniFinta()}><RouterProvider router={router} /></ApiPrenotazioniProvider></ApiItinerarioProvider>)
   return api
 }
 

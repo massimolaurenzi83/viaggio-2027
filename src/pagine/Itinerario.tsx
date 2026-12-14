@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertTriangle, ArrowLeft, BedDouble, History, Lock, Sparkles, Wand2 } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, BedDouble, History, Lock, Plane, Sparkles, Wand2 } from 'lucide-react'
 import { luoghiDi, luogoPerSlug } from '../contenuti/catalogo'
 import type { Luogo, Paese } from '../contenuti/tipi'
 import { useApiVoti } from '../lib/ApiVotiContext'
@@ -12,6 +12,8 @@ import { useSessione } from '../lib/SessioneContext'
 import { dataDelGiorno, etichettaData, GIORNI, votiCambiati, type Impostazioni } from '../lib/itinerario'
 import { basiDelMessico, centroDi, genera, type Esito, type Ritmo } from '../itinerario/genera'
 import type { RigaClassifica } from '../lib/voti'
+import { usePrenotazioni } from '../lib/ApiPrenotazioniContext'
+import { effetti } from '../prenotazioni/effetti'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import CopertinaGiorno from '../componenti/CopertinaGiorno'
@@ -67,6 +69,7 @@ export default function Itinerario() {
   const { partecipante } = useSessione()
   const { stato } = useVoti()
   const { pronto, errore, impostazioni, voci, novita, ricarica } = useItinerario()
+  const { lista: prenotazioni } = usePrenotazioni()
   const [classifica, setClassifica] = useState<RigaClassifica[] | null>(null)
   const [esito, setEsito] = useState<Esito | null>(null)
   const [conferma, setConferma] = useState(false)
@@ -89,7 +92,8 @@ export default function Itinerario() {
   const basi = paese === 'mx'
     ? basiDelMessico(giorni.map((g) => centroDi(g.luoghi.filter((l) => l.categoria === 'luogo').map((l) => l.posizione))))
     : []
-  const baseDel = (n: number) => basi.find((b) => b.giorni.includes(n))?.nome
+  const eff = impostazioni ? effetti(prenotazioni, impostazioni) : null
+  const baseDel = (n: number) => eff?.basiDaHotel.get(`${paese}-${n}`) ?? basi.find((b) => b.giorni.includes(n))?.nome
 
   const visibile = stato ? !stato.votoSegreto || stato.sbloccata[paese] : false
   const conVoti = (classifica ?? []).some((r) => r.punteggio > 0 || r.jolly.length > 0)
@@ -138,6 +142,14 @@ export default function Itinerario() {
         <div className="mt-16 grid place-items-center" aria-busy="true"><span className="size-10 animate-spin rounded-full border-4 border-white/20 border-t-fucsia" /></div>
       ) : (
         <>
+          {eff?.dateSuggerite && (
+            <div className="mt-6 flex items-center gap-3 rounded-2xl bg-turchese/15 p-4 text-sm ring-1 ring-turchese/40">
+              <Plane size={20} className="shrink-0 text-turchese" aria-hidden />
+              <p className="flex-1">Il volo dice: partenza il {eff.dateSuggerite.dataInizio.split('-').reverse().join('/')}, prima {eff.dateSuggerite.ordine === 'ny-mx' ? 'New York' : 'il Messico'}.</p>
+              <button type="button" onClick={() => void cambiaImpostazioni(eff.dateSuggerite!.dataInizio, impostazioni.ritmo, eff.dateSuggerite!.ordine)}
+                className="shrink-0 rounded-full bg-turchese px-3 py-1.5 font-bold text-notte">Usa queste date</button>
+            </div>
+          )}
           <PannelloViaggio imp={impostazioni} onCambia={cambiaImpostazioni} />
 
           {!visibile ? (

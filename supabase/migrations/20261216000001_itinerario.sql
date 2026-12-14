@@ -185,6 +185,11 @@ end
 $$;
 
 -- Annulla ------------------------------------------------------------------------------
+-- Le migrazioni successive (es. prenotazioni) ridefiniscono _annulla_altro per i loro tipi di attività.
+create or replace function public._annulla_altro(a public.activity)
+returns void language plpgsql volatile security definer set search_path = public, extensions
+as $$ begin raise exception 'non più annullabile'; end $$;
+
 create or replace function public.annulla(p_activity_id bigint)
 returns void language plpgsql volatile security definer set search_path = public, extensions
 as $$
@@ -236,7 +241,7 @@ begin
     where id = 1;
 
   else
-    raise exception 'non più annullabile';
+    perform public._annulla_altro(a);
   end if;
 
   update public.activity set annullata = true where id = a.id;
@@ -250,7 +255,7 @@ declare f text;
 begin
   foreach f in array array[
     'public._nome_partecipante()', 'public._nome_luogo(text)', 'public._quando(text, int, text)',
-    'public._registra(text, text, jsonb)', 'public._tappe(text)', 'public._metti_tappe(text, jsonb)'
+    'public._registra(text, text, jsonb)', 'public._tappe(text)', 'public._metti_tappe(text, jsonb)', 'public._annulla_altro(public.activity)'
   ] loop
     execute format('revoke execute on function %s from public, anon, authenticated', f);
   end loop;
