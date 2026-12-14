@@ -143,6 +143,7 @@ Effetti sull'itinerario: un volo fissa giorni e ordine NY/Messico; un hotel fiss
 ## 12. Audioguide **[deciso]**
 
 - Due versioni per luogo: **Classica** (3–5 min: storia, curiosità, cosa guardare) ed **Express** (~90 s, aneddoti curiosi e divertenti). Scelta nel player; preferenza predefinita nelle impostazioni.
+- **Voce naturale da audioguida professionale [deciso da Ciccio, 14/12]**: niente voce robotica come in Samhain. Prima di generare tutto, Ciccio ascolta 2–3 campioni dello stesso testo con servizi diversi e sceglie.
 - Audio **generato in anticipo** con un TTS di qualità in italiano e servito come MP3 da GitHub Pages. Fallback: Web Speech API (con la nota che su iPhone si ferma a schermo spento). Servizio TTS **[al costruttore]**, spesa massima pochi euro.
 - Player: play/pausa, avanzamento, velocità, trascrizione; mini-player persistente come in Samhain; **download offline** prima della partenza.
 
