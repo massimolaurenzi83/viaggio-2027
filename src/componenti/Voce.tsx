@@ -16,19 +16,28 @@ const costruttoreRiconoscimento = () => {
 }
 
 /** "Ascolta": legge il testo con la voce italiana del telefono. Non compare se il browser non sa parlare. */
-export function Ascolta({ testo }: { testo: string }) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
-  const parla = () => {
+/** Legge il testo: se c'è un MP3 preparato (voce madrelingua) usa quello, altrimenti la voce del telefono nella lingua indicata. */
+export function Ascolta({ testo, lingua = 'it-IT', mp3, etichetta = 'Ascolta' }: { testo: string; lingua?: string; mp3?: string; etichetta?: string }) {
+  const sintesi = typeof window !== 'undefined' && 'speechSynthesis' in window
+  if (!sintesi && !mp3) return null
+  const voceTelefono = () => {
+    if (!sintesi) return
     window.speechSynthesis.cancel()
     const u = new SpeechSynthesisUtterance(testo)
-    u.lang = 'it-IT'
-    const voce = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith('it'))
+    u.lang = lingua
+    const voce = window.speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').startsWith(lingua.slice(0, 2)))
     if (voce) u.voice = voce
     window.speechSynthesis.speak(u)
   }
+  const parla = () => {
+    if (!mp3) return voceTelefono()
+    const a = new Audio(mp3)
+    a.onerror = voceTelefono
+    void a.play()?.catch(voceTelefono)
+  }
   return (
     <button type="button" onClick={parla} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm ring-1 ring-white/20">
-      <Volume2 size={16} aria-hidden /> Ascolta
+      <Volume2 size={16} aria-hidden /> {etichetta}
     </button>
   )
 }
