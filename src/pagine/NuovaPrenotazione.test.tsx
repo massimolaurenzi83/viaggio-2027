@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import NuovaPrenotazione from './NuovaPrenotazione'
@@ -77,6 +77,53 @@ describe('Nuova prenotazione', () => {
     expect(screen.getByRole('button', { name: 'Avanti' })).toBeDisabled()
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Per quale luogo?' }), 'empire-state-building')
     expect(screen.getByRole('button', { name: 'Avanti' })).toBeEnabled()
+  })
+
+  it('Indietro di sistema (Android) con risposte date: chiede prima di uscire', async () => {
+    const { router } = apri()
+    await userEvent.click(screen.getByRole('button', { name: /Volo/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Avanti senza allegato' }))
+    await scrivi('Con quale compagnia?', 'ITA'); await avanti()
+    await act(() => router.navigate('/prenotazioni'))
+    const d = await screen.findByRole('alertdialog', { name: 'Uscire?' })
+    expect(screen.queryByText('Elenco')).toBeNull()
+    await userEvent.click(within(d).getByRole('button', { name: 'Resto' }))
+    expect(await screen.findByRole('textbox', { name: 'Codice del volo' })).toBeInTheDocument()
+    await act(() => router.navigate('/prenotazioni'))
+    await userEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Esci' }))
+    expect(await screen.findByText('Elenco')).toBeInTheDocument()
+  })
+
+  it('tornando all\'elenco dei tipi e riscegliendo lo stesso, le risposte restano', async () => {
+    apri()
+    await userEvent.click(screen.getByRole('button', { name: /Volo/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Avanti senza allegato' }))
+    await scrivi('Con quale compagnia?', 'ITA'); await avanti()
+    for (let i = 0; i < 3; i++) await userEvent.click(screen.getByRole('button', { name: 'Indietro' }))
+    await userEvent.click(screen.getByRole('button', { name: /Volo/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Avanti senza allegato' }))
+    expect(await screen.findByRole('textbox', { name: 'Con quale compagnia?' })).toHaveValue('ITA')
+  })
+
+  it('nel riepilogo un errore nato da una "Modifica" si vede accanto al campo', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify([{ display_name: 'Calle 7, Tulum', lat: '20.2', lon: '-87.4' }]))))
+    apri()
+    await userEvent.click(screen.getByRole('button', { name: /Hotel/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Avanti senza allegato' }))
+    await scrivi('Come si chiama?', 'Casa Tulum'); await avanti()
+    await userEvent.type(await screen.findByLabelText('Indirizzo da cercare'), 'Calle 7')
+    await userEvent.click(screen.getByRole('button', { name: 'Cerca' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Calle 7, Tulum' })); await avanti()
+    await userEvent.type(await screen.findByLabelText('Giorno di arrivo (check-in)', { selector: 'input' }), '2027-08-20'); await avanti()
+    await userEvent.type(await screen.findByLabelText('Giorno di partenza (check-out)', { selector: 'input' }), '2027-08-22'); await avanti()
+    await avanti()
+    expect(await screen.findByRole('heading', { name: 'Tutto giusto?' })).toBeInTheDocument()
+    await userEvent.click(screen.getAllByRole('button', { name: /^Modifica / }).find((b) => /arrivo|check-in/i.test(b.getAttribute('aria-label') ?? ''))!)
+    const campo = await screen.findByLabelText('Giorno di arrivo (check-in)', { selector: 'input' })
+    await userEvent.clear(campo); await userEvent.type(campo, '2027-08-25'); await avanti()
+    expect(await screen.findByText(/check-out/i, { selector: '[data-errore]' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Salva/ })).toBeDisabled()
+    vi.unstubAllGlobals()
   })
 
   it('Indietro conserva le risposte', async () => {

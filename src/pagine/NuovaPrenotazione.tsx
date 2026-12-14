@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useEffect, useMemo, useState, useRef } from 'react'
+import { useNavigate, useBlocker } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BedDouble, Car, Check, ChevronLeft, FileText, Paperclip, Plane, Search, Ticket, Palmtree, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -113,6 +113,21 @@ export default function NuovaPrenotazione() {
   const esito = passo ? passo.controlla(risposte[passo.chiave] ?? '', risposte, f) : undefined
   const tutto = tipo ? normalizza(tipo, risposte, f) : null
   const ciSonoDati = Object.values(risposte).some(Boolean) || !!allegato
+  // Indietro di sistema (Android, gesto iPhone) con risposte date: si chiede prima di perderle.
+  const uscitaVoluta = useRef(false)
+  const blocco = useBlocker(({ currentLocation, nextLocation }) =>
+    ciSonoDati && !salvo && !uscitaVoluta.current && currentLocation.pathname !== nextLocation.pathname)
+  const chiedeUscita = esci || blocco.state === 'blocked'
+  function esciDavvero() {
+    if (blocco.state === 'blocked') { blocco.proceed(); return }
+    uscitaVoluta.current = true
+    vai('/prenotazioni')
+  }
+  function resta() {
+    setEsci(false)
+    if (blocco.state === 'blocked') blocco.reset()
+  }
+  const ultimoTipo = useRef<string | null>(null)
 
   function avanti() {
     if (!passo || !esito || esito.errore) return
@@ -154,13 +169,13 @@ export default function NuovaPrenotazione() {
           className="grid size-9 place-items-center rounded-full ring-1 ring-white/20"><X size={18} /></button>
       </div>
       <AnimatePresence>
-        {esci && (
+        {chiedeUscita && (
           <motion.div role="alertdialog" aria-label="Uscire?" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="mt-3 rounded-2xl bg-superficie p-4 ring-1 ring-fucsia/40">
             <p className="text-sm">Esci senza salvare? Le risposte date finora si perdono.</p>
             <div className="mt-3 flex gap-2">
-              <Link to="/prenotazioni" className="flex-1 rounded-full bg-white py-2 text-center font-bold text-notte">Esci</Link>
-              <button type="button" onClick={() => setEsci(false)} className="flex-1 rounded-full py-2 font-bold ring-1 ring-white/20">Resto</button>
+              <button type="button" onClick={esciDavvero} className="flex-1 rounded-full bg-white py-2 text-center font-bold text-notte">Esci</button>
+              <button type="button" onClick={resta} className="flex-1 rounded-full py-2 font-bold ring-1 ring-white/20">Resto</button>
             </div>
           </motion.div>
         )}
@@ -184,7 +199,7 @@ export default function NuovaPrenotazione() {
               return (
                 <motion.li key={t.tipo} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.05 }}
                   className={t.tipo === 'biglietto' ? 'col-span-2' : ''}>
-                  <button type="button" onClick={() => { setTipo(t.tipo); setIndice(-1); setRisposte({}); setRiep(false) }}
+                  <button type="button" onClick={() => { if (ultimoTipo.current !== t.tipo) setRisposte({}); ultimoTipo.current = t.tipo; setTipo(t.tipo); setIndice(-1); setRiep(false) }}
                     className="flex h-full w-full flex-col items-start gap-2 rounded-3xl bg-superficie p-4 text-left ring-1 ring-white/10">
                     <Icona size={30} className="text-arancio" aria-hidden />
                     <span className="font-titolo text-2xl uppercase">{t.nome}</span>
@@ -203,6 +218,7 @@ export default function NuovaPrenotazione() {
               <div key={r.chiave} className="flex items-center gap-3 px-4 py-3">
                 <dt className="w-28 shrink-0 text-xs uppercase tracking-wider text-white/50">{r.etichetta}</dt>
                 <dd className="min-w-0 flex-1 break-words font-semibold">{r.valore}
+                  {tutto.errori[r.chiave] && <span data-errore className="block text-xs font-normal text-fucsia">{tutto.errori[r.chiave]}</span>}
                   {tutto.avvisi[r.chiave] && <span className="block text-xs font-normal text-arancio">{tutto.avvisi[r.chiave]}</span>}
                 </dd>
                 <button type="button" aria-label={`Modifica ${r.etichetta}`} className="text-xs text-turchese"
@@ -210,6 +226,7 @@ export default function NuovaPrenotazione() {
               </div>
             ))}
           </dl>
+          {Object.keys(tutto.errori).length > 0 && <p role="alert" className="mt-4 text-sm text-fucsia">Correggi le voci in rosso (tocca «Modifica») per poter salvare.</p>}
           {problema && <p role="alert" className="mt-4 text-sm text-fucsia">{problema}</p>}
           <button type="button" onClick={() => void salva()} disabled={salvo || Object.keys(tutto.errori).length > 0}
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fucsia to-arancio py-4 font-titolo text-xl uppercase text-notte disabled:opacity-50">
