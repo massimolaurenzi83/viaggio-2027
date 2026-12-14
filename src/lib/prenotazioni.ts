@@ -69,13 +69,13 @@ export function creaApiPrenotazioni(client: ClientPrenotazioni) {
 export type ApiPrenotazioni = ReturnType<typeof creaApiPrenotazioni>
 
 /**
- * Scarica l'allegato dalla pagina (così passa dal service worker e resta in cache per l'offline) e restituisce un link locale.
+ * Scarica l'allegato dalla pagina (così passa dal service worker e resta in cache per l'offline) e restituisce il file.
  * Senza rete il link firmato non si può chiedere: si usa lo stesso indirizzo senza token, che la cache riconosce.
  */
-export async function scaricaAllegato(api: Pick<ApiPrenotazioni, 'linkAllegato'>, percorso: string, baseSupabase: string): Promise<string> {
+export async function scaricaAllegato(api: Pick<ApiPrenotazioni, 'linkAllegato'>, percorso: string, baseSupabase: string): Promise<Blob> {
   let link: string
   try { link = await api.linkAllegato(percorso) } catch { link = `${baseSupabase}/storage/v1/object/sign/allegati/${percorso}` }
   const r = await fetch(link)
   if (!r.ok) throw new ErroreServer(`allegato ${r.status}`)
-  return URL.createObjectURL(await r.blob())
+  return r.blob()
 }

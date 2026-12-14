@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Copy, FileText, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, Copy, FileText, Plus, Trash2, X, Share } from 'lucide-react'
 import { useApiPrenotazioni, usePrenotazioni } from '../lib/ApiPrenotazioniContext'
 import { scaricaAllegato, type Prenotazione } from '../lib/prenotazioni'
 import { riepilogo } from '../prenotazioni/passi'
@@ -24,22 +24,52 @@ function Carta({ p, onTogli }: { p: Prenotazione; onTogli(): void }) {
   const Icona = ICONE[p.tipo]
   const codice = p.dati.pnr || p.dati.codice
   const righe = riepilogo(p.tipo, p.dati).filter((r) => IN_EVIDENZA.has(r.chiave))
+  const [aperto, setAperto] = useState<{ url: string; file: Blob } | null>(null)
+  // Il file si vede dentro l'app: sull'iPhone con l'app installata una finestra esterna non vede i link "blob:".
   async function apri() {
     setErrore(null)
-    // La finestra si apre subito (i browser bloccano quelle aperte dopo un'attesa), poi riceve il file.
-    const finestra = window.open('', '_blank')
     try {
-      const url = await scaricaAllegato(api, p.allegato!, import.meta.env.VITE_SUPABASE_URL ?? '')
-      if (finestra) finestra.location.href = url
-      else window.location.href = url
+      const file = await scaricaAllegato(api, p.allegato!, import.meta.env.VITE_SUPABASE_URL ?? '')
+      // Il tipo a volte arriva vuoto o generico (cache, Storage): se non è immagine o PDF si ricava dall'estensione.
+      const affidabile = /^image\/|^application\/pdf$/.test(file.type)
+      const tipo = affidabile ? file.type : /\.pdf$/i.test(p.allegato!) ? 'application/pdf' : 'image/jpeg'
+      const conTipo = affidabile ? file : new Blob([file], { type: tipo })
+      setAperto({ url: URL.createObjectURL(conTipo), file: conTipo })
     } catch {
-      finestra?.close()
       setErrore('Allegato non raggiungibile: la prima volta serve la rete, poi resta disponibile anche offline.')
     }
+  }
+  function chiudi() {
+    if (aperto) URL.revokeObjectURL(aperto.url)
+    setAperto(null)
+  }
+  async function condividi() {
+    if (!aperto) return
+    const nome = `${p.titolo.replace(/[^\w\-]+/g, '-')}.${aperto.file.type === 'application/pdf' ? 'pdf' : 'jpg'}`
+    const file = new File([aperto.file], nome, { type: aperto.file.type })
+    if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }).catch(() => {}); return }
+    const a = document.createElement('a')
+    a.href = aperto.url; a.download = nome; a.click()
   }
   return (
     <motion.article aria-label={p.titolo} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
       className="rounded-3xl bg-superficie p-4 ring-1 ring-white/10">
+      {aperto && (
+        <div role="dialog" aria-label={`Allegato: ${p.titolo}`} className="fixed inset-0 z-50 flex flex-col bg-black/95 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
+          <div className="flex items-center justify-between gap-2 px-4">
+            <span className="min-w-0 truncate text-sm font-semibold">{p.titolo}</span>
+            <button type="button" onClick={chiudi} aria-label="Chiudi" className="p-2"><X /></button>
+          </div>
+          <div className="mt-2 flex-1 overflow-auto">
+            {aperto.file.type.startsWith('image/')
+              ? <img src={aperto.url} alt={`Allegato: ${p.titolo}`} className="mx-auto max-w-full" />
+              : <iframe src={aperto.url} title={`Allegato: ${p.titolo}`} className="size-full bg-white" />}
+          </div>
+          <button type="button" onClick={() => void condividi()} className="mx-4 mt-3 flex items-center justify-center gap-2 rounded-full bg-white py-3 font-bold text-notte">
+            <Share size={18} aria-hidden /> Condividi o salva
+          </button>
+        </div>
+      )}
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-fucsia to-arancio text-notte"><Icona size={22} aria-hidden /></span>
         <div className="min-w-0 flex-1">

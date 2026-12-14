@@ -26,26 +26,41 @@ describe('Prenotazioni', () => {
     expect(within(carta).getByRole('button', { name: 'Copia il codice ABC12D' })).toBeInTheDocument()
   })
 
-  it('l\'allegato si scarica con un link firmato e si apre in una nuova finestra', async () => {
+  it('l\'allegato si scarica con un link firmato e si vede dentro l\'app (su iPhone le finestre esterne restano bianche)', async () => {
     const api = apri()
-    const finestra = { location: { href: '' }, close: vi.fn() }
-    vi.spyOn(window, 'open').mockImplementation(() => finestra as unknown as Window)
-    const fetchFinto = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob(['%PDF']), { status: 200 }))
-    URL.createObjectURL = vi.fn(() => 'blob:allegato')
+    const open = vi.spyOn(window, 'open')
+    const fetchFinto = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob(['%PDF'], { type: 'application/pdf' }), { status: 200 }))
+    URL.createObjectURL = vi.fn(() => 'blob:allegato'); URL.revokeObjectURL = vi.fn()
     await userEvent.click(await screen.findByRole('button', { name: /Apri allegato/ }))
     expect(api.linkAllegato).toHaveBeenCalledWith('a/conferma.pdf')
     expect(fetchFinto).toHaveBeenCalledWith('https://firmato/1')
-    await vi.waitFor(() => expect(finestra.location.href).toBe('blob:allegato'))
+    const visore = await screen.findByRole('dialog', { name: /Allegato/ })
+    expect(within(visore).getByTitle(/Allegato/)).toHaveAttribute('src', 'blob:allegato')
+    expect(open).not.toHaveBeenCalled()
+    await userEvent.click(within(visore).getByRole('button', { name: 'Chiudi' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:allegato')
+  })
+
+  it('"Condividi o salva" passa il file al telefono', async () => {
+    apri(apiPrenotazioniFinta({ lista: vi.fn(async () => [{ ...VOLO, allegato: 'a/foto.jpg' }]) }))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob(['img'], { type: 'image/jpeg' }), { status: 200 }))
+    URL.createObjectURL = vi.fn(() => 'blob:foto'); URL.revokeObjectURL = vi.fn()
+    const share = vi.fn(async () => {})
+    Object.assign(navigator, { share, canShare: () => true })
+    await userEvent.click(await screen.findByRole('button', { name: /Apri allegato/ }))
+    const visore = await screen.findByRole('dialog', { name: /Allegato/ })
+    expect(within(visore).getByRole('img', { name: /Allegato/ })).toHaveAttribute('src', 'blob:foto')
+    await userEvent.click(within(visore).getByRole('button', { name: /Condividi o salva/ }))
+    expect(share).toHaveBeenCalledWith({ files: [expect.any(File)] })
   })
 
   it('senza rete e senza copia in cache lo spiega', async () => {
     apri(apiPrenotazioniFinta({ lista: vi.fn(async () => [VOLO]), linkAllegato: vi.fn(async () => { throw new Error('offline') }) }))
-    const finestra = { location: { href: '' }, close: vi.fn() }
-    vi.spyOn(window, 'open').mockImplementation(() => finestra as unknown as Window)
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('offline'))
     await userEvent.click(await screen.findByRole('button', { name: /Apri allegato/ }))
     expect(await screen.findByText(/la prima volta serve la rete/)).toBeInTheDocument()
-    expect(finestra.close).toHaveBeenCalled()
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 
   it('togliere chiama il server', async () => {
