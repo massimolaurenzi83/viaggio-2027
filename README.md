@@ -21,6 +21,9 @@ Progetto completo: `docs/superpowers/specs/2026-12-14-viaggio-2027-design.md`. P
   bash scripts/hp.sh "npm run build"
   ```
   Lo script copia il progetto in `~/progetti/viaggio-2027` sull'HP ed esegue lì il comando. Se `npm install` cambia `package-lock.json`, va riportato sul PC.
+- **Icona** (timbro "New York • Yucatán • 2027"): si modifica `public/icona.svg`, poi sull'HP
+  `PLAYWRIGHT_CORE=~/strumenti/scatti/node_modules/playwright-core/index.js node scripts/icona-png.mjs && npm run icone`
+  e si riportano sul PC i PNG e `favicon.ico` di `public/`.
 
 ## Link personali
 - `node scripts/genera-inviti.mjs` genera i link di tutti e 5; `node scripts/genera-inviti.mjs Aurora` solo quello di Aurora.
