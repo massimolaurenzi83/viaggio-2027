@@ -37,10 +37,10 @@ export default function Passaporto() {
   return (
     <Pagina>
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
-      <TitoloGradiente>Passaporto</TitoloGradiente>
+      <TitoloGradiente className="mt-4 text-6xl">Passaporto</TitoloGradiente>
 
       <div role="radiogroup" aria-label="Di chi" className="mt-4 flex gap-2 overflow-x-auto pb-1">
-        {stato.punteggi.map((p) => (
+        {[...stato.punteggi].sort((a, b) => Number(b.id === io?.id) - Number(a.id === io?.id)).map((p) => (
           <button key={p.id} type="button" role="radio" aria-checked={p.id === persona?.id} onClick={() => setChi(p.id)}
             className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-bold ring-1 ${p.id === persona?.id ? 'text-notte' : 'ring-white/20'}`}
             style={p.id === persona?.id ? { background: p.colore } : undefined}>
@@ -59,7 +59,7 @@ export default function Passaporto() {
       {errore && <p role="alert" className="mt-4 text-sm text-fucsia">Passaporto non disponibile: controlla la rete.</p>}
       {pronto && persona && (
         <>
-          <p className="mt-4 text-sm text-white/60">{fatti} timbri su {slugs.length} · {NOMI[paese]}</p>
+          <p className="mt-4 text-sm text-white/60">{fatti} {fatti === 1 ? 'timbro' : 'timbri'} su {slugs.length} · {NOMI[paese]}</p>
           <section aria-label={`Timbri ${NOMI[paese]}`}
             className="mt-3 grid grid-cols-3 gap-4 rounded-3xl bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.06),transparent_60%)] p-4 ring-1 ring-white/10">
             {slugs.map((s) => {

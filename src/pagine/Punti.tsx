@@ -20,7 +20,7 @@ export default function Punti() {
   return (
     <Pagina>
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
-      <TitoloGradiente>Punti</TitoloGradiente>
+      <TitoloGradiente className="mt-4 text-6xl">Punti</TitoloGradiente>
       <p className="mt-2 text-sm text-white/60">Timbro 10 · risposta giusta 5 · foto della sfida 15 (+2 per cuore) · parola usata 10 · linea di bingo 50</p>
       {errore && <p role="alert" className="mt-4 text-sm text-fucsia">Classifica non disponibile: controlla la rete.</p>}
       {pronto && (
