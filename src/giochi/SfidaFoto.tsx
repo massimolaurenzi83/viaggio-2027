@@ -5,6 +5,7 @@ import { usePartecipanteOpzionale } from '../lib/SessioneContext'
 import { giochiPer } from './contenuti'
 import { PUNTI } from './regole'
 import { riduciFoto as riduci } from '../lib/immagini'
+import { avvisaRete } from '../lib/avvisoRete'
 
 function FotoFirmata({ percorso, alt }: { percorso: string; alt: string }) {
   const api = useApiGiochi()
@@ -60,7 +61,7 @@ export default function SfidaFoto({ slug }: { slug: string }) {
                 <figcaption className="mt-1 flex items-center justify-between text-xs">
                   <span className="font-bold">{nome(f.partecipante)}</span>
                   {f.partecipante === io.id ? <span className="flex items-center gap-1 text-white/60"><Heart size={14} aria-hidden /> {f.cuori.length}</span> : (
-                    <button type="button" onClick={() => void api.cuoreSfida(f.id).then(ricarica).catch(() => {})}
+                    <button type="button" onClick={() => void api.cuoreSfida(f.id).then(ricarica).catch(avvisaRete)}
                       aria-label={`${mioCuore ? 'Togli il cuore alla' : 'Metti il cuore alla'} foto di ${nome(f.partecipante)}`}
                       className={`flex items-center gap-1 ${mioCuore ? 'text-fucsia' : 'text-white/60'}`}>
                       <Heart size={14} fill={mioCuore ? 'currentColor' : 'none'} aria-hidden /> {f.cuori.length}

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Navigate } from 'react-router'
 import { useSessione } from '../lib/SessioneContext'
 import type { Partecipante } from '../lib/sessione'
+import AvvisoRete from './AvvisoRete'
 import AvvisoServer from './AvvisoServer'
 import Pagina from './Pagina'
 
@@ -18,6 +19,7 @@ export default function Protetta({ children, primaApertura = false }: { children
     if (!primaApertura && !partecipante.avatar) return <Navigate to="/chi-sei" replace />
     return (
       <>
+        <AvvisoRete />
         {offline && (
           <p role="status" className="sticky top-0 z-40 bg-arancio px-4 py-1.5 text-center text-xs font-bold text-notte">
             Senza rete: stai vedendo l'ultima copia salvata sul telefono

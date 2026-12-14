@@ -5,6 +5,7 @@ import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
 import { usePartecipanteOpzionale } from '../lib/SessioneContext'
 import { giochiPer } from './contenuti'
 import { PUNTI } from './regole'
+import { avvisaRete } from '../lib/avvisoRete'
 
 /** Tre domande sul luogo (da fare dopo l'audioguida), una alla volta; conta la prima risposta. */
 export default function Quiz({ slug }: { slug: string }) {
@@ -22,7 +23,12 @@ export default function Quiz({ slug }: { slug: string }) {
   function rispondi(i: number) {
     if (n === null || scelte[n] !== undefined) return
     setScelte({ ...scelte, [n]: i })
-    void api.rispondiQuiz(slug, n, i === g!.quiz[n].giusta).catch(() => {})
+    const domanda = n
+    void api.rispondiQuiz(slug, domanda, i === g!.quiz[domanda].giusta).catch(() => {
+      // Non salvata: la si toglie così si può ridare quando torna la rete.
+      setScelte((s) => { const { [domanda]: _, ...resto } = s; return resto })
+      avvisaRete()
+    })
   }
 
   const risultato = (

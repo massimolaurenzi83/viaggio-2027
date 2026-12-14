@@ -8,6 +8,7 @@ import { useSessione } from '../lib/SessioneContext'
 import { linee, mescolaCartella, PUNTI } from '../giochi/regole'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import { avvisaRete } from '../lib/avvisoRete'
 
 /** Bingo di viaggio: una cartella a testa per tutto il viaggio; vince chi chiude per primo una linea. */
 export default function Bingo() {
@@ -39,7 +40,7 @@ export default function Bingo() {
   function segna(i: number) {
     const v = !segnate.has(i)
     setLocali({ ...locali, [i]: v })
-    void api.segnaBingo(i, v).then(ricarica).catch(() => setLocali((l) => ({ ...l, [i]: !v })))
+    void api.segnaBingo(i, v).then(ricarica).catch(() => { setLocali((l) => ({ ...l, [i]: !v })); avvisaRete() })
   }
 
   return (

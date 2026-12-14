@@ -10,6 +10,7 @@ import { dataDelGiorno, etichettaData, GIORNI } from '../lib/itinerario'
 import { giochiPer, linkSpotify } from '../giochi/contenuti'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import { avvisaRete } from '../lib/avvisoRete'
 
 const NOMI: Record<Paese, string> = { ny: 'New York', mx: 'Messico' }
 
@@ -97,7 +98,7 @@ export default function ColonnaSonora() {
                     <span className="block text-xs text-white/55">{b.perche ? `${b.perche} · ` : ''}proposta da {b.partecipante === io?.id ? 'te' : nome(b.partecipante)}</span></span>
                   <a href={linkSpotify(b)} target="_blank" rel="noreferrer" aria-label={`Apri su Spotify: ${b.titolo}`} className="p-1 text-[#1DB954]"><ExternalLink size={16} /></a>
                   {b.partecipante === io?.id && (
-                    <button type="button" aria-label={`Togli ${b.titolo}`} onClick={() => void api.togliBrano(b.id).then(ricarica).catch(() => {})} className="p-1 text-white/50"><X size={16} /></button>
+                    <button type="button" aria-label={`Togli ${b.titolo}`} onClick={() => void api.togliBrano(b.id).then(ricarica).catch(avvisaRete)} className="p-1 text-white/50"><X size={16} /></button>
                   )}
                 </li>
               ))}

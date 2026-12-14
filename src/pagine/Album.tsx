@@ -14,6 +14,7 @@ import { accodaOriginale, inviaOriginali } from '../album/coda'
 import { creaZip } from '../album/zip'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import { avvisaRete } from '../lib/avvisoRete'
 
 type Voce = {
   chiave: string; id: string; autore: string; percorso: string; sfida: boolean
@@ -129,7 +130,7 @@ export default function Album() {
   }
 
   async function cuore(v: Voce) {
-    await (v.sfida ? apiGiochi.cuoreSfida(v.id) : api.cuore(v.id)).catch(() => {})
+    await (v.sfida ? apiGiochi.cuoreSfida(v.id) : api.cuore(v.id)).catch(avvisaRete)
     void ricarica()
   }
 
@@ -203,7 +204,7 @@ export default function Album() {
               )}
               {!corrente.sfida && (corrente.autore === io?.id || io?.isAdmin) && (
                 <button type="button" aria-label="Togli la foto" className="flex items-center gap-1 text-sm text-white/60"
-                  onClick={() => { if (window.confirm(`Togliere dall'album, per tutti, questa foto di ${nome(corrente.autore)}?`)) void api.togli(corrente).then(() => { setAperta(null); return ricarica() }).catch(() => {}) }}>
+                  onClick={() => { if (window.confirm(`Togliere dall'album, per tutti, questa foto di ${nome(corrente.autore)}?`)) void api.togli(corrente).then(() => { setAperta(null); return ricarica() }).catch(avvisaRete) }}>
                   <Trash2 size={18} aria-hidden /> Togli
                 </button>
               )}

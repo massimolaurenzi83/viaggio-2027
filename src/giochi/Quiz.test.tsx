@@ -32,6 +32,18 @@ describe('Quiz del luogo', () => {
     expect(screen.getByText('2 su 3')).toBeInTheDocument()
   })
 
+  it('senza rete la risposta non si perde: si può ridare', async () => {
+    const api = apiGiochiFinta()
+    vi.mocked(api.rispondiQuiz).mockRejectedValueOnce(new Error('rete'))
+    monta(api)
+    await userEvent.click(await screen.findByRole('button', { name: 'Fai il quiz' }))
+    await userEvent.click(screen.getByRole('button', { name: '365' }))
+    await vi.waitFor(() => expect(screen.getByRole('button', { name: '365' })).toBeEnabled())
+    await userEvent.click(screen.getByRole('button', { name: '365' }))
+    expect(api.rispondiQuiz).toHaveBeenCalledTimes(2)
+    expect(screen.getByText(/Giusto! \+5/)).toBeInTheDocument()
+  })
+
   it('già fatto: mostra il risultato e non lo rifà', async () => {
     monta(apiGiochiFinta({ risposte: [0, 1, 2].map((d) => ({ partecipante: ID.Aurora, slug: 'chichen-itza', domanda: d, giusta: d !== 1 })) }))
     expect(await screen.findByText('2 su 3')).toBeInTheDocument()

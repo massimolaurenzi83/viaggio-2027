@@ -10,6 +10,7 @@ import { PUNTI } from '../giochi/regole'
 import { Ascolta } from '../componenti/Voce'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import { avvisaRete } from '../lib/avvisoRete'
 
 const PREDEFINITE = { dataInizio: '2027-08-15', ordine: 'ny-mx' as const }
 
@@ -43,7 +44,7 @@ export default function Parole() {
           <p className="mt-4 flex items-center gap-2 font-bold text-turchese"><CheckCircle2 size={18} aria-hidden />
             {mio.confermatoDa ? `Confermata da ${nome(mio.confermatoDa)}: +${PUNTI.parola} punti` : 'Usata! Ora aspetta che un altro confermi.'}</p>
         ) : (
-          <button type="button" onClick={() => void api.hoUsato(p.id).then(ricarica).catch(() => {})}
+          <button type="button" onClick={() => void api.hoUsato(p.id).then(ricarica).catch(avvisaRete)}
             className="mt-4 w-full rounded-full bg-white py-3 font-extrabold text-notte">L'ho usata!</button>
         )}
         <p className="mt-2 text-center text-xs text-white/50">Usatela davvero con qualcuno del posto: se un altro di voi conferma, vale {PUNTI.parola} punti.</p>
@@ -56,7 +57,7 @@ export default function Parole() {
             {daConfermare.map((w) => (
               <li key={`${w.partecipante}-${w.parola}`} className="flex items-center gap-3 rounded-2xl bg-superficie p-3 ring-1 ring-white/10">
                 <span className="flex-1 text-sm"><b>{nome(w.partecipante)}</b> dice di aver usato «{parola(w.parola)}»</span>
-                <button type="button" onClick={() => void api.confermaParola(w.partecipante, w.parola).then(ricarica).catch(() => {})}
+                <button type="button" onClick={() => void api.confermaParola(w.partecipante, w.parola).then(ricarica).catch(avvisaRete)}
                   aria-label={`Confermo: ${nome(w.partecipante)} ha usato «${parola(w.parola)}»`}
                   className="rounded-full bg-turchese px-3 py-1.5 text-sm font-bold text-notte">Confermo</button>
               </li>
