@@ -1,0 +1,21 @@
+name: sveglia-supabase
+
+# Il piano gratuito di Supabase mette in pausa il progetto dopo 7 giorni senza attività:
+# questa chiamata ogni 3 giorni lo tiene sveglio. Se fallisce, GitHub manda un'email.
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          curl -fsS -X POST "$URL/rest/v1/rpc/ping" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            -H "Content-Type: application/json" -d '{}'
