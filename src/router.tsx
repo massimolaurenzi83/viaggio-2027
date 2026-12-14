@@ -18,6 +18,8 @@ import Attivita from './pagine/Attivita'
 import Prenotazioni from './pagine/Prenotazioni'
 import Passaporto from './pagine/Passaporto'
 import Album from './pagine/Album'
+import InViaggio from './pagine/InViaggio'
+import IlNostroViaggio from './pagine/IlNostroViaggio'
 import Punti from './pagine/Punti'
 import Parole from './pagine/Parole'
 import Bingo from './pagine/Bingo'
@@ -38,6 +40,8 @@ export const router = createHashRouter([
   { path: '/attivita', element: <Protetta>{() => <Attivita />}</Protetta> },
   { path: '/passaporto', element: <Protetta>{() => <Passaporto />}</Protetta> },
   { path: '/album', element: <Protetta>{() => <Album />}</Protetta> },
+  { path: '/in-viaggio', element: <Protetta>{() => <InViaggio />}</Protetta> },
+  { path: '/il-nostro-viaggio', element: <Protetta>{() => <IlNostroViaggio />}</Protetta> },
   { path: '/punti', element: <Protetta>{() => <Punti />}</Protetta> },
   { path: '/parole', element: <Protetta>{() => <Parole />}</Protetta> },
   { path: '/bingo', element: <Protetta>{() => <Bingo />}</Protetta> },
