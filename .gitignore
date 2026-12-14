@@ -4,3 +4,6 @@ dist
 !.env.example
 .superpowers/
 coverage
+
+# campioni di voce da ascoltare (non vanno nel repo)
+docs/campioni-voce/

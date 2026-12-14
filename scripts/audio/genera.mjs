@@ -33,7 +33,7 @@ async function sintetizza(testo, file) {
   if (motore === 'piper') {
     const modello = join(process.env.PIPER_VOCI ?? `${process.env.HOME}/strumenti/piper-voci`, `${voce}.onnx`)
     const wav = join(tmp, 'p.wav')
-    execFileSync(process.env.PIPER_BIN ?? 'piper', ['--model', modello, '--sentence_silence', '0.35', '--output_file', wav], { input: testo })
+    execFileSync(process.env.PIPER_BIN ?? `${process.env.HOME}/strumenti/piper-venv/bin/piper`, ['--model', modello, '--sentence-silence', '0.4', '--length-scale', '1.08', '--output-file', wav], { input: testo.replace(/\s+/g, ' ') })
     return mp3(wav, file)
   }
   const parti = []
