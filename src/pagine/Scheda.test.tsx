@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import Scheda from './Scheda'
+import { AudioProvider } from '../audio/AudioContext'
 import { ApiPrenotazioniProvider } from '../lib/ApiPrenotazioniContext'
 import { apiPrenotazioniFinta } from '../test/apiPrenotazioniFinta'
 import type { Prenotazione } from '../lib/prenotazioni'
@@ -17,7 +18,7 @@ vi.mock('../contenuti/catalogo', async () => {
 
 function apri(slug: string, prenotazioni: Prenotazione[] = []) {
   const router = createMemoryRouter([{ path: '/luogo/:slug', element: <Scheda /> }], { initialEntries: [`/luogo/${slug}`] })
-  render(<ApiPrenotazioniProvider api={apiPrenotazioniFinta({ lista: vi.fn(async () => prenotazioni) })}><RouterProvider router={router} /></ApiPrenotazioniProvider>)
+  render(<AudioProvider><ApiPrenotazioniProvider api={apiPrenotazioniFinta({ lista: vi.fn(async () => prenotazioni) })}><RouterProvider router={router} /></ApiPrenotazioniProvider></AudioProvider>)
 }
 
 describe('Scheda', () => {

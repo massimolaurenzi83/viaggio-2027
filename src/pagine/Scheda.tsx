@@ -12,6 +12,8 @@ import Etichette from '../componenti/Etichette'
 import LatoAurora from '../componenti/LatoAurora'
 import VideoYoutube from '../componenti/VideoYoutube'
 import { usePrenotazioni } from '../lib/ApiPrenotazioniContext'
+import { usePartecipanteOpzionale } from '../lib/SessioneContext'
+import { AudioguidaScheda } from '../audio/Lettore'
 
 function Sezione({ titolo, icona, children }: { titolo: string; icona: ReactNode; children: ReactNode }) {
   return (
@@ -46,6 +48,7 @@ const pulsante = 'inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm 
 export default function Scheda() {
   const luogo = luogoPerSlug(useParams().slug ?? '')
   const { lista } = usePrenotazioni()
+  const preferita = usePartecipanteOpzionale()?.preferenze.audioguida === 'express' ? 'express' : 'classica'
   const pagato = luogo ? lista.find((p) => p.slug === luogo.slug) : undefined
   if (!luogo) {
     return (
@@ -101,6 +104,7 @@ export default function Scheda() {
           <p className="text-[15px] leading-relaxed"><strong className="text-turchese">Lo sapevi? </strong>{luogo.curiosita}</p>
         </div>
 
+        <AudioguidaScheda slug={luogo.slug} preferita={preferita} />
         <div className="mt-8"><LatoAurora testo={luogo.aurora} /></div>
 
         {luogo.consigli.length > 0 && (

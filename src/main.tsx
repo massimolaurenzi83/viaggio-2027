@@ -4,6 +4,8 @@ import { RouterProvider } from 'react-router/dom'
 import { router } from './router'
 import { SessioneProvider } from './lib/SessioneContext'
 import ErroreRadice from './componenti/ErroreRadice'
+import { AudioProvider } from './audio/AudioContext'
+import { MiniLettore } from './audio/Lettore'
 import './stile.css'
 
 async function avvia() {
@@ -25,7 +27,7 @@ async function avvia() {
   }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <ErroreRadice>{app}</ErroreRadice>
+      <ErroreRadice><AudioProvider>{app}<MiniLettore /></AudioProvider></ErroreRadice>
     </StrictMode>,
   )
 }

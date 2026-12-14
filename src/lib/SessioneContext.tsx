@@ -47,6 +47,11 @@ export function SessioneProvider({ children, client }: { children: ReactNode; cl
   return <Contesto.Provider value={{ stato, partecipante, accedi, riprova, aggiorna }}>{children}</Contesto.Provider>
 }
 
+/** Il partecipante se c'è una sessione, altrimenti null (per componenti usati anche fuori dal provider, es. nei test). */
+export function usePartecipanteOpzionale(): Partecipante | null {
+  return useContext(Contesto)?.partecipante ?? null
+}
+
 export function useSessione(): Sessione {
   const s = useContext(Contesto)
   if (!s) throw new Error('useSessione va usato dentro SessioneProvider')
