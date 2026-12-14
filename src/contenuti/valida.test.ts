@@ -73,7 +73,7 @@ describe('validaLuogo', () => {
     expect(validaLuogo({ ...valido(), categoria: 'cibo' }, voce)).toHaveLength(1)
   })
 
-  it('fotoRicerca rimasta nel file è un errore (foto non ancora scaricate)', () => {
-    expect(validaLuogo({ ...valido(), fotoRicerca: ['chichen itza'] }, voce)).toHaveLength(1)
+  it('fotoWikipedia rimasta nel file è un errore (foto non ancora scaricate)', () => {
+    expect(validaLuogo({ ...valido(), fotoWikipedia: ['Chichen Itza'] }, voce)).toHaveLength(1)
   })
 })

@@ -13,7 +13,7 @@ const testoPieno = (v: unknown) => typeof v === 'string' && v.trim().length > 0
 
 /** Errori in italiano di una scheda luogo; vuoto se è valida. */
 export function validaLuogo(dati: unknown, voce?: VoceElenco): string[] {
-  const l = (dati ?? {}) as Partial<Luogo> & { fotoRicerca?: unknown }
+  const l = (dati ?? {}) as Partial<Luogo> & { fotoWikipedia?: unknown }
   const errori: string[] = []
   const nome = l.slug ?? '?'
 
@@ -55,7 +55,7 @@ export function validaLuogo(dati: unknown, voce?: VoceElenco): string[] {
     if (!/^[A-Za-z0-9_-]{11}$/.test(v.id)) errori.push(`${nome}: l'id del video ${i + 1} non è valido`)
   })
 
-  if (l.fotoRicerca !== undefined) errori.push(`${nome}: foto non ancora scaricate (c'è ancora fotoRicerca)`)
+  if (l.fotoWikipedia !== undefined) errori.push(`${nome}: foto non ancora scaricate (c'è ancora fotoWikipedia)`)
 
   return errori
 }

@@ -1,0 +1,103 @@
+{
+  "query": {
+    "pages": {
+      "101": {
+        "title": "File:Chichen Itza 3.jpg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Chichen_Itza_3.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
+            "width": 4000,
+            "height": 2667,
+            "extmetadata": {
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:Daniel_Schwen\" title=\"User:Daniel Schwen\">Daniel Schwen</a>"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 4.0"
+              }
+            }
+          }
+        ],
+        "index": 1
+      },
+      "102": {
+        "title": "File:Kukulcan NC.jpg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Kukulcan_NC.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Kukulcan_NC.jpg",
+            "width": 3000,
+            "height": 2000,
+            "extmetadata": {
+              "Artist": {
+                "value": "Qualcuno"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-NC 2.0"
+              }
+            }
+          }
+        ],
+        "index": 2
+      },
+      "103": {
+        "title": "File:Piccola.jpg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/x/Piccola.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Piccola.jpg",
+            "width": 800,
+            "height": 600,
+            "extmetadata": {
+              "Artist": {
+                "value": "Tizio"
+              },
+              "LicenseShortName": {
+                "value": "Public domain"
+              }
+            }
+          }
+        ],
+        "index": 3
+      },
+      "104": {
+        "title": "File:Verticale.jpg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/x/Verticale.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Verticale.jpg",
+            "width": 2000,
+            "height": 3000,
+            "extmetadata": {
+              "Artist": {
+                "value": "Caio"
+              },
+              "LicenseShortName": {
+                "value": "CC0"
+              }
+            }
+          }
+        ],
+        "index": 4
+      },
+      "105": {
+        "title": "File:Grande.jpg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/x/Grande.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Grande.jpg",
+            "width": 6000,
+            "height": 4000,
+            "extmetadata": {
+              "LicenseShortName": {
+                "value": "CC BY 2.0"
+              }
+            }
+          }
+        ],
+        "index": 5
+      }
+    }
+  }
+}
