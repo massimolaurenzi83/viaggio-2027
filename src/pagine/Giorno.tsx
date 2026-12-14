@@ -24,11 +24,11 @@ const sistema = () => (/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'ios' : 'a
 
 type Foglio = { tipo: 'sposta'; voce: Voce } | { tipo: 'aggiungi'; momento: Momento } | null
 
-function Carta({ voce, luogo, prenotato, primo, ultimo, onSu, onGiu, onSposta, onTogli, onFineTrascina }: {
-  voce: Voce; luogo: Luogo; prenotato?: string; primo: boolean; ultimo: boolean; onSu(): void; onGiu(): void; onSposta(): void; onTogli(): void; onFineTrascina(): void
+function Carta({ voce, luogo, prenotato, primo, ultimo, onSu, onGiu, onSposta, onTogli, onInizioTrascina, onFineTrascina }: {
+  voce: Voce; luogo: Luogo; prenotato?: string; primo: boolean; ultimo: boolean; onSu(): void; onGiu(): void; onSposta(): void; onTogli(): void; onInizioTrascina(): void; onFineTrascina(): void
 }) {
   return (
-    <Reorder.Item value={voce.id} as="li" className="list-none" whileDrag={{ scale: 1.03, zIndex: 10 }} onDragEnd={onFineTrascina}>
+    <Reorder.Item value={voce.id} as="li" className="list-none" whileDrag={{ scale: 1.03, zIndex: 10 }} onDragStart={onInizioTrascina} onDragEnd={onFineTrascina}>
       <article aria-label={luogo.nome} className="flex gap-3 rounded-3xl bg-superficie p-3 ring-1 ring-white/10">
         <span className="flex cursor-grab touch-none items-center text-white/30" aria-hidden><GripVertical size={18} /></span>
         <Link to={`/luogo/${luogo.slug}`} className="shrink-0">
@@ -77,7 +77,10 @@ export default function Giorno() {
   const [problema, setProblema] = useState<string | null>(null)
 
   const delGiorno = useMemo(() => voci.filter((v) => v.paese === paese && v.giorno === n), [voci, paese, n])
+  // Mentre si trascina una tappa, gli aggiornamenti in arrivo non devono rimettere l'ordine vecchio sotto il dito.
+  const trascina = useRef(false)
   useEffect(() => {
+    if (trascina.current) return
     const o: Record<string, string[]> = {}
     for (const m of MOMENTI) o[m.valore] = delGiorno.filter((v) => v.momento === m.valore).sort((a, b) => a.ordine - b.ordine).map((v) => v.id)
     ordiniRef.current = o
@@ -155,7 +158,8 @@ export default function Giorno() {
                       <Carta key={id} voce={voce} luogo={luogo} prenotato={etichettaPrenotata(luogo.slug)} primo={i === 0} ultimo={i === ids.length - 1}
                         onSu={() => scambia(m.valore, i, i - 1)} onGiu={() => scambia(m.valore, i, i + 1)}
                         onSposta={() => setFoglio({ tipo: 'sposta', voce })} onTogli={() => void esegui(() => api.togli(voce.id))}
-                        onFineTrascina={() => salvaSeCambiato(m.valore)} />
+                        onInizioTrascina={() => { trascina.current = true }}
+                        onFineTrascina={() => { trascina.current = false; salvaSeCambiato(m.valore) }} />
                     )
                   })}
                 </Reorder.Group>
