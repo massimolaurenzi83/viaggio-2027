@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Bell, BookOpen, Check, Headphones, Languages, MapPin } from 'lucide-react'
 import { useSessione } from '../lib/SessioneContext'
 import { useApiVoti } from '../lib/ApiVotiContext'
+import { chiediPermesso, disiscrivi, iscrivi, pushSupportato } from '../push/push'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
 import Avatar, { AVATAR, COLORI } from '../componenti/Avatar'
@@ -33,8 +34,13 @@ export default function ChiSei() {
   async function avanti() {
     if (!avatar) return
     setSalvo(true); setErrore(false)
+    // Il permesso per le notifiche va chiesto subito, dentro il tocco (iPhone lo richiede).
+    const vuoleNotifiche = pref.notifiche || pref.parole || pref.promemoria
+    const permesso = vuoleNotifiche && pushSupportato() ? chiediPermesso() : null
     try {
       await api.salvaProfilo({ avatar, colore, preferenze: pref, trailerVisto: true })
+      if (permesso) void permesso.then((p) => (p === 'granted' ? iscrivi() : undefined)).catch(() => {})
+      else if (!vuoleNotifiche) void disiscrivi().catch(() => {})
       aggiorna({ avatar, colore, preferenze: pref, trailerVisto: true })
       naviga('/vota/ny')
     } catch {

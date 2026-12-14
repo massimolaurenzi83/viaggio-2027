@@ -1,0 +1,47 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules() })
+
+async function conPush() {
+  vi.stubEnv('VITE_VAPID_PUBLIC', 'BATQzkDJgtuXisi7QGENw2BjIuPTtwREJBgiPMlW6SeOUgOREHxPgz__fOPD7AYsgkajAKHCvIo6S5JhI1cy3rk')
+  const sub = { endpoint: 'https://push/1', toJSON: () => ({ endpoint: 'https://push/1', keys: { p256dh: 'k', auth: 'a' } }), unsubscribe: vi.fn(async () => true) }
+  const pushManager = { getSubscription: vi.fn(async () => null as typeof sub | null), subscribe: vi.fn(async () => sub) }
+  Object.defineProperty(navigator, 'serviceWorker', { value: { ready: Promise.resolve({ pushManager }) }, configurable: true })
+  vi.stubGlobal('PushManager', function () {})
+  vi.stubGlobal('Notification', { permission: 'default', requestPermission: vi.fn(async () => 'granted') })
+  return { sub, pushManager, ...(await import('./push')) }
+}
+
+describe('push', () => {
+  it('senza chiave VAPID o senza PushManager (iPhone non installato): non supportato', async () => {
+    const { pushSupportato, chiediPermesso } = await import('./push')
+    expect(pushSupportato()).toBe(false)
+    expect(await chiediPermesso()).toBe('denied')
+  })
+
+  it('iscrive il telefono e manda endpoint e chiavi al database', async () => {
+    const { iscrivi, chiediPermesso, pushManager } = await conPush()
+    expect(await chiediPermesso()).toBe('granted')
+    const rpc = vi.fn(async () => ({ error: null }))
+    await iscrivi(rpc)
+    expect(pushManager.subscribe).toHaveBeenCalledWith(expect.objectContaining({ userVisibleOnly: true }))
+    expect(rpc).toHaveBeenCalledWith('iscrivi_push', { p_endpoint: 'https://push/1', p_p256dh: 'k', p_auth: 'a' })
+  })
+
+  it('disiscrive: toglie dal database e dal telefono', async () => {
+    const { disiscrivi, pushManager, sub } = await conPush()
+    pushManager.getSubscription.mockResolvedValue(sub)
+    const rpc = vi.fn(async () => ({ error: null }))
+    await disiscrivi(rpc)
+    expect(rpc).toHaveBeenCalledWith('disiscrivi_push', { p_endpoint: 'https://push/1' })
+    expect(sub.unsubscribe).toHaveBeenCalled()
+  })
+
+  it('segnalaAscolto non fa mai esplodere niente', async () => {
+    const { segnalaAscolto } = await import('./push')
+    expect(() => segnalaAscolto(3.2, () => { throw new Error('niente rete') })).not.toThrow()
+    const rpc = vi.fn(async () => ({ error: null }))
+    segnalaAscolto(3.2, rpc)
+    expect(rpc).toHaveBeenCalledWith('in_ascolto', { p_minuti: 4 })
+  })
+})

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { luogoPerSlug } from '../contenuti/catalogo'
 import { urlFoto } from '../lib/luogo'
 import { audioguidaPer, urlAudio, type Versione } from './audioguide'
+import { segnalaAscolto } from '../push/push'
 
 export type Brano = { slug: string; versione: Versione; titolo: string; testo: string; foto?: string }
 export type StatoAudio = {
@@ -41,7 +42,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       a.preload = 'metadata'
       a.addEventListener('timeupdate', () => setTempo(a.currentTime))
       a.addEventListener('loadedmetadata', () => setDurata(a.duration || 0))
-      a.addEventListener('play', () => setSuona(true))
+      a.addEventListener('play', () => { setSuona(true); segnalaAscolto(Math.min(30, ((a.duration || 300) - a.currentTime) / 60 + 1)) })
       a.addEventListener('pause', () => setSuona(false))
       a.addEventListener('ended', () => { setSuona(false); setTempo(a.duration || 0) })
       a.addEventListener('error', () => leggiConLaVoce())

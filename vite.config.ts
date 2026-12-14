@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
+        // Notifiche push: gestite da public/push-sw.js.
+        importScripts: ['push-sw.js'],
         // Le foto dei luoghi non entrano nel pacchetto iniziale: si salvano quando si guardano (anche offline dopo).
         globIgnores: ['**/foto/**', '**/icona-1024.png'],
         runtimeCaching: [
