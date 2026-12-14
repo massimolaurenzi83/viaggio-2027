@@ -46,14 +46,14 @@ export default function Bingo() {
     <Pagina>
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
       <TitoloGradiente className="mt-4 text-6xl">Bingo</TitoloGradiente>
-      <p className="mt-2 text-sm text-white/60">Quando vedi una di queste cose, segnala. Ogni linea (riga, colonna o diagonale) vale {PUNTI.linea} punti: vince chi la chiude per primo.</p>
+      <p className="mt-2 text-sm text-white/60">Quando vedi una di queste cose, toccala. Ogni linea (riga, colonna o diagonale) vale {PUNTI.linea} punti: vince chi la chiude per primo.</p>
       {cartella && (
         <div role="group" aria-label="La mia cartella" className="mt-6 grid grid-cols-5 gap-1.5">
           {cartella.map((c, i) => {
             const s = segnate.has(i)
             return (
               <motion.label key={i} whileTap={{ scale: 0.92 }}
-                className={`relative flex aspect-square cursor-pointer items-center justify-center rounded-xl p-1 text-center text-[9px] font-semibold leading-tight ring-1 transition-colors
+                className={`relative flex aspect-square cursor-pointer items-center justify-center rounded-xl p-1 text-center text-[9px] font-semibold leading-tight ring-1 transition-colors break-words hyphens-auto overflow-hidden [overflow-wrap:anywhere]
                   ${inLinea.has(i) ? 'bg-gradient-to-br from-fucsia to-arancio text-notte ring-arancio' : s ? 'bg-turchese/30 ring-turchese' : 'bg-superficie ring-white/10'}`}>
                 <input type="checkbox" className="sr-only" checked={s} onChange={() => segna(i)} aria-label={c} />
                 {c}
