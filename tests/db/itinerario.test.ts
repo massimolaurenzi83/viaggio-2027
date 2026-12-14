@@ -52,6 +52,24 @@ describe('itinerario', () => {
     expect((await ultima()).testo).toMatch(/^Biagio ha annullato: Ciccio ha spostato MoMA/)
   })
 
+  it('annullare la data di partenza non cancella il ritmo scelto dopo da un altro', async () => {
+    await t.db.query("select public.imposta_viaggio('2027-08-16', 'medio', 'ny-mx')")
+    const vecchia = await ultima()
+    await t.come('Biagio')
+    await t.db.query("select public.imposta_viaggio('2027-08-16', 'rilassato', 'ny-mx')")
+    await t.come('Ciccio')
+    await expect(t.db.query('select public.annulla($1)', [vecchia.id])).rejects.toThrow(/non più annullabile/)
+    expect(await t.righe('select ritmo from public.itinerary_settings')).toEqual([{ ritmo: 'rilassato' }])
+  })
+
+  it('annullare un\'aggiunta già spostata da un altro non cancella la tappa', async () => {
+    const id = (await t.righe<{ id: string }>("select public.aggiungi_tappa('ny', 'empire-state-building', 2, 'mattina') as id"))[0].id
+    const vecchia = await ultima()
+    await t.db.query("select public.sposta_tappa($1, 3, 'sera', 0)", [id])
+    await expect(t.db.query('select public.annulla($1)', [vecchia.id])).rejects.toThrow(/non più annullabile/)
+    expect(await tappa('empire-state-building')).toMatchObject({ giorno: 3, momento: 'sera' })
+  })
+
   it('non si annulla una modifica superata da un\'altra', async () => {
     const id = await idDi('moma')
     await t.db.query("select public.sposta_tappa($1, 2, 'sera', 0)", [id])

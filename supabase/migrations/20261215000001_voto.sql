@@ -367,6 +367,13 @@ begin
 end
 $$;
 
+/** Luoghi tolti dal voto dall'admin: escono dal mazzo e dai contatori di tutti. */
+create or replace function public.luoghi_disattivati()
+returns setof text language sql stable security definer set search_path = public, extensions
+as $$
+  select pl.slug from public.places pl where not pl.attivo and public.current_participant_id() is not null
+$$;
+
 create or replace function public.luoghi_admin()
 returns table (slug text, paese text, categoria text, attivo boolean)
 language plpgsql stable security definer
@@ -388,7 +395,7 @@ begin
     'public.vota(text, int)', 'public.togli_voto(text)', 'public.miei_voti()',
     'public.usa_jolly(text)', 'public.togli_jolly(text)', 'public.miei_jolly()',
     'public.avanzamento()', 'public.classifica(text)', 'public.stato_voto()',
-    'public.imposta_voto(boolean, boolean)', 'public.attiva_luogo(text, boolean)', 'public.luoghi_admin()'
+    'public.imposta_voto(boolean, boolean)', 'public.attiva_luogo(text, boolean)', 'public.luoghi_admin()', 'public.luoghi_disattivati()'
   ] loop
     execute format('revoke execute on function %s from public, anon', f);
     execute format('grant execute on function %s to authenticated', f);

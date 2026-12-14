@@ -18,6 +18,12 @@ function apri(api = apiFinta()) {
 }
 
 describe('I miei voti', () => {
+  it('un luogo disattivato non compare nei miei voti', async () => {
+    apri(apiFinta({ disattivati: vi.fn(async () => new Set(['empire-state-building'])) }))
+    expect(await screen.findByText('Pizza newyorkese')).toBeInTheDocument()
+    expect(screen.queryByText('Empire State Building')).toBeNull()
+  })
+
   it('mostra il proprio voto e permette di cambiarlo', async () => {
     const api = apri(apiFinta({ mieiVoti: vi.fn(async () => new Map<string, Valore>([['empire-state-building', 3]])) }))
     const carta = await screen.findByRole('group', { name: 'Empire State Building' })

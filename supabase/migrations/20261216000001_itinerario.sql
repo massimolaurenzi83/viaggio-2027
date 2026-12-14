@@ -165,7 +165,7 @@ begin
   returning id into v_id;
   perform public._registra('aggiungi',
     public._nome_partecipante() || ' ha aggiunto ' || public._nome_luogo(p_slug) || ' a ' || public._quando(p_paese, p_giorno, p_momento),
-    jsonb_build_object('id', v_id));
+    jsonb_build_object('id', v_id, 'giorno', p_giorno, 'momento', p_momento));
   return v_id;
 end
 $$;
@@ -230,7 +230,9 @@ begin
     from jsonb_populate_record(null::public.itinerary_items, a.dati -> 'riga') as x;
 
   elsif a.tipo = 'aggiungi' then
-    delete from public.itinerary_items where id = (a.dati ->> 'id')::uuid;
+    -- Solo se la tappa è ancora dove l'aveva messa: se un altro l'ha spostata, l'aggiunta non si annulla più.
+    delete from public.itinerary_items where id = (a.dati ->> 'id')::uuid
+      and giorno = coalesce((a.dati ->> 'giorno')::int, giorno) and momento = coalesce(a.dati ->> 'momento', momento);
     if not found then raise exception 'non più annullabile'; end if;
 
   elsif a.tipo = 'riordina' then
@@ -245,6 +247,11 @@ begin
     perform public._metti_tappe(a.dati ->> 'paese', a.dati -> 'prima');
 
   elsif a.tipo = 'viaggio' then
+    if not exists (select 1 from public.itinerary_settings where id = 1
+        and data_inizio is not distinct from (a.dati -> 'dopo' ->> 'data_inizio')::date
+        and ritmo is not distinct from a.dati -> 'dopo' ->> 'ritmo' and ordine is not distinct from a.dati -> 'dopo' ->> 'ordine') then
+      raise exception 'non più annullabile';
+    end if;
     update public.itinerary_settings
     set data_inizio = (a.dati -> 'prima' ->> 'data_inizio')::date, ritmo = a.dati -> 'prima' ->> 'ritmo', ordine = a.dati -> 'prima' ->> 'ordine'
     where id = 1;

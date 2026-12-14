@@ -24,14 +24,14 @@ const USCITA: Record<Gesto, { x: number; y: number; rotate: number }> = {
 export default function Vota() {
   const paese: Paese = useParams().paese === 'mx' ? 'mx' : 'ny'
   const naviga = useNavigate()
-  const { pronto, errore: erroreCaricamento, voti, stato, avanzamento, vota, ricarica } = useVoti()
+  const { pronto, errore: erroreCaricamento, voti, stato, avanzamento, disattivati, vota, ricarica } = useVoti()
 
   const voci = useMemo<Voce[]>(() => {
-    const lista = mazzo(LUOGHI, paese, new Map())
+    const lista = mazzo(LUOGHI, paese, new Map(), false, disattivati)
     const luoghi = lista.filter((l) => l.categoria === 'luogo').map((luogo) => ({ tipo: 'luogo' as const, luogo }))
     const cibi = lista.filter((l) => l.categoria === 'cibo').map((luogo) => ({ tipo: 'luogo' as const, luogo }))
     return luoghi.length && cibi.length ? [...luoghi, { tipo: 'intermezzo' }, ...cibi] : [...luoghi, ...cibi]
-  }, [paese])
+  }, [paese, disattivati])
   const totale = voci.filter((v) => v.tipo === 'luogo').length
 
   const [indice, setIndice] = useState<number | null>(null)

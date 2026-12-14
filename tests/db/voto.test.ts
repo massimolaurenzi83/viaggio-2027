@@ -151,6 +151,15 @@ describe('jolly', () => {
 })
 
 describe('admin e profilo', () => {
+  it('tutti i partecipanti sanno quali luoghi sono disattivati (escono dal mazzo)', async () => {
+    await t.come('Ciccio')
+    await t.db.query("select public.attiva_luogo('moma', false)")
+    await t.come('Aurora')
+    expect(await t.righe('select * from public.luoghi_disattivati() as slug')).toEqual([{ slug: 'moma' }])
+    await t.come('sconosciuto')
+    expect(await t.righe('select * from public.luoghi_disattivati() as slug')).toEqual([])
+  })
+
   it('solo Ciccio cambia le impostazioni del voto e attiva i luoghi', async () => {
     await t.come('Biagio')
     await expect(t.db.query('select public.imposta_voto(true, true)')).rejects.toThrow(/solo admin/)

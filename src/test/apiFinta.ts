@@ -24,6 +24,7 @@ export function apiFinta(parziale: Partial<Record<keyof ApiConAscolto, unknown>>
     impostaVoto: vi.fn(async () => {}),
     attivaLuogo: vi.fn(async () => {}),
     luoghiAdmin: vi.fn(async () => []),
+    disattivati: vi.fn(async () => new Set<string>()),
     salvaProfilo: vi.fn(async () => {}),
     ascolta: vi.fn(() => () => {}),
     ...parziale,

@@ -10,6 +10,8 @@ export type DatiVoto = {
   jolly: Partial<Record<Paese, string>>
   stato: StatoVoto | null
   avanzamento: Avanzamento[]
+  /** Luoghi tolti dal voto dall'admin: fuori dal mazzo e dai contatori. */
+  disattivati: Set<string>
   /** Registra il voto: compare subito, e torna com'era se il server lo rifiuta (l'errore viene rilanciato). */
   vota(slug: string, valore: Valore): Promise<void>
   ricarica(): Promise<void>
@@ -24,15 +26,16 @@ export function useVoti(): DatiVoto {
   const [jolly, setJolly] = useState<Partial<Record<Paese, string>>>({})
   const [stato, setStato] = useState<StatoVoto | null>(null)
   const [avanzamento, setAvanzamento] = useState<Avanzamento[]>([])
+  const [disattivati, setDisattivati] = useState<Set<string>>(new Set())
   const [pronto, setPronto] = useState(false)
   const [errore, setErrore] = useState(false)
   const vivo = useRef(true)
 
   const ricarica = useCallback(async () => {
     try {
-      const [v, s, a, j] = await Promise.all([api.mieiVoti(), api.stato(), api.avanzamento(), api.mieiJolly()])
+      const [v, s, a, j, d] = await Promise.all([api.mieiVoti(), api.stato(), api.avanzamento(), api.mieiJolly(), api.disattivati()])
       if (!vivo.current) return
-      setVoti(v); setStato(s); setAvanzamento(a); setJolly(j); setErrore(false); setPronto(true)
+      setVoti(v); setStato(s); setAvanzamento(a); setJolly(j); setDisattivati((p) => (p.size === d.size && [...d].every((x) => p.has(x)) ? p : d)); setErrore(false); setPronto(true)
     } catch {
       if (vivo.current) setErrore(true)
     }
@@ -63,5 +66,5 @@ export function useVoti(): DatiVoto {
     }
   }, [api])
 
-  return { pronto, errore, voti, jolly, stato, avanzamento, vota, ricarica }
+  return { pronto, errore, voti, jolly, stato, avanzamento, disattivati, vota, ricarica }
 }

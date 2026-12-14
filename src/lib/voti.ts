@@ -83,6 +83,7 @@ export function creaApiVoti(client: ClientRpc) {
     },
     impostaVoto: (segreto: boolean, aperta: boolean) => chiama<void>('imposta_voto', { p_segreto: segreto, p_aperta: aperta }),
     attivaLuogo: (slug: string, attivo: boolean) => chiama<void>('attiva_luogo', { p_slug: slug, p_attivo: attivo }),
+    disattivati: async () => new Set((await chiama<string[] | null>('luoghi_disattivati')) ?? []),
     luoghiAdmin: async () => (await chiama<{ slug: string; paese: Paese; categoria: string; attivo: boolean }[] | null>('luoghi_admin')) ?? [],
     salvaProfilo: (p: Profilo) =>
       chiama<void>('salva_profilo', { p_avatar: p.avatar, p_colore: p.colore, p_preferenze: p.preferenze, p_trailer_visto: p.trailerVisto }),

@@ -83,6 +83,7 @@ export const apiVotiDemo: ApiConAscolto = {
   stato: async () => ({ ...stato, sbloccata: { ...stato.sbloccata } }),
   impostaVoto: async (segreto, aperta) => { stato.votoSegreto = segreto; stato.votazioneAperta = aperta; avvisaVoti() },
   attivaLuogo: async () => {},
+  disattivati: async () => new Set<string>(),
   luoghiAdmin: async () => LUOGHI.map((l) => ({ slug: l.slug, paese: l.paese, categoria: l.categoria, attivo: true })),
   salvaProfilo: async (p) => { Object.assign(profilo, p) },
   ascolta: (f) => { ascoltatoriVoti.add(f); return () => ascoltatoriVoti.delete(f) },

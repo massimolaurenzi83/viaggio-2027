@@ -25,6 +25,12 @@ function apri(api = apiFinta(), paese = 'ny') {
 }
 
 describe('Vota', () => {
+  it('un luogo disattivato dall\'admin non è nel mazzo né nel contatore', async () => {
+    apri(apiFinta({ disattivati: vi.fn(async () => new Set(['empire-state-building'])) }))
+    expect(await screen.findByText('0 / 1')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Empire State Building' })).toBeNull()
+  })
+
   it('mostra la prima carta, il contatore e chi sta votando', async () => {
     apri()
     expect(await screen.findByRole('heading', { name: 'Empire State Building' })).toBeInTheDocument()

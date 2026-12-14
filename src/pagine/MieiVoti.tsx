@@ -17,7 +17,7 @@ const VALORI: Valore[] = [0, 1, 2, 3, 4, 5, 6]
 export default function MieiVoti() {
   const paese: Paese = useParams().paese === 'mx' ? 'mx' : 'ny'
   const api = useApiVoti()
-  const { voti, jolly, stato, vota, ricarica } = useVoti()
+  const { voti, jolly, stato, disattivati, vota, ricarica } = useVoti()
   const [altri, setAltri] = useState<Map<string, RigaClassifica['voti']>>(new Map())
   const [messaggio, setMessaggio] = useState<string | null>(null)
   const segreto = stato ? stato.votoSegreto && !stato.sbloccata[paese] : true
@@ -37,7 +37,7 @@ export default function MieiVoti() {
     try { await api.usaJolly(slug); await ricarica() } catch { setMessaggio('Jolly non registrato: riprova.') }
   }
 
-  const lista = mazzo(LUOGHI, paese, new Map())
+  const lista = mazzo(LUOGHI, paese, new Map(), false, disattivati)
   const mio = jolly[paese]
 
   return (
