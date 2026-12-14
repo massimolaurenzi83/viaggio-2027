@@ -4,7 +4,7 @@ import { Mic, MicOff, Volume2 } from 'lucide-react'
 type Riconoscimento = {
   lang: string; interimResults: boolean; continuous: boolean
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
-  onend: (() => void) | null; onerror: (() => void) | null
+  onend: (() => void) | null; onerror: ((e: { error?: string }) => void) | null
   start(): void; stop(): void
 }
 type FinestraConVoce = Window & { SpeechRecognition?: new () => Riconoscimento; webkitSpeechRecognition?: new () => Riconoscimento }
@@ -46,24 +46,39 @@ export function Ascolta({ testo, lingua = 'it-IT', mp3, etichetta = 'Ascolta' }:
 export function Microfono({ onTesto }: { onTesto(testo: string): void }) {
   const Costruttore = costruttoreRiconoscimento()
   const [ascolto, setAscolto] = useState(false)
+  // Dopo un "non permesso" (tipico dell'iPhone con l'app installata) il microfono sparisce per tutta la sessione.
+  const [vietata, setVietata] = useState(() => { try { return sessionStorage.getItem('dettatura-vietata') === '1' } catch { return false } })
+  const [messaggio, setMessaggio] = useState<string | null>(null)
   const r = useRef<Riconoscimento | null>(null)
   useEffect(() => () => r.current?.stop(), [])
   if (!Costruttore) return null
+  if (vietata) return messaggio ? <p role="status" className="text-xs text-white/60">{messaggio}</p> : null
   const avvia = () => {
     if (ascolto) { r.current?.stop(); return }
     const ric = new Costruttore()
     ric.lang = 'it-IT'; ric.interimResults = false; ric.continuous = false
     ric.onresult = (e) => { const t = e.results[0]?.[0]?.transcript; if (t) onTesto(t) }
     ric.onend = () => setAscolto(false)
-    ric.onerror = () => setAscolto(false)
+    ric.onerror = (e) => {
+      setAscolto(false)
+      if (e?.error === 'not-allowed' || e?.error === 'service-not-allowed' || e?.error === 'audio-capture') {
+        try { sessionStorage.setItem('dettatura-vietata', '1') } catch { /* niente */ }
+        setMessaggio('Dettatura non disponibile qui: scrivi la risposta.')
+        setVietata(true)
+      } else setMessaggio(e?.error === 'no-speech' ? 'Non ho sentito niente: riprova, vicino al telefono.' : 'Dettatura non riuscita: riprova o scrivi.')
+    }
     r.current = ric
+    setMessaggio(null)
     setAscolto(true)
     ric.start()
   }
   return (
+    <span className="flex shrink-0 flex-col items-center gap-1">
     <button type="button" onClick={avvia} aria-pressed={ascolto} aria-label={ascolto ? 'Smetti di dettare' : 'Detta la risposta'}
       className={`grid size-12 shrink-0 place-items-center rounded-full ring-1 transition ${ascolto ? 'animate-pulse bg-fucsia text-notte ring-fucsia' : 'ring-white/20'}`}>
       {ascolto ? <MicOff size={20} aria-hidden /> : <Mic size={20} aria-hidden />}
     </button>
+    {messaggio && <span role="status" className="max-w-28 text-center text-[11px] text-white/60">{messaggio}</span>}
+    </span>
   )
 }
