@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
 
-const STUB_SUPABASE = `
+export const STUB_SUPABASE = `
   create schema extensions;
   create schema auth;
   create role anon; create role authenticated; create role service_role;
