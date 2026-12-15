@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
@@ -12,6 +12,10 @@ import IlNostroViaggio from './IlNostroViaggio'
 
 const video = vi.hoisted(() => ({ formato: null as string | null, registra: vi.fn() }))
 vi.mock('../riepilogo/video', () => ({ formatoVideo: () => video.formato, registraVideo: video.registra }))
+
+const musica = vi.hoisted(() => ({ avvia: vi.fn(), sposta: vi.fn(), ferma: vi.fn() }))
+vi.mock('../riepilogo/musica', async (orig) => ({ ...(await orig<typeof import('../riepilogo/musica')>()), avviaBrani: musica.avvia }))
+class ContestoAudioFinto { destination = 'casse'; state = 'running'; resume = vi.fn(async () => {}); close = vi.fn(async () => {}) }
 
 vi.mock('../contenuti/catalogo', async () => {
   const { TUTTI } = await import('../test/luoghiFinti')
@@ -28,6 +32,42 @@ function apri() {
 }
 
 describe('Il nostro viaggio', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    vi.stubGlobal('AudioContext', ContestoAudioFinto)
+    musica.avvia.mockReset(); musica.sposta.mockReset(); musica.ferma.mockReset()
+    musica.avvia.mockResolvedValue({ sposta: musica.sposta, ferma: musica.ferma })
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('la musica parte al primo tocco, segue le diapositive e si può togliere e rimettere', async () => {
+    apri()
+    await screen.findByRole('heading', { name: 'Il nostro viaggio' })
+    expect(musica.avvia).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: 'Avanti' }))
+    await vi.waitFor(() => expect(musica.avvia).toHaveBeenCalledTimes(1))
+    expect(musica.avvia.mock.calls[0][1]).toBe('ny-mx')
+    expect(musica.avvia.mock.calls[0][5]).toBe('casse')
+    await userEvent.click(screen.getByRole('button', { name: 'Avanti' }))
+    await vi.waitFor(() => expect(musica.sposta).toHaveBeenCalledWith(9000)) // 4 s + 5 s
+    await userEvent.click(screen.getByRole('button', { name: 'Togli la musica' }))
+    expect(musica.ferma).toHaveBeenCalled()
+    expect(localStorage.getItem('viaggio-2027:musica')).toBe('no')
+    await userEvent.click(screen.getByRole('button', { name: 'Avanti' }))
+    expect(musica.avvia).toHaveBeenCalledTimes(1) // in muto non riparte da sola
+    await userEvent.click(screen.getByRole('button', { name: 'Metti la musica' }))
+    await vi.waitFor(() => expect(musica.avvia).toHaveBeenCalledTimes(2))
+  })
+
+  it('in muto da una volta precedente la musica non parte al tocco', async () => {
+    localStorage.setItem('viaggio-2027:musica', 'no')
+    apri()
+    await userEvent.click(await screen.findByRole('button', { name: 'Avanti' }))
+    expect(musica.avvia).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'Metti la musica' })).toBeInTheDocument()
+  })
+
+
   it('parte dalla prima diapositiva e un tocco a destra va avanti, a sinistra indietro', async () => {
     apri()
     expect(await screen.findByRole('heading', { name: 'Il nostro viaggio' })).toBeInTheDocument()

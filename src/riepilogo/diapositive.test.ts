@@ -17,7 +17,7 @@ describe('diapositive del filmato', () => {
     expect(d.map((x) => x.tipo)).toEqual(['apertura', 'numero', 'numero', 'vincitori', 'foto', 'canzone', 'pagella', 'chiusura'])
     expect(d[1]).toMatchObject({ grande: '18.482 km', titolo: 'Abbiamo percorso' })
     expect(d[3].righe).toEqual(['🏆 Classifica: Aurora', '🧠 Quiz: Biagio', '🗣️ Parole: Aurora'])
-    expect(d[4]).toMatchObject({ titolo: 'New York · giorno 1', sotto: 'di Biagio · 3 ❤️', foto: { percorso: 'f.jpg', sfida: false } })
+    expect(d[4]).toMatchObject({ titolo: 'New York · giorno 1', sotto: 'di Biagio · 3 ❤️', foto: { percorso: 'f.jpg', sfida: false }, paese: 'ny' })
     expect(d[6]).toMatchObject({ titolo: 'Aurora', grande: 'Poliglotta', sotto: 'ha parlato · voto 10' })
   })
 

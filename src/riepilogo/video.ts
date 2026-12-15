@@ -1,5 +1,8 @@
 // Il filmato come video verticale (1080×1920) registrato nel browser: canvas + MediaRecorder.
 import type { Diapositiva } from './diapositive'
+import { avviaBrani, type Musica } from './musica'
+
+export type MusicaVideo = { ctx: AudioContext; ordine: 'ny-mx' | 'mx-ny'; cambio: number }
 
 const L = 1080, A = 1920
 const NOTTE = '#0A0712', FUCSIA = '#FF4FA0', ARANCIO = '#FFB13B', TURCHESE = '#28E0C8'
@@ -64,18 +67,26 @@ function disegna(ctx: CanvasRenderingContext2D, d: Diapositiva, t: number, img?:
  * Registra tutte le diapositive in tempo reale (~1 minuto) e restituisce il video.
  * Si ferma (con errore) se si annulla o se l'app va in background: il telefono smetterebbe di disegnare e il video verrebbe monco.
  */
-export async function registraVideo(lista: Diapositiva[], immagini: Record<string, CanvasImageSource>, avanzamento: (p: number) => void, segnale?: AbortSignal): Promise<Blob> {
+export async function registraVideo(lista: Diapositiva[], immagini: Record<string, CanvasImageSource>, avanzamento: (p: number) => void, segnale?: AbortSignal, musica?: MusicaVideo): Promise<Blob> {
   const tipo = formatoVideo()
   if (!tipo) throw new Error('video non supportato')
   await document.fonts?.load(`150px ${TITOLO}`).catch(() => {})
   const c = document.createElement('canvas')
   c.width = L; c.height = A
   const ctx = c.getContext('2d')!
-  const rec = new MediaRecorder(c.captureStream(30), { mimeType: tipo, videoBitsPerSecond: 4_000_000 })
+  const totale = lista.reduce((n, d) => n + d.durata, 0)
+  // Con la musica: i due brani suonano in una traccia audio che si unisce al video. Se non si caricano, il video resta muto.
+  let suono: Musica | null = null
+  let flusso: MediaStream = c.captureStream(30)
+  if (musica) {
+    const uscita = musica.ctx.createMediaStreamDestination()
+    suono = await avviaBrani(musica.ctx, musica.ordine, musica.cambio, totale, 0, uscita).catch(() => null)
+    if (suono) flusso = new MediaStream([...flusso.getVideoTracks(), ...uscita.stream.getAudioTracks()])
+  }
+  const rec = new MediaRecorder(flusso, { mimeType: tipo, videoBitsPerSecond: 4_000_000 })
   const pezzi: Blob[] = []
   rec.ondataavailable = (e) => { if (e.data.size) pezzi.push(e.data) }
   const fine = new Promise<void>((ok) => { rec.onstop = () => ok() })
-  const totale = lista.reduce((n, d) => n + d.durata, 0)
   rec.start(1000)
   const inizio = performance.now()
   let interrotto: Error | null = null
@@ -101,6 +112,7 @@ export async function registraVideo(lista: Diapositiva[], immagini: Record<strin
   document.removeEventListener('visibilitychange', nascosta)
   segnale?.removeEventListener('abort', annulla)
   rec.stop()
+  suono?.ferma()
   await fine
   c.width = 0; c.height = 0
   if (interrotto) throw interrotto

@@ -1,12 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { registraVideo } from './video'
+
+const musica = vi.hoisted(() => ({ ferma: vi.fn(), avvia: vi.fn() }))
+vi.mock('./musica', async (orig) => ({ ...(await orig<typeof import('./musica')>()), avviaBrani: musica.avvia }))
 import type { Diapositiva } from './diapositive'
 
 const LISTA: Diapositiva[] = [{ tipo: 'apertura', titolo: 'Il nostro viaggio', durata: 1000 }, { tipo: 'chiusura', titolo: 'Fine', durata: 1000 }]
 let fermato = 0
 let tempo = 0
 
+let flusso: unknown
 class RegistratoreFinto {
+  constructor(s: unknown) { flusso = s }
   static isTypeSupported = () => true
   ondataavailable: ((e: { data: Blob }) => void) | null = null
   onstop: (() => void) | null = null
@@ -45,6 +50,25 @@ describe('registrazione del video', () => {
 
   it('arriva in fondo e restituisce il video', async () => {
     const b = await registraVideo(LISTA, {}, () => {})
+    expect(b.size).toBeGreaterThan(0)
+  })
+
+  it('con la musica il video ha anche l\'audio: i due brani suonano nella registrazione e si fermano alla fine', async () => {
+    vi.stubGlobal('MediaStream', class { constructor(public tracce: unknown[]) {} })
+    HTMLCanvasElement.prototype.captureStream = vi.fn(() => ({ getVideoTracks: () => ['video'] })) as never
+    const destinazione = { stream: { getAudioTracks: () => ['audio'] } }
+    const ctx = { createMediaStreamDestination: () => destinazione }
+    musica.avvia.mockResolvedValueOnce({ ferma: musica.ferma, sposta: vi.fn() })
+    await registraVideo(LISTA, {}, () => {}, undefined, { ctx: ctx as unknown as AudioContext, ordine: 'mx-ny', cambio: 1000 })
+    expect(musica.avvia).toHaveBeenCalledWith(ctx, 'mx-ny', 1000, 2000, 0, destinazione)
+    expect((flusso as { tracce: unknown[] }).tracce).toEqual(['video', 'audio'])
+    expect(musica.ferma).toHaveBeenCalled()
+  })
+
+  it('se i brani non si caricano il video si fa lo stesso, muto', async () => {
+    musica.avvia.mockRejectedValueOnce(new Error('rete'))
+    const ctx = { createMediaStreamDestination: () => ({ stream: { getAudioTracks: () => [] } }) }
+    const b = await registraVideo(LISTA, {}, () => {}, undefined, { ctx: ctx as unknown as AudioContext, ordine: 'ny-mx', cambio: 1000 })
     expect(b.size).toBeGreaterThan(0)
   })
 })

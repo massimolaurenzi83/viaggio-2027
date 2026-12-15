@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, RotateCcw, Share2, X } from 'lucide-react'
+import { Download, RotateCcw, Share2, Volume2, VolumeX, X } from 'lucide-react'
 import { luogoPerSlug } from '../contenuti/catalogo'
 import { useItinerario } from '../lib/useItinerario'
 import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
@@ -9,6 +9,10 @@ import { useAlbum, useApiAlbum } from '../lib/ApiAlbumContext'
 import { statistiche } from '../riepilogo/statistiche'
 import { diapositive } from '../riepilogo/diapositive'
 import { formatoVideo, registraVideo } from '../riepilogo/video'
+import { avviaBrani, momentoCambio, type Musica } from '../riepilogo/musica'
+
+const CHIAVE_MUSICA = 'viaggio-2027:musica'
+type FinestraAudio = Window & { webkitAudioContext?: typeof AudioContext }
 
 /** "Il nostro viaggio": il filmato finale stile Wrapped, rivedibile ed esportabile come video. */
 export default function IlNostroViaggio({ automatico = true }: { automatico?: boolean }) {
@@ -32,6 +36,43 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
   useEffect(() => () => annulla.current?.abort(), [])
   const d = lista[Math.min(i, lista.length - 1)]
 
+  // Musica: Rhapsody in Blue per New York, Cielito Lindo per il Messico, con dissolvenza al cambio di paese.
+  // L'iPhone fa partire l'audio solo dopo un tocco: parte al primo tocco sulla pagina, salvo muto scelto prima.
+  const ordine = impostazioni?.ordine ?? 'ny-mx'
+  const totale = useMemo(() => lista.reduce((n, x) => n + x.durata, 0), [lista])
+  const cambio = useMemo(() => momentoCambio(lista, ordine), [lista, ordine])
+  const inizioDi = (n: number) => lista.slice(0, n).reduce((t, x) => t + x.durata, 0)
+  const [muto, setMuto] = useState(() => { try { return localStorage.getItem(CHIAVE_MUSICA) === 'no' } catch { return false } })
+  const [suona, setSuona] = useState(false)
+  const audio = useRef<{ ctx: AudioContext | null; musica: Musica | null; avvio: boolean }>({ ctx: null, musica: null, avvio: false })
+  const posizione = useRef(i)
+  posizione.current = i
+  function contesto(): AudioContext | null {
+    const C = window.AudioContext ?? (window as FinestraAudio).webkitAudioContext
+    if (!C) return null
+    audio.current.ctx ??= new C()
+    void audio.current.ctx.resume?.()
+    return audio.current.ctx
+  }
+  function avviaMusica() {
+    if (audio.current.musica || audio.current.avvio) return
+    const ctx = contesto()
+    if (!ctx) return
+    audio.current.avvio = true
+    avviaBrani(ctx, ordine, cambio, totale, inizioDi(posizione.current), ctx.destination)
+      .then((m) => { audio.current.musica = m; m.sposta(inizioDi(posizione.current)); setSuona(true) }, () => {})
+      .finally(() => { audio.current.avvio = false })
+  }
+  function fermaMusica() { audio.current.musica?.ferma(); audio.current.musica = null; setSuona(false) }
+  function cambiaMuto() {
+    const togli = suona || !!audio.current.musica
+    try { localStorage.setItem(CHIAVE_MUSICA, togli ? 'no' : 'si') } catch { /* niente */ }
+    setMuto(togli)
+    if (togli) fermaMusica(); else avviaMusica()
+  }
+  useEffect(() => { audio.current.musica?.sposta(inizioDi(i)) }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { const a = audio.current; a.musica?.ferma(); void a.ctx?.close?.() }, [])
+
   // Link alle foto più votate (bucket privati).
   useEffect(() => {
     const foto = lista.flatMap((x) => (x.foto ? [x.foto] : [])).filter((f) => !link[f.percorso])
@@ -48,6 +89,9 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
   }, [i, automatico, d, lista.length, video.stato])
 
   async function salva() {
+    // Il contesto audio va creato qui, dentro il tocco; la musica dal vivo si ferma, il video ha la sua.
+    const ctx = muto ? null : contesto()
+    fermaMusica()
     if (!formatoVideo()) { setVideo({ stato: 'errore', p: 0, testo: 'Salvataggio come video non disponibile su questo telefono: guardatelo qui o fate una registrazione dello schermo.' }); return }
     const ac = new AbortController()
     annulla.current = ac
@@ -59,7 +103,7 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
         const img = new Image(); img.crossOrigin = 'anonymous'; img.src = link[p]
         try { await img.decode(); immagini[p] = img } catch { mancanti++ }
       }))
-      const blob = await registraVideo(lista, immagini, (p) => setVideo((v) => (v.stato === 'registra' ? { stato: 'registra', p } : v)), ac.signal)
+      const blob = await registraVideo(lista, immagini, (p) => setVideo((v) => (v.stato === 'registra' ? { stato: 'registra', p } : v)), ac.signal, ctx ? { ctx, ordine, cambio } : undefined)
       const file = new File([blob], `il-nostro-viaggio-2027.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`, { type: blob.type })
       // La condivisione parte da un nuovo tocco: Safari la rifiuta se arriva un minuto dopo quello su "Salva".
       setVideo({ stato: 'fatto', p: 1, file, testo: mancanti ? `Video pronto, ma ${mancanti} foto non si sono caricate: serve la rete.` : undefined })
@@ -87,7 +131,7 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
   if (!d) return null
   const img = d.foto ? link[d.foto.percorso] : undefined
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden bg-notte pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]">
+    <div onPointerDown={() => { if (!muto && video.stato !== 'registra') avviaMusica() }} className="fixed inset-0 flex flex-col overflow-hidden bg-notte pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]">
       <div className="flex gap-1 px-3" aria-hidden>
         {lista.map((x, n) => (
           <span key={n} className="h-1 flex-1 overflow-hidden rounded-full bg-white/20">
@@ -97,7 +141,12 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
           </span>
         ))}
       </div>
-      <div className="mt-2 flex justify-end px-3"><Link to="/" aria-label="Chiudi" className="p-2"><X /></Link></div>
+      <div className="mt-2 flex justify-end gap-1 px-3">
+        <button type="button" onPointerDown={(e) => e.stopPropagation()} onClick={cambiaMuto} aria-label={suona ? 'Togli la musica' : 'Metti la musica'} className="p-2">
+          {suona ? <Volume2 /> : <VolumeX className="text-white/60" />}
+        </button>
+        <Link to="/" aria-label="Chiudi" className="p-2"><X /></Link>
+      </div>
 
       <div className="relative flex-1">
         <AnimatePresence mode="wait">
