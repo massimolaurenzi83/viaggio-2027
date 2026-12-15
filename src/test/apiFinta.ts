@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
 import type { ApiConAscolto } from '../lib/ApiVotiContext'
-import type { Avanzamento, RigaClassifica, StatoVoto, Valore } from '../lib/voti'
+import type { Avanzamento, RigaClassifica, StatoPronti, StatoVoto, Valore } from '../lib/voti'
 
 export const STATO_APERTO: StatoVoto = { votoSegreto: false, votazioneAperta: true, sbloccata: { ny: true, mx: true } }
 
@@ -27,6 +27,11 @@ export function apiFinta(parziale: Partial<Record<keyof ApiConAscolto, unknown>>
     disattivati: vi.fn(async () => new Set<string>()),
     salvaProfilo: vi.fn(async () => {}),
     mioConsiglio: vi.fn(async (): Promise<string | null> => null),
+    pronti: vi.fn(async (): Promise<StatoPronti> => ({ mie_voci: [], gruppo: [], mie: [], persone: [] })),
+    segnaPronto: vi.fn(async () => {}),
+    aggiungiMia: vi.fn(async () => 1),
+    segnaMia: vi.fn(async () => {}),
+    togliMia: vi.fn(async () => {}),
     ascolta: vi.fn(() => () => {}),
     ...parziale,
   }

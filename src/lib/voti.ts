@@ -28,6 +28,11 @@ export type RigaClassifica = {
   slug: string; categoria: 'luogo' | 'cibo'; punteggio: number; imperdibili: number; votanti: number
   jolly: string[]; voti: { nome: string; valore: number }[]
 }
+/** Stato di "Pronti a partire": le mie spunte, quelle di gruppo, le mie voci della valigia e i conteggi di tutti. */
+export type StatoPronti = {
+  mie_voci: string[]; gruppo: { voce: string; chi: string }[]; mie: { id: number; testo: string; fatta: boolean }[]
+  persone: { id: string; nome: string; avatar: string | null; colore: string; voci: number; mie: number; mie_fatte: number }[]
+}
 export type Profilo = { avatar: string | null; colore: string; preferenze: Record<string, unknown>; trailerVisto: boolean }
 
 type ClientRpc = {
@@ -87,6 +92,11 @@ export function creaApiVoti(client: ClientRpc) {
     luoghiAdmin: async () => (await chiama<{ slug: string; paese: Paese; categoria: string; attivo: boolean }[] | null>('luoghi_admin')) ?? [],
     /** Il mio ultimo consiglio del venerdì arrivato: '/consiglio/<id>' o '/luogo/<slug>', oppure null. */
     mioConsiglio: () => chiama<string | null>('mio_consiglio'),
+    pronti: () => chiama<StatoPronti>('pronti'),
+    segnaPronto: (voce: string, fatta: boolean) => chiama<void>('segna_pronto', { p_voce: voce, p_fatta: fatta }),
+    aggiungiMia: (testo: string) => chiama<number>('aggiungi_mia', { p_testo: testo }),
+    segnaMia: (id: number, fatta: boolean) => chiama<void>('segna_mia', { p_id: id, p_fatta: fatta }),
+    togliMia: (id: number) => chiama<void>('togli_mia', { p_id: id }),
     salvaProfilo: (p: Profilo) =>
       chiama<void>('salva_profilo', { p_avatar: p.avatar, p_colore: p.colore, p_preferenze: p.preferenze, p_trailer_visto: p.trailerVisto }),
   }

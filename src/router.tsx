@@ -26,6 +26,7 @@ import Bingo from './pagine/Bingo'
 import ColonnaSonora from './pagine/ColonnaSonora'
 import NuovaPrenotazione from './pagine/NuovaPrenotazione'
 import Consiglio from './pagine/Consiglio'
+import Pronti from './pagine/Pronti'
 import Protetta from './componenti/Protetta'
 
 export const router = createHashRouter([
@@ -52,6 +53,7 @@ export const router = createHashRouter([
   { path: '/luoghi/:paese', element: <Protetta>{() => <Catalogo />}</Protetta> },
   { path: '/luogo/:slug', element: <Protetta>{() => <Scheda />}</Protetta> },
   { path: '/consiglio/:id', element: <Protetta>{() => <Consiglio />}</Protetta> },
+  { path: '/pronti', element: <Protetta>{(p) => <Pronti partecipante={p} />}</Protetta> },
   { path: '/crediti', element: <Protetta>{() => <Crediti />}</Protetta> },
   { path: '/invito/:codice', element: <Invito /> },
   { path: '/accedi', element: <Accedi /> },

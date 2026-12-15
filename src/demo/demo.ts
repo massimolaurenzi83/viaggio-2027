@@ -5,7 +5,7 @@ import type { Paese } from '../contenuti/tipi'
 import type { ClientSessione } from '../lib/sessione'
 import type { ApiConAscolto } from '../lib/ApiVotiContext'
 import type { ApiItinerarioConAscolto } from '../lib/ApiItinerarioContext'
-import type { Avanzamento, RigaClassifica, StatoVoto, Valore } from '../lib/voti'
+import type { Avanzamento, RigaClassifica, StatoPronti, StatoVoto, Valore } from '../lib/voti'
 import type { Attivita, Impostazioni, Voce } from '../lib/itinerario'
 import { genera, type Momento, type Tappa } from '../itinerario/genera'
 import type { ApiPrenotazioniConAscolto } from '../lib/ApiPrenotazioniContext'
@@ -65,6 +65,8 @@ export const clientDemo: ClientSessione = {
   },
 }
 
+/** Pronti a partire in memoria. */
+const pronti = { voci: new Set<string>(['passaporto', 'gruppo-adattatori']), mie: [] as { id: number; testo: string; fatta: boolean }[] }
 export const apiVotiDemo: ApiConAscolto = {
   vota: async (slug, valore) => { voti.get(IO.id)!.set(slug, valore); avvisaVoti() },
   togliVoto: async (slug) => { voti.get(IO.id)!.delete(slug); avvisaVoti() },
@@ -87,6 +89,18 @@ export const apiVotiDemo: ApiConAscolto = {
   luoghiAdmin: async () => LUOGHI.map((l) => ({ slug: l.slug, paese: l.paese, categoria: l.categoria, attivo: true })),
   salvaProfilo: async (p) => { Object.assign(profilo, p) },
   mioConsiglio: async () => '/consiglio/film-adulti-01',
+  pronti: async (): Promise<StatoPronti> => ({
+    mie_voci: [...pronti.voci].filter((v) => !v.startsWith('gruppo-')),
+    gruppo: [...pronti.voci].filter((v) => v.startsWith('gruppo-')).map((voce) => ({ voce, chi: IO.nome })),
+    mie: pronti.mie.map((m) => ({ ...m })),
+    persone: PERSONE.map((p, i) => p.id === IO.id
+      ? { id: p.id, nome: p.nome, avatar: profilo.avatar, colore: profilo.colore, voci: [...pronti.voci].filter((v) => !v.startsWith('gruppo-')).length, mie: pronti.mie.length, mie_fatte: pronti.mie.filter((m) => m.fatta).length }
+      : { id: p.id, nome: p.nome, avatar: p.avatar, colore: p.colore, voci: [3, 8, 1, 5][i % 4], mie: 0, mie_fatte: 0 }),
+  }),
+  segnaPronto: async (voce, fatta) => { if (fatta) pronti.voci.add(voce); else pronti.voci.delete(voce) },
+  aggiungiMia: async (testo) => { const id = pronti.mie.length + 1; pronti.mie.push({ id, testo, fatta: false }); return id },
+  segnaMia: async (id, fatta) => { const m = pronti.mie.find((x) => x.id === id); if (m) m.fatta = fatta },
+  togliMia: async (id) => { pronti.mie = pronti.mie.filter((x) => x.id !== id) },
   ascolta: (f) => { ascoltatoriVoti.add(f); return () => ascoltatoriVoti.delete(f) },
 }
 

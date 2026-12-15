@@ -44,6 +44,7 @@ describe('Home', () => {
     apri()
     expect(screen.getByRole('link', { name: /L'itinerario/ })).toHaveAttribute('href', '/itinerario/ny')
     expect(screen.getByRole('link', { name: /Prenotazioni/ })).toHaveAttribute('href', '/prenotazioni')
+    expect(screen.getByRole('link', { name: /Pronti a partire/ })).toHaveAttribute('href', '/pronti')
   })
 
   it('mostra a che punto è il proprio voto e porta a votare', async () => {

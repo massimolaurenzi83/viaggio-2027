@@ -31,13 +31,14 @@ describe('Chi sei', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Colore #28E0C8' }))
     fireEvent.click(screen.getByRole('switch', { name: /Parole del giorno/ }))
     fireEvent.click(screen.getByRole('switch', { name: /Consigli del venerdì/ }))
+    fireEvent.click(screen.getByRole('switch', { name: /Promemoria per la partenza/ }))
     fireEvent.click(screen.getByRole('radio', { name: 'Express' }))
     fireEvent.click(screen.getByRole('button', { name: /Avanti/ }))
     await waitFor(() => expect(screen.getByText('pagina voto')).toBeInTheDocument())
     expect(api.salvaProfilo).toHaveBeenCalledWith({
       avatar: 'camera',
       colore: '#28E0C8',
-      preferenze: { notifiche: true, parole: false, promemoria: true, consigli: false, posizione: false, audioguida: 'express' },
+      preferenze: { notifiche: true, parole: false, promemoria: true, consigli: false, partenza: false, posizione: false, audioguida: 'express' },
       trailerVisto: true,
     })
     expect(aggiorna).toHaveBeenCalledWith(expect.objectContaining({ avatar: 'camera', colore: '#28E0C8' }))
