@@ -5,7 +5,7 @@ import StatoNotifiche from './StatoNotifiche'
 const stato = vi.fn()
 const chiediPermesso = vi.fn()
 const iscrivi = vi.fn()
-vi.mock('./push', () => ({ statoNotifiche: () => stato(), chiediPermesso: () => chiediPermesso(), iscrivi: () => iscrivi() }))
+vi.mock('./push', () => ({ statoNotifiche: () => stato(), chiediPermesso: () => chiediPermesso(), iscrivi: (...a: unknown[]) => iscrivi(...a) }))
 
 beforeEach(() => { stato.mockReset(); chiediPermesso.mockReset(); iscrivi.mockReset() })
 
@@ -48,5 +48,33 @@ describe('Stato delle notifiche', () => {
     render(<StatoNotifiche />)
     fireEvent.click(await screen.findByRole('button', { name: /Riprova ad attivarle/ }))
     expect(await screen.findByRole('alert')).toHaveTextContent(/Non sono riuscito/)
+  })
+
+  it("se il telefono non risponde (permesso nascosto) dopo l'attesa sblocca il tasto e spiega cosa fare", async () => {
+    stato.mockResolvedValue('da-attivare')
+    chiediPermesso.mockReturnValue(new Promise(() => {}))
+    render(<StatoNotifiche attesa={50} />)
+    fireEvent.click(await screen.findByRole('button', { name: /Riprova ad attivarle/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Il telefono non risponde/)
+    expect(screen.getByRole('alert')).toHaveTextContent(/permesso/)
+    expect(screen.getByRole('button', { name: /Riprova ad attivarle/ })).toBeEnabled()
+  })
+
+  it("mostra il motivo preciso dell'errore", async () => {
+    stato.mockResolvedValue('non-iscritto')
+    chiediPermesso.mockResolvedValue('granted')
+    iscrivi.mockRejectedValue(new DOMException('Registration failed - push service error', 'AbortError'))
+    render(<StatoNotifiche />)
+    fireEvent.click(await screen.findByRole('button', { name: /Riprova ad attivarle/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(/AbortError: Registration failed - push service error/)
+  })
+
+  it('permesso non dato: lo dice', async () => {
+    stato.mockResolvedValue('da-attivare')
+    chiediPermesso.mockResolvedValue('default')
+    render(<StatoNotifiche />)
+    fireEvent.click(await screen.findByRole('button', { name: /Riprova ad attivarle/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(/permesso non è stato dato/)
+    expect(iscrivi).not.toHaveBeenCalled()
   })
 })

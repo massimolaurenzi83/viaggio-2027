@@ -20,11 +20,15 @@ export function chiediPermesso(): Promise<NotificationPermission> {
   return Notification.permission === 'default' ? Notification.requestPermission() : Promise.resolve(Notification.permission)
 }
 
-export async function iscrivi(rpc: Rpc = rpcPredefinita): Promise<void> {
+/** `passo` dice a che punto si è (per capire dove si blocca un telefono). */
+export async function iscrivi(rpc: Rpc = rpcPredefinita, passo: (p: string) => void = () => {}): Promise<void> {
+  passo('servizio')
   const reg = await navigator.serviceWorker.ready
+  passo('iscrizione')
   const sub = (await reg.pushManager.getSubscription())
     ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64url(chiave()!) as BufferSource }))
   const j = sub.toJSON()
+  passo('salvataggio')
   const r = await rpc('iscrivi_push', { p_endpoint: j.endpoint, p_p256dh: j.keys?.p256dh, p_auth: j.keys?.auth })
   if (r.error) throw new Error(r.error.message)
 }

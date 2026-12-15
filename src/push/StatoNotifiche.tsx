@@ -1,14 +1,26 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BellRing, RefreshCw, TriangleAlert } from 'lucide-react'
 import { chiediPermesso, iscrivi, statoNotifiche, type StatoNotifiche as Stato } from './push'
 
 const iPhone = () => typeof navigator !== 'undefined' && /iPhone|iPad|iPod/.test(navigator.userAgent)
 
 /** Riga sotto le preferenze: dice se le notifiche funzionano su questo telefono e, se no, cosa fare. */
-export default function StatoNotifiche() {
+class TroppaAttesa extends Error {}
+
+function conAttesa<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise((ok, ko) => {
+    const t = setTimeout(() => ko(new TroppaAttesa()), ms)
+    p.then((v) => { clearTimeout(t); ok(v) }, (e) => { clearTimeout(t); ko(e) })
+  })
+}
+
+const PASSI: Record<string, string> = { permesso: 'permesso', servizio: 'avvio del servizio', iscrizione: 'iscrizione al servizio push', salvataggio: 'salvataggio' }
+
+export default function StatoNotifiche({ attesa = 10000 }: { attesa?: number }) {
   const [stato, setStato] = useState<Stato | null>(null)
   const [lavoro, setLavoro] = useState(false)
-  const [errore, setErrore] = useState(false)
+  const [errore, setErrore] = useState<string | null>(null)
+  const passo = useRef('permesso')
 
   useEffect(() => {
     let vivo = true
@@ -17,14 +29,27 @@ export default function StatoNotifiche() {
   }, [])
 
   async function riprova() {
-    setLavoro(true); setErrore(false)
+    setLavoro(true); setErrore(null)
+    passo.current = 'permesso'
     // Il permesso va chiesto subito, dentro il tocco.
     const permesso = chiediPermesso()
     try {
-      if ((await permesso) === 'granted') await iscrivi()
+      const risposta = await conAttesa(permesso, attesa)
+      if (risposta !== 'granted') {
+        setErrore(`Il permesso non è stato dato (risposta del telefono: ${risposta}).`)
+        setStato(await statoNotifiche())
+        return
+      }
+      await conAttesa(iscrivi(undefined, (p) => { passo.current = p }), attesa)
       setStato(await statoNotifiche())
-    } catch {
-      setErrore(true)
+    } catch (e) {
+      if (e instanceof TroppaAttesa) {
+        setErrore(`Il telefono non risponde (fermo al passo: ${PASSI[passo.current] ?? passo.current}). `
+          + 'Su Samsung: tieni premuta l\'icona dell\'app → Informazioni app → Notifiche → Consenti; oppure Impostazioni → App → Chrome → Notifiche. Poi chiudi e riapri l\'app e riprova.')
+      } else {
+        const motivo = e instanceof Error ? `${e.name}: ${e.message}` : String(e)
+        setErrore(`Non sono riuscito ad attivarle (passo: ${PASSI[passo.current] ?? passo.current}). Motivo: ${motivo}`)
+      }
     } finally { setLavoro(false) }
   }
 
@@ -62,7 +87,7 @@ export default function StatoNotifiche() {
           <RefreshCw size={14} aria-hidden /> Riprova ad attivarle
         </button>
       )}
-      {errore && <p role="alert" className="mt-2 text-fucsia">Non sono riuscito ad attivarle: controlla la connessione e riprova.</p>}
+      {errore && <p role="alert" className="mt-2 break-words text-fucsia">{errore}</p>}
     </div>
   )
 }
