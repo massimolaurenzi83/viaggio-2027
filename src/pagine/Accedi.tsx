@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { LogIn } from 'lucide-react'
 import { useSessione } from '../lib/SessioneContext'
-import { MESSAGGI, tipoProblema, type Problema } from '../lib/messaggi'
+import { CODICE_DIGITATO, MESSAGGI, tipoProblema, type Problema } from '../lib/messaggi'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
 import Pulsante from '../componenti/Pulsante'
@@ -49,7 +49,7 @@ export default function Accedi() {
         <Pulsante type="submit" disabled={invio || !testo.trim()}><LogIn size={18} aria-hidden /> Entra</Pulsante>
       </form>
       {problema === 'server' && <AvvisoServer onRiprova={() => entra()} />}
-      {(problema === 'codice' || problema === 'tentativi') && <Messaggio testo={MESSAGGI[problema]} />}
+      {(problema === 'codice' || problema === 'tentativi') && <Messaggio testo={problema === 'codice' ? CODICE_DIGITATO : MESSAGGI[problema]} />}
     </Pagina>
   )
 }

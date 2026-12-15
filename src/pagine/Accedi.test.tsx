@@ -35,6 +35,6 @@ describe('Accedi', () => {
     apri()
     await userEvent.type(screen.getByLabelText(/codice/i), 'AAAABBBB')
     await userEvent.click(screen.getByRole('button', { name: /Entra/ }))
-    expect(await screen.findByText(/non è valido/)).toBeInTheDocument()
+    expect(await screen.findByText(/controlla di averlo scritto bene/)).toBeInTheDocument()
   })
 })
