@@ -1,0 +1,69 @@
+{
+  "slug": "sian-kaan-muyil",
+  "nome": "Riserva di Sian Ka'an e Muyil",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 23,
+  "zona": "Sian Ka'an",
+  "durata": "Mezza giornata (4 – 5 ore)",
+  "costo": "~1.000 – 1.500 pesos a testa con tour (circa 50 – 75 €)",
+  "daCancun": "2 h 30",
+  "descrizione": "Una grande riserva naturale tra mangrovie, lagune e canali dove si nuota o si galleggia seguendo la corrente. A Muyil si visitano rovine maya nella giungla e si prosegue in barca nei canali costruiti dai Maya, con la possibilità di vedere delfini e uccelli.",
+  "curiosita": "Sian Ka'an significa più o meno \"dove nasce il cielo\" in lingua maya, ed è un'ampia riserva tutelata dall'UNESCO dal 1987.",
+  "daSapere": [
+    "La riserva è molto vasta: protegge giungle, paludi, lagune e un lungo tratto di barriera corallina.",
+    "Muyil è un sito maya molto antico, abitato per oltre mille anni e collegato al mare tramite canali.",
+    "I canali maya servivano da vie di commercio tra l'interno e la costa.",
+    "Nella riserva vivono giaguari, manati, tartarughe marine e centinaia di specie di uccelli."
+  ],
+  "consigli": [
+    "Prenotate un tour con guida autorizzata: l'accesso alla riserva è regolato e i percorsi non sono facili da fare da soli.",
+    "Giubbotto salvagente obbligatorio per il tratto a galleggiamento: l'acqua è dolce e ci si muove con la corrente.",
+    "Spray antizanzare e abiti leggeri a maniche lunghe, senza crema solare prima di entrare in acqua.",
+    "Partite al mattino: ad agosto il caldo e l'umidità a mezzogiorno sono pesanti."
+  ],
+  "orari": "Con tour guidato, di solito la mattina: da verificare con l'organizzatore",
+  "biglietti": {
+    "prezzo": "~1.000 – 1.500 pesos a testa con tour (ingresso e barca compresi)",
+    "note": "Prezzi e orari cambiano a seconda dell'organizzatore: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.0768,
+    "lng": -87.601
+  },
+  "mappa": "Muyil, Sian Ka'an, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Galleggiare nel canale della giungla con il giubbotto è come stare su un fiume lento naturale, senza motore e senza fretta. E se vedi un delfino, la foto è assicurata: solo tu decidi se postarla subito o aspettare.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/sian-kaan-muyil/1.webp",
+      "autore": "Martha xucunostli",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bi%C3%B3sfera_de_Sian_Kaan_Quintana_Roo.JPG"
+    },
+    {
+      "file": "foto/sian-kaan-muyil/2.webp",
+      "autore": "Pierre-Selim Huard",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Muyil_-_1820_-_Castel.jpg"
+    },
+    {
+      "file": "foto/sian-kaan-muyil/3.webp",
+      "autore": "Dennis G. Jarvis",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mexico-5697_-_Path_to_the_Castle_(4617231290).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "jNihGNrJaDA",
+      "titolo": "La riserva di Sian Ka'an e Muyil"
+    },
+    {
+      "id": "nL-l00nBiyE",
+      "titolo": "La riserva di Sian Ka'an e le rovine di Muyil"
+    }
+  ]
+}

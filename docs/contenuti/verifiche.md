@@ -56,3 +56,19 @@
 - xplor-xenses-xavage: prezzi, orari, limiti di età e altezza; sede esatta di Xavage (coordinate indicative di Xplor).
 - akumal: prezzo del tour con guida (~500–900 pesos), regole su guida e giubbotto obbligatori, tassa d'ingresso alla baia.
 - cenote-dos-ojos: prezzo d'ingresso (~500 pesos) e orari (circa 8–17).
+
+## Messico, sezione C e D 25-30 (lotto 5)
+
+- tulum-zona-archeologica: prezzo (~150 pesos con parcheggio) e orari (circa 8–17); la storia del Castillo usato come faro.
+- tulum-paese-spiagge: consumazione minima dei beach club (~500 pesos) e stato delle alghe sargassum ad agosto.
+- gran-cenote: prezzo (~500 pesos), orari (circa 8–16:30) e sito ufficiale (link non inserito perché incerto).
+- cenote-calavera-car-wash: prezzi (~250–400 pesos), orari e coordinate indicative (zona tra i due cenote, strada Tulum–Cobá); mancano foto di Calavera, solo Car Wash.
+- coba: prezzo (~100 pesos), noleggio bici, orari e divieto di salire sulla Nohoch Mul (in vigore da alcuni anni).
+- cenote-di-coba: prezzi dei tre cenote (~150 pesos), orari e coordinate indicative.
+- sian-kaan-muyil: prezzo del tour (~1.000–1.500 pesos), orari e regole di accesso alla riserva.
+- laguna-bacalar: prezzi di kayak e barca (~300–600 pesos).
+- valladolid: prezzo del convento di San Bernardino (~50 pesos) e orari.
+- cenote-zaci: prezzo (~50 pesos) e orari (circa 9–18).
+- cenote-suytun: prezzo (~300 pesos), orari, fascia del raggio di luce (intorno a mezzogiorno), possibilità di fare il bagno e coordinate indicative.
+- cenote-oxman: prezzo (~200 pesos), orari e coordinate indicative della hacienda; la scheda ha 2 sole foto.
+- ek-balam-xcanche: prezzo (~500 pesos + ~150 per il cenote), orari, possibilità di salire sull'Acropoli e coordinate indicative del cenote X'Canché.

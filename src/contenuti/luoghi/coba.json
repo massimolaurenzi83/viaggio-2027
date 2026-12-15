@@ -1,0 +1,70 @@
+{
+  "slug": "coba",
+  "nome": "Cobá",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 21,
+  "zona": "Cobá",
+  "durata": "2 – 3 ore",
+  "costo": "~100 pesos a testa (circa 5 €), più bici o risciò",
+  "daCancun": "2 h 15",
+  "descrizione": "Una grande città maya nascosta nella giungla, vicina a laghi e sentieri ombreggiati. Si gira in bicicletta o in risciò tra stele e templi, fino alla Nohoch Mul, una delle piramidi più alte dello Yucatán.",
+  "curiosita": "Da Cobá partiva una strada bianca di pietra (sacbé) lunga circa cento chilometri fino alla città di Yaxuná: una delle più lunghe del mondo maya.",
+  "daSapere": [
+    "Cobá visse il suo periodo di massimo splendore tra il 600 e il 900 dopo Cristo e si ritiene che avesse decine di migliaia di abitanti.",
+    "La Nohoch Mul è alta circa 42 metri, la più alta piramide maya dello Yucatán.",
+    "Il nome si traduce di solito come \"acque agitate\", per i laghi che circondano il sito.",
+    "Per proteggere il monumento, da alcuni anni non si può più salire in cima alla Nohoch Mul: da verificare."
+  ],
+  "consigli": [
+    "Noleggiate le biciclette all'ingresso (prezzi bassi) o prendete un risciò con autista: i sentieri sono lunghi.",
+    "Spray antizanzare e abiti leggeri a maniche lunghe: nella giungla le zanzare ad agosto sono molte.",
+    "Andate all'apertura e portate molta acqua: il caldo umido è intenso.",
+    "Abbinate la visita ai cenote di Cobá, a pochi minuti, per rinfrescarvi."
+  ],
+  "orari": "Di solito tutti i giorni dalle 8 alle 17: da verificare",
+  "biglietti": {
+    "prezzo": "~100 pesos a testa; bici a noleggio ~50 pesos circa",
+    "link": "https://www.inah.gob.mx",
+    "note": "Prezzi e regole di accesso cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.4947,
+    "lng": -87.7363
+  },
+  "mappa": "Zona arqueológica de Cobá, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Girare la giungla in bici, con scimmie ragno e farfalle intorno, è un po' come un gioco di esplorazione dal vivo: ma senza salvataggi. Metti lo spray anti zanzare, o saranno loro a fare il turista su di te.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/coba/1.webp",
+      "autore": "O.Mustafin",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Coba1.jpg"
+    },
+    {
+      "file": "foto/coba/2.webp",
+      "autore": "Ken Thomas",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Coba_Noloch_Mull_Pano-27527.jpg"
+    },
+    {
+      "file": "foto/coba/3.webp",
+      "autore": "Ken Thomas",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Coba_Ballcourt-27527.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "eZanuHm2_0A",
+      "titolo": "Le ultime rovine maya: Cobá"
+    },
+    {
+      "id": "VHn1pzrWw3A",
+      "titolo": "Tulum e le rovine di Cobá"
+    }
+  ]
+}

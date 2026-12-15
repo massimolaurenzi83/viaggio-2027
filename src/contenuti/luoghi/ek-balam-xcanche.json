@@ -1,0 +1,70 @@
+{
+  "slug": "ek-balam-xcanche",
+  "nome": "Ek Balam e cenote X'Canché",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 29,
+  "zona": "Valladolid",
+  "durata": "3 – 4 ore",
+  "costo": "~500 pesos a testa (circa 25 €) più il cenote",
+  "daCancun": "2 h 15",
+  "descrizione": "Rovine maya nel verde, con un'Acropoli alta e stucchi ancora molto ben conservati: figure con ali e maschere che sembrano appena scolpite. Dopo la visita ci si rinfresca nel cenote X'Canché, raggiungibile in bici o in taxi.",
+  "curiosita": "Ek Balam in maya significa \"giaguaro nero\": gli stucchi dell'Acropoli sono così ben conservati da sembrare modellati da poco, e sono tra i più belli del mondo maya.",
+  "daSapere": [
+    "Il sito fu abitato soprattutto tra il 600 e il 900 dopo Cristo, ed è più antico di buona parte di Chichén Itzá.",
+    "L'Acropoli ha una tomba con figure di stucco alate: è il gioiello del sito.",
+    "Ek Balam è meno affollato di Chichén Itzá, e ci sono diversi edifici da esplorare con tranquillità.",
+    "Il cenote X'Canché si raggiunge dopo una breve strada nel verde, dove si può noleggiare una bici."
+  ],
+  "consigli": [
+    "Arrivate all'apertura: ad agosto il caldo sale presto e le rovine hanno poca ombra.",
+    "Portate acqua, cappello, crema e repellente: il sito è immerso nel verde.",
+    "Si può di solito salire sull'Acropoli, ma le regole cambiano: controllate sul posto.",
+    "Dopo le rovine, andate al cenote per rinfrescarvi: costume e telo nello zaino."
+  ],
+  "orari": "Di solito tutti i giorni dalle 8 alle 17: da verificare",
+  "biglietti": {
+    "prezzo": "~500 pesos a testa per Ek Balam; cenote X'Canché ~150 pesos a parte",
+    "link": "https://www.inah.gob.mx",
+    "note": "Prezzi e orari cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.8905,
+    "lng": -88.1371
+  },
+  "mappa": "Zona arqueológica de Ek Balam, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Il giaguaro nero è davvero in giro con le sue ali di stucco: dettagli da vero gioco di avventura. Se la fila a Chichén Itzá ti spaventa, qui avrai più spazio per le foto.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/ek-balam-xcanche/1.webp",
+      "autore": "Adam Jones, Ph.D.",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Acropolis_-_Ek_Balam_Archaeological_Site_-_Near_Valladolid_-_Yucatan_-_Mexico_-_01.jpg"
+    },
+    {
+      "file": "foto/ek-balam-xcanche/2.webp",
+      "autore": "Adam Jones, Ph.D.",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Acropolis_-_Ek_Balam_Archaeological_Site_-_Near_Valladolid_-_Yucatan_-_Mexico_-_02.jpg"
+    },
+    {
+      "file": "foto/ek-balam-xcanche/3.webp",
+      "autore": "Photo by Dorothy Beals and Sarah Martin Original uploader was Elijahmeeks at en.wikipedia",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ekbalam-Wall-Round-Building.png"
+    }
+  ],
+  "video": [
+    {
+      "id": "O8fPxNvNzRA",
+      "titolo": "Cosa aspettarsi dalle rovine di Ek Balam"
+    },
+    {
+      "id": "fl_MvwRny6A",
+      "titolo": "Ek Balam e il cenote X'Canché (4K)"
+    }
+  ]
+}

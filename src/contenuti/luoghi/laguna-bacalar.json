@@ -1,0 +1,66 @@
+{
+  "slug": "laguna-bacalar",
+  "nome": "Laguna di Bacalar",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 24,
+  "zona": "Bacalar",
+  "durata": "1 giornata (meglio con una notte in zona)",
+  "costo": "Lungolago gratuito; kayak e barca ~300 – 600 pesos a testa (circa 15 – 30 €)",
+  "daCancun": "4 h",
+  "descrizione": "La \"laguna dei sette colori\": una distesa d'acqua di sfumature dal bianco al turchese al blu profondo, lunga oltre quaranta chilometri. Si fa kayak, si nuota nel Cenote Azul e si visita il vecchio forte spagnolo sopra la cittadina.",
+  "curiosita": "Sul fondo della laguna ci sono gli stromatoliti, strutture formate da microrganismi tra le più antiche forme di vita del pianeta: da non toccare, perché sono fragilissime.",
+  "daSapere": [
+    "I colori cambiano per la sabbia bianca, la profondità e la luce: per questo si parla di \"sette colori\".",
+    "Il forte di San Felipe, costruito nel Settecento, difendeva Bacalar dai pirati che arrivavano dalla laguna.",
+    "Il Cenote Azul è profondo e di un blu intenso: è una delle attrazioni più visitate.",
+    "La zona è lontana da Cancún: serve almeno una notte in più per godersela con calma."
+  ],
+  "consigli": [
+    "Conviene passare una notte a Bacalar: andata e ritorno da Cancún in giornata sono molte ore di viaggio.",
+    "Portate crema solare biodegradabile e non toccate gli stromatoliti per non rovinare la laguna.",
+    "Meglio un tour in barca o in kayak al mattino, quando l'acqua è più calma e i colori più vivi.",
+    "Ad agosto può piovere nel pomeriggio: tenete un piano alternativo."
+  ],
+  "posizione": {
+    "lat": 18.677,
+    "lng": -88.393
+  },
+  "mappa": "Laguna de Bacalar, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Sembra un filtro dei social, ma è tutto vero: l'acqua cambia colore davvero. Siamo lontani, quindi prepara il power bank e un po' di musica per il lungo viaggio in macchina.",
+  "etichette": [
+    "lontano"
+  ],
+  "foto": [
+    {
+      "file": "foto/laguna-bacalar/1.webp",
+      "autore": "Yosef Ben Melamed",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bacalar_Lagoon_1.jpg"
+    },
+    {
+      "file": "foto/laguna-bacalar/2.webp",
+      "autore": "Yosef Ben Melamed",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bacalar_lagoon.jpg"
+    },
+    {
+      "file": "foto/laguna-bacalar/3.webp",
+      "autore": "PasKla!",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_azul,_Quintana_Roo_01.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "VkABDU9YBgE",
+      "titolo": "Il tour di Bacalar, la laguna dei 7 colori"
+    },
+    {
+      "id": "2fVS01ueHm4",
+      "titolo": "Bacalar dal drone (4K)"
+    }
+  ]
+}

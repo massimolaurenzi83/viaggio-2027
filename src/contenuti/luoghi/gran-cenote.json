@@ -1,0 +1,69 @@
+{
+  "slug": "gran-cenote",
+  "nome": "Gran Cenote",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 19,
+  "zona": "Tulum",
+  "durata": "1 h 30 – 2 h",
+  "costo": "~500 pesos a testa (circa 25 €)",
+  "daCancun": "2 h",
+  "descrizione": "Uno dei cenote più amati di Tulum: acqua trasparente, stalattiti sopra la testa e passerelle che portano nelle zone più riparate. Si nuota con le piccole tartarughe d'acqua dolce e si entra in grotte piene di luce azzurra.",
+  "curiosita": "Il Gran Cenote fa parte del grande sistema di grotte sommerse di Sac Actun, tra i più lunghi del mondo, che passa sotto buona parte di questa zona.",
+  "daSapere": [
+    "Per i Maya i cenote erano luoghi sacri, ingressi al mondo sotterraneo e preziose fonti di acqua dolce.",
+    "Le tartarughe d'acqua dolce che si vedono qui sono abituate alla gente: vanno osservate senza toccarle.",
+    "Nelle zone più buie della grotta vivono pipistrelli: è del tutto normale e non danno fastidio.",
+    "L'acqua è fresca e di solito intorno ai 25 gradi tutto l'anno."
+  ],
+  "consigli": [
+    "Andate presto, intorno all'apertura: la mattina i gruppi sono pochi e la luce è la più bella.",
+    "Niente crema solare né repellente in acqua: fate la doccia prima di entrare per non inquinare il cenote.",
+    "Maschera e boccaglio si noleggiano sul posto, ma portare i vostri è più comodo; usate scarpe da acqua.",
+    "Le scalette di legno sono scivolose: attenzione, soprattutto con i bambini."
+  ],
+  "orari": "Di solito dalle 8 alle 16:30 circa: da verificare",
+  "biglietti": {
+    "prezzo": "~500 pesos a testa (noleggio attrezzatura a parte)",
+    "note": "Prezzi e orari cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.2452,
+    "lng": -87.464
+  },
+  "mappa": "Gran Cenote, Tulum, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Nuotare con le tartarughe sembra la scena di un documentario: peccato che non siano dei Pokémon da catturare. Fai foto da lontano e non toccarle, così restano tranquille per i prossimi visitatori.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/gran-cenote/1.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Gran_cenote_Tulum_(20767214144).jpg"
+    },
+    {
+      "file": "foto/gran-cenote/2.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Gran_cenote_Tulum_turtle_(20767265064).jpg"
+    },
+    {
+      "file": "foto/gran-cenote/3.webp",
+      "autore": "Mrd93",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Gran_Cenote.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "7WUgYoM7mKc",
+      "titolo": "Quattro cenote da non perdere a Tulum, tra cui il Gran Cenote"
+    },
+    {
+      "id": "7svYX7kp29I",
+      "titolo": "Il Gran Cenote vicino a Tulum (4K)"
+    }
+  ]
+}

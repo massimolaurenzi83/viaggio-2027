@@ -1,0 +1,66 @@
+{
+  "slug": "tulum-paese-spiagge",
+  "nome": "Tulum paese e spiagge",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 18,
+  "zona": "Tulum",
+  "durata": "Mezza giornata o una giornata",
+  "costo": "Spiagge pubbliche gratuite; beach club ~500 pesos a testa di consumo (circa 25 €)",
+  "daCancun": "2 h",
+  "descrizione": "Il paese di Tulum è un via vai di caffè, negozi e ristorantini, mentre sulla costa si susseguono spiagge di sabbia bianchissima e beach club con lettini e musica. Un posto dove passare una giornata di mare e finire con una cena tra le luci del paese.",
+  "curiosita": "Fino a pochi decenni fa qui c'erano solo qualche capanna e viaggiatori con lo zaino: Tulum è diventata una delle mete più famose dei Caraibi in tempi molto recenti.",
+  "daSapere": [
+    "Il paese (Tulum Pueblo) è nell'entroterra, sulla strada principale; la zona delle spiagge e degli hotel è a qualche chilometro, lungo una strada costiera.",
+    "Playa Paraíso, vicino alle rovine, è una delle spiagge più fotografate della zona.",
+    "Molti beach club chiedono una consumazione minima per usare lettini e bagni: conviene chiedere prima.",
+    "Nei periodi di alghe sargassum le spiagge possono cambiare molto da un giorno all'altro."
+  ],
+  "consigli": [
+    "Ad agosto fa molto caldo e c'è il rischio di alghe sul mare: scegliete le spiagge più riparate e controllate le condizioni in mattinata.",
+    "Sul litorale i prezzi sono più alti che nel paese: per mangiare conviene cenare a Tulum Pueblo.",
+    "Portate contanti, perché non tutti i locali accettano carta; il bancomat funziona ma spesso ha commissioni.",
+    "Usate crema solare ecologica, soprattutto se poi fate il bagno nei cenote vicini."
+  ],
+  "posizione": {
+    "lat": 20.211,
+    "lng": -87.465
+  },
+  "mappa": "Tulum Pueblo, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Se hai Instagram, qui è un parco giochi: palme, hamac e luci. Ma attenta al sole: la crema va rimessa spesso, soprattutto sulle spalle.",
+  "etichette": [
+    "sargassum"
+  ],
+  "foto": [
+    {
+      "file": "foto/tulum-paese-spiagge/1.webp",
+      "autore": "Dennis Sylvester Hurd",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Tulum_Big_Street,_Quintana_Roo_Mexico_January_2021.jpg"
+    },
+    {
+      "file": "foto/tulum-paese-spiagge/2.webp",
+      "autore": "Erik Cleves Kristensen",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Coast_at_Tulum.jpg"
+    },
+    {
+      "file": "foto/tulum-paese-spiagge/3.webp",
+      "autore": "FeldBum",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Beach_and_Ruins_at_Tulum.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "1z6SbJ3O__A",
+      "titolo": "Le spiagge di Tulum, i posti migliori"
+    },
+    {
+      "id": "1ZqKTKl9pok",
+      "titolo": "Passeggiata a Playa Paraíso (4K)"
+    }
+  ]
+}

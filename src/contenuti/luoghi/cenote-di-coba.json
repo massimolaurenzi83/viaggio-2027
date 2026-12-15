@@ -1,0 +1,69 @@
+{
+  "slug": "cenote-di-coba",
+  "nome": "Cenote di Cobá (Choo-Ha, Tamcach-Ha, Multum-Ha)",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 22,
+  "zona": "Cobá",
+  "durata": "1 h 30 – 2 h",
+  "costo": "~150 pesos a testa per cenote (circa 8 €)",
+  "daCancun": "2 h 15",
+  "descrizione": "Tre cenote sotterranei a pochi minuti dalle rovine di Cobá, in grotte con acqua blu cristallina e stalattiti. Si scende con scale ripide e si nuota al buio, con la luce che filtra dall'alto.",
+  "curiosita": "Nei tre cenote l'acqua è fresca e trasparente perché filtra attraverso la roccia calcarea dello Yucatán: la penisola non ha quasi fiumi e l'acqua scorre sottoterra.",
+  "daSapere": [
+    "Choo-Ha è il più semplice e luminoso, ideale per cominciare; negli altri due le scalette sono più ripide.",
+    "Tamcach-Ha ha una piattaforma da cui si può tuffare, con un salto di alcuni metri.",
+    "Multum-Ha è il più nascosto, con una scala a chiocciola nella roccia.",
+    "Per i Maya i cenote erano entrate verso il mondo degli dei, luoghi di acqua sacra."
+  ],
+  "consigli": [
+    "Portate scarpe da acqua: le scale e le rocce sono bagnate e scivolose.",
+    "L'acqua è fresca ma rinfresca dopo il caldo delle rovine: portate un telo e una maglietta di ricambio.",
+    "Niente crema solare né repellenti prima del bagno.",
+    "Andate nel tardo pomeriggio di una giornata di visita a Cobá: i gruppi sono meno numerosi."
+  ],
+  "orari": "Di solito dalle 9 alle 17 circa: da verificare",
+  "biglietti": {
+    "prezzo": "~150 pesos a testa per cenote, da pagare separatamente",
+    "note": "Prezzi e orari cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.49,
+    "lng": -87.715
+  },
+  "mappa": "Cenotes Choo-Ha Tamcach-Ha Multum-Ha, Cobá, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Pensa a un set da avventura sotterranea: scale ripide, luce che entra dal buco e acqua trasparente. Se hai paura delle altezze, scegli Choo-Ha, il più tranquillo, e lascia il tuffo ai coraggiosi.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-di-coba/1.webp",
+      "autore": "Luis Miguel Bugallo Sánchez",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Choo-Ha_-_Cob%C3%A1-1.jpg"
+    },
+    {
+      "file": "foto/cenote-di-coba/2.webp",
+      "autore": "Luis Miguel Bugallo Sánchez",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Choo-Ha_-_Cob%C3%A1-3.jpg"
+    },
+    {
+      "file": "foto/cenote-di-coba/3.webp",
+      "autore": "Luis Miguel Bugallo Sánchez",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Choo-Ha_-_Cob%C3%A1-5.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "dYK75Bi5H7Y",
+      "titolo": "Un giorno al cenote Choo-Ha di Cobá"
+    },
+    {
+      "id": "Emv5bwmpnH0",
+      "titolo": "Il cenote Tamcach-Ha vicino a Cobá (4K)"
+    }
+  ]
+}

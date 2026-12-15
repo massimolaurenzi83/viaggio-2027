@@ -1,0 +1,69 @@
+{
+  "slug": "cenote-zaci",
+  "nome": "Cenote Zací",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 26,
+  "zona": "Valladolid",
+  "durata": "1 – 2 ore",
+  "costo": "~50 pesos a testa (circa 2,50 €)",
+  "daCancun": "2 h",
+  "descrizione": "Un cenote semiaperto proprio nel centro di Valladolid, sotto una grande volta di roccia con stalattiti e alberi che pendono le radici. L'acqua è fresca e si fa il bagno a pochi passi dalla piazza.",
+  "curiosita": "Per i primi abitanti maya della zona questo cenote era una fonte d'acqua dolce fondamentale: la città di Valladolid è nata attorno ad esso.",
+  "daSapere": [
+    "Zací era il nome maya del centro su cui è stata fondata Valladolid.",
+    "Il cenote è profondo decine di metri: si nuota solo vicino alla zona illuminata.",
+    "Si trova a pochi passi dalla piazza principale, circondato da un piccolo parco con alberi e un percorso ben tenuto.",
+    "I cenote semiaperti hanno una parte coperta dalla roccia e una aperta al cielo, con luce naturale."
+  ],
+  "consigli": [
+    "Andate la mattina presto o all'ora di chiusura: a metà giornata si riempie di gruppi.",
+    "Scarpe da acqua e un telo: i gradini sono scivolosi.",
+    "Fate la doccia prima di entrare in acqua, senza creme.",
+    "Si abbina bene a una passeggiata in centro, dato che si trova a piedi dalla piazza."
+  ],
+  "orari": "Di solito dalle 9 alle 18 circa: da verificare",
+  "biglietti": {
+    "prezzo": "~50 pesos a testa",
+    "note": "Prezzi e orari cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.6878,
+    "lng": -88.2042
+  },
+  "mappa": "Cenote Zací, Valladolid, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Un cenote in mezzo alla città, dove dopo il caldo vai a rinfrescarti e poi torni a mangiare in piazza. Comodo e senza lunghi spostamenti: perfetto per una pausa tra una foto e l'altra.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-zaci/1.webp",
+      "autore": "Álvaro de la Paz Franco",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_01.jpg"
+    },
+    {
+      "file": "foto/cenote-zaci/2.webp",
+      "autore": "Álvaro de la Paz Franco",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_03.jpg"
+    },
+    {
+      "file": "foto/cenote-zaci/3.webp",
+      "autore": "Álvaro de la Paz Franco",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Zaci_05.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "w02yRWRiLaw",
+      "titolo": "Cenote Zací, l'oasi di Valladolid"
+    },
+    {
+      "id": "U23PdUYCr_A",
+      "titolo": "Tutto sul Cenote Zací a Valladolid"
+    }
+  ]
+}

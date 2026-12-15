@@ -1,0 +1,64 @@
+{
+  "slug": "valladolid",
+  "nome": "Valladolid",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 25,
+  "zona": "Valladolid",
+  "durata": "Mezza giornata o una giornata",
+  "costo": "Città gratuita; convento ~50 pesos (circa 2,50 €)",
+  "daCancun": "2 h",
+  "descrizione": "Una cittadina coloniale piena di facciate gialle, rosa e azzurre, con una grande piazza, la cattedrale e il convento di San Bernardino. Si passeggia sulla Calzada de los Frailes, tra negozi artigianali, ristorantini e gelaterie.",
+  "curiosita": "Valladolid è stata fondata dagli spagnoli nel 1543 sopra il centro maya di Zací e ha tuttora il titolo di \"Pueblo Mágico\", assegnato dal Messico alle città più belle.",
+  "daSapere": [
+    "Fu fondata da Francisco de Montejo \"il Nipote\" nel 1543, sopra i resti di un centro maya.",
+    "Il convento di San Bernardino de Siena, del 1552, ha una grande piazza e uno dei più antichi chiostri dello Yucatán.",
+    "Nel 1847 qui cominciò la Guerra delle Caste, una lunga rivolta dei Maya contro i grandi proprietari.",
+    "Il titolo di Pueblo Mágico le è stato dato nel 2012."
+  ],
+  "consigli": [
+    "Visitate il centro la mattina e la sera: a mezzogiorno fa molto caldo e molti negozi chiudono.",
+    "Provate le marquesitas e i piatti yucatechi nei locali intorno alla piazza.",
+    "Cappello e scarpe comode: le strade coloniali sono acciottolate.",
+    "Usate Valladolid come base per cenote, Ek Balam e Chichén Itzá."
+  ],
+  "posizione": {
+    "lat": 20.6897,
+    "lng": -88.2017
+  },
+  "mappa": "Centro histórico de Valladolid, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Case colorate e vicoli perfetti per le foto, ma niente fretta: qui la sera è bella da vivere, con la piazza che si anima. Assaggia una marquesita (crêpe croccante): è un po' un dolce di strada molto da social.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/valladolid/1.webp",
+      "autore": "August Dominus",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Katedrala_u_Valladolidu.jpg"
+    },
+    {
+      "file": "foto/valladolid/2.webp",
+      "autore": "DaLoetz",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Valladolid_(Yucatan)_Convento_de_San_Bernardino_Parque_Sisal1.jpg"
+    },
+    {
+      "file": "foto/valladolid/3.webp",
+      "autore": "Sasha India",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Valladolid,_Yucat%C3%A1n_2014_-_Casas_y_Plaza.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "TogbtqIFuR8",
+      "titolo": "Prima volta in Messico: Valladolid, tacos e cenote"
+    },
+    {
+      "id": "zXoUV0eYHu8",
+      "titolo": "Valladolid, Yucatán, Messico"
+    }
+  ]
+}

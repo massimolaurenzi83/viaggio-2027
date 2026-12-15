@@ -1,0 +1,69 @@
+{
+  "slug": "cenote-suytun",
+  "nome": "Cenote Suytun",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 27,
+  "zona": "Valladolid",
+  "durata": "1 h",
+  "costo": "~300 pesos a testa (circa 15 €)",
+  "daCancun": "2 h",
+  "descrizione": "Una grotta quasi buia con una lunga piattaforma di pietra che attraversa l'acqua e un fascio di luce che scende dall'alto. È la foto più famosa dello Yucatán, ma l'effetto dura poco: bisogna arrivare all'ora giusta.",
+  "curiosita": "Il fascio di luce si vede bene solo intorno a mezzogiorno, quando il sole è alto e passa dall'apertura sopra la piattaforma.",
+  "daSapere": [
+    "Suytun è un cenote sotterraneo, con un unico foro sul soffitto da cui entra il raggio di sole.",
+    "La piattaforma di pietra è stata costruita per permettere di ammirare e fotografare il cenote senza bagnarsi.",
+    "Per i Maya i cenote erano luoghi sacri e porte d'accesso al mondo sotterraneo.",
+    "Il cenote si trova qualche chilometro fuori da Valladolid, lungo la strada per Tizimín."
+  ],
+  "consigli": [
+    "Arrivate poco prima di mezzogiorno per il raggio di luce, ma tenete conto che c'è molta coda per la foto.",
+    "Se ci sono molti visitatori andate subito all'apertura o nel tardo pomeriggio.",
+    "Si può fare il bagno solo in alcune fasce orarie e con regole precise: chiedete all'ingresso.",
+    "Portate contanti: il biglietto si paga all'ingresso."
+  ],
+  "orari": "Di solito dalle 9 alle 17 circa: da verificare",
+  "biglietti": {
+    "prezzo": "~300 pesos a testa",
+    "note": "Prezzi, orari e possibilità di fare il bagno cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.694,
+    "lng": -88.156
+  },
+  "mappa": "Cenote Suytun, Valladolid, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "La foto sulla piattaforma con il raggio di luce è un classico dei social: a mezzogiorno c'è la fila, quindi organizza la posa prima e fai in fretta. Occhio al telefono: l'acqua sotto è profonda.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-suytun/1.webp",
+      "autore": "Daniel Lobo",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Suytun_2009_05.jpg"
+    },
+    {
+      "file": "foto/cenote-suytun/2.webp",
+      "autore": "Daniel Lobo",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Suytun_2009_06.jpg"
+    },
+    {
+      "file": "foto/cenote-suytun/3.webp",
+      "autore": "David Stanley from Nanaimo, Canada",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Suytun_(13158193355).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "jDVs6DH6gPM",
+      "titolo": "Cenote Suytun, il più famoso sui social (4K)"
+    },
+    {
+      "id": "UwvkgYgis6M",
+      "titolo": "Cenote Suytun visto dal drone"
+    }
+  ]
+}

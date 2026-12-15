@@ -1,0 +1,69 @@
+{
+  "slug": "cenote-calavera-car-wash",
+  "nome": "Cenote Calavera e Car Wash (Aktun Ha)",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 20,
+  "zona": "Tulum",
+  "durata": "1 – 2 ore per cenote",
+  "costo": "~250 – 400 pesos a testa per cenote (circa 12 – 20 €)",
+  "daCancun": "2 h",
+  "descrizione": "Due cenote \"selvaggi\" nella giungla vicino a Tulum. Calavera ha tre aperture rotonde che sembrano un teschio e si entra saltando dentro; Car Wash, in maya Aktun Ha, è un grande specchio d'acqua verde tra la vegetazione.",
+  "curiosita": "Calavera significa \"teschio\": il nome viene dalle tre aperture sul soffitto della grotta, che viste dall'alto sembrano occhi e bocca. Car Wash deve il suo nome al fatto che un tempo i tassisti ci lavavano i veicoli.",
+  "daSapere": [
+    "\"Aktun Ha\" in maya significa più o meno \"grotta dell'acqua\": era il nome originario di Car Wash.",
+    "Sono cenote più piccoli e meno attrezzati del Gran Cenote, e per questo più avventurosi.",
+    "Calavera è chiamato anche \"Temple of Doom\", un nome da film d'avventura rimasto tra i turisti.",
+    "Car Wash è molto amato dai sub per le alghe verdi che danno luce e profondità particolari."
+  ],
+  "consigli": [
+    "Portate scarpe da acqua o sandali con la suola buona: i bordi e i gradini sono scivolosi.",
+    "Per il salto da Calavera valutate bene l'altezza: nessuno vi obbliga, si può anche scendere con la scaletta.",
+    "Non mettete crema solare né repellente prima di entrare in acqua.",
+    "Andate la mattina presto: i cenote più piccoli si riempiono in fretta."
+  ],
+  "orari": "Di solito dalle 9 alle 17 circa: da verificare",
+  "biglietti": {
+    "prezzo": "~250 – 400 pesos a testa per cenote",
+    "note": "Prezzi e orari cambiano da un cenote all'altro: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.196,
+    "lng": -87.505
+  },
+  "mappa": "Cenote Calavera, Tulum, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Il salto nel teschio è da video con musica epica: ma devi decidere tu se sentirti pronta. Se il tuo cuore salta più di te, scendi con la scaletta e filmi gli altri.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-calavera-car-wash/1.webp",
+      "autore": "Bernard DUPONT",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Carwash_Cenote_-_the_surface_-_Feb_2020.jpg"
+    },
+    {
+      "file": "foto/cenote-calavera-car-wash/2.webp",
+      "autore": "Bernard DUPONT",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Carwash_Cenote_Quintana_Roo_Feb_2020.jpg"
+    },
+    {
+      "file": "foto/cenote-calavera-car-wash/3.webp",
+      "autore": "Offthebeatonpath",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Car_Wash.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "w5WbF7VHpTI",
+      "titolo": "I cenote di Tulum: Calavera e Car Wash"
+    },
+    {
+      "id": "uUBUu460z6A",
+      "titolo": "Cenote Car Wash a Tulum"
+    }
+  ]
+}

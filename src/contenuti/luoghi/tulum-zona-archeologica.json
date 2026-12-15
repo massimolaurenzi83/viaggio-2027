@@ -1,0 +1,70 @@
+{
+  "slug": "tulum-zona-archeologica",
+  "nome": "Zona archeologica di Tulum",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "C",
+  "numero": 17,
+  "zona": "Tulum",
+  "durata": "1 h 30 – 2 h",
+  "costo": "~150 pesos a testa (circa 7 €)",
+  "daCancun": "2 h",
+  "descrizione": "Una città maya costruita proprio sul bordo di una scogliera, con il mare dei Caraibi color turchese alle spalle. Il Castillo, il Tempio del Dio del Vento e le mura che la proteggevano sono tra le immagini più famose del Messico.",
+  "curiosita": "Tulum in lingua maya significa \"muro\": era una delle poche città maya fortificate, con una cinta di pietra su tre lati e il mare a difenderla sul quarto.",
+  "daSapere": [
+    "La città raggiunse il suo massimo splendore tra il 1200 e il 1500 circa, ed era un importante porto di commercio via mare.",
+    "Gli spagnoli la videro dal mare nel 1518: rimasero colpiti dai colori e dalle dimensioni, paragonandola a una grande città.",
+    "Il Castillo faceva anche da faro: due aperture nella costruzione, allineate, aiutavano le canoe a trovare il passaggio nella barriera corallina.",
+    "Oggi le piramidi non si possono scalare e in tutto il sito vivono moltissime iguane, quasi di casa."
+  ],
+  "consigli": [
+    "Arrivate all'apertura o nel tardo pomeriggio: a metà giornata ad agosto fa molto caldo e l'ombra è poca.",
+    "Portate costume e asciugamano: c'è una piccola spiaggia sotto il Castillo dove si può fare il bagno.",
+    "Cappello, crema solare e acqua: il sito è aperto e quasi tutto al sole.",
+    "Il parcheggio e l'ingresso sono un po' distanti: calcolate una breve camminata o il trenino dal parcheggio."
+  ],
+  "orari": "Di solito tutti i giorni dalle 8 alle 17: da verificare",
+  "biglietti": {
+    "prezzo": "~150 pesos a testa (ingresso al sito più eventuale parcheggio)",
+    "link": "https://www.inah.gob.mx",
+    "note": "Prezzi e orari cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.2147,
+    "lng": -87.4291
+  },
+  "mappa": "Zona arqueológica de Tulum, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Il posto da cartolina per eccellenza: le rovine con il mare dietro sono lo sfondo perfetto per le foto. Le iguane qui sono abituate alla gente e fanno le star: ma non toccarle, non sono pupazzi.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/tulum-zona-archeologica/1.webp",
+      "autore": "Bernard DUPONT",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:El_Castillo_Pyramid,_south_side_-_Tulum_Maya_site_QR_Feb_2020.jpg"
+    },
+    {
+      "file": "foto/tulum-zona-archeologica/2.webp",
+      "autore": "Martin Falbisoner",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Tulum_-_God_of_the_Winds_Temple_03.JPG"
+    },
+    {
+      "file": "foto/tulum-zona-archeologica/3.webp",
+      "autore": "Greg Willis from Denver, CO, usa",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:El_Castillo_at_sunset_(8423746245).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "Ne6MB0SmXuo",
+      "titolo": "La zona archeologica di Tulum, in italiano"
+    },
+    {
+      "id": "6RxEcLc13P4",
+      "titolo": "Le rovine di Tulum viste dal drone"
+    }
+  ]
+}

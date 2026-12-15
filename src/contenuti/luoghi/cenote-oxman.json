@@ -1,0 +1,63 @@
+{
+  "slug": "cenote-oxman",
+  "nome": "Cenote Oxman (Hacienda San Lorenzo)",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 28,
+  "zona": "Valladolid",
+  "durata": "1 h 30 – 2 h",
+  "costo": "~200 pesos a testa (circa 10 €)",
+  "daCancun": "2 h",
+  "descrizione": "Un cenote profondo dentro una vecchia hacienda, con liane che pendono dall'alto e una scala di pietra. Si nuota o ci si lancia con la corda, e c'è anche una piscina nel giardino.",
+  "curiosita": "Le haciendas dello Yucatán erano grandi aziende agricole: molte, come questa, producevano henequén, una fibra vegetale usata per le corde, ed erano ricchissime.",
+  "daSapere": [
+    "Oxmán è il nome maya del luogo; la hacienda è stata trasformata in luogo turistico.",
+    "Il cenote è profondo e l'acqua è fresca e verde, circondata da vegetazione.",
+    "Molti visitatori si lanciano con la liana come Tarzan: il momento più divertente della visita.",
+    "Il giardino della hacienda ha una piscina, un ristorante e uno spazio per riposarsi."
+  ],
+  "consigli": [
+    "Portate scarpe da acqua: i gradini che scendono nel cenote sono scivolosi.",
+    "Il giubbotto salvagente di solito si presta: usatelo se non siete nuotatori sicuri.",
+    "Andate la mattina, quando fa meno caldo e ci sono meno persone.",
+    "Niente crema solare in acqua: fate la doccia prima."
+  ],
+  "orari": "Di solito dalle 9 alle 17 circa: da verificare",
+  "biglietti": {
+    "prezzo": "~200 pesos a testa",
+    "note": "Prezzi e orari cambiano: da ricontrollare per il 2027."
+  },
+  "posizione": {
+    "lat": 20.659,
+    "lng": -88.212
+  },
+  "mappa": "Hacienda San Lorenzo Oxmán, Valladolid, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Liane, corda per il tuffo e acqua verde: sembra una scena di un'avventura nella giungla. Fai un tuffo coraggioso... ma solo se ti senti sicura.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-oxman/1.webp",
+      "autore": "Bernard DUPONT",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Swimming_in_Oxman_Cenote.jpg"
+    },
+    {
+      "file": "foto/cenote-oxman/2.webp",
+      "autore": "Bernard DUPONT",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Diving_in_Oxman_Cenote_Yucatan.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "NklOOYc6MoY",
+      "titolo": "Il cenote segreto Oxman a Valladolid"
+    },
+    {
+      "id": "TTuVYOnpUc0",
+      "titolo": "Hacienda San Lorenzo Oxmán: cenote e piscina"
+    }
+  ]
+}
