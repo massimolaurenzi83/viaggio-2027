@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowRight, CalendarDays, Plane, Clapperboard, Download, ListChecks, Settings2, ShieldCheck, Trophy, UserRound, Vote, Stamp, Languages, Grid3x3, Music, Images, Compass, Sparkles, Luggage } from 'lucide-react'
+import { ArrowRight, CalendarDays, Plane, Clapperboard, Download, ListChecks, Settings2, ShieldCheck, Trophy, UserRound, Vote, Stamp, Languages, Grid3x3, Music, Images, Compass, Sparkles, Luggage, Mail } from 'lucide-react'
 import { ambienteCorrente } from '../lib/ambiente'
 import { LUOGHI, luoghiDi } from '../contenuti/catalogo'
 import type { Paese } from '../contenuti/tipi'
@@ -134,6 +134,7 @@ export default function Home({ nome, isAdmin = false }: { nome: string; isAdmin?
         <Link to="/punti" className="flex items-center gap-2 rounded-2xl bg-superficie p-3 font-semibold ring-1 ring-arancio/40"><Trophy size={16} className="text-arancio" aria-hidden /> Punti</Link>
         <Link to="/parole" className="flex items-center gap-2 rounded-2xl bg-superficie p-3 font-semibold ring-1 ring-turchese/40"><Languages size={16} className="text-turchese" aria-hidden /> Parola del giorno</Link>
         <Link to="/bingo" className="flex items-center gap-2 rounded-2xl bg-superficie p-3 font-semibold ring-1 ring-white/20"><Grid3x3 size={16} className="text-arancio" aria-hidden /> Bingo</Link>
+        <Link to="/cartolina" className="col-span-2 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-arancio/25 to-fucsia/20 p-3 font-semibold ring-1 ring-arancio/40"><Mail size={16} className="text-arancio" aria-hidden /> Manda una cartolina</Link>
         <Link to="/album" className="col-span-2 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-fucsia/20 to-arancio/20 p-3 font-semibold ring-1 ring-fucsia/40"><Images size={16} className="text-fucsia" aria-hidden /> Album del viaggio</Link>
         <Link to="/colonna-sonora/ny" className="col-span-2 flex items-center gap-2 rounded-2xl bg-superficie p-3 font-semibold ring-1 ring-[#1DB954]/50"><Music size={16} className="text-[#1DB954]" aria-hidden /> Colonna sonora del viaggio</Link>
         <Link to="/pronti" className="col-span-2 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-turchese/20 to-arancio/20 p-3 font-semibold ring-1 ring-turchese/40"><Luggage size={16} className="text-turchese" aria-hidden /> Pronti a partire: documenti e valigia</Link>
