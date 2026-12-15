@@ -38,6 +38,19 @@ export async function rinnovaIscrizione(vuole: boolean, rpc: Rpc = rpcPredefinit
   try { await iscrivi(rpc) } catch { /* riprova alla prossima apertura */ }
 }
 
+export type StatoNotifiche = 'attive' | 'non-supportate' | 'negate' | 'da-attivare' | 'non-iscritto'
+
+/** Come stanno le notifiche su questo telefono (per spiegarlo in "Il mio profilo"). */
+export async function statoNotifiche(): Promise<StatoNotifiche> {
+  if (!pushSupportato()) return 'non-supportate'
+  if (Notification.permission === 'denied') return 'negate'
+  if (Notification.permission !== 'granted') return 'da-attivare'
+  try {
+    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription()
+    return sub ? 'attive' : 'non-iscritto'
+  } catch { return 'non-iscritto' }
+}
+
 export async function disiscrivi(rpc: Rpc = rpcPredefinita): Promise<void> {
   if (!pushSupportato()) return
   const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription()

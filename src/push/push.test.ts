@@ -57,4 +57,20 @@ describe('push', () => {
     segnalaAscolto(3.2, rpc)
     expect(rpc).toHaveBeenCalledWith('in_ascolto', { p_minuti: 4 })
   })
+
+  it('stato delle notifiche su questo telefono, per "Il mio profilo"', async () => {
+    const { statoNotifiche, pushManager, sub } = await conPush()
+    expect(await statoNotifiche()).toBe('da-attivare')
+    vi.stubGlobal('Notification', { permission: 'denied' })
+    expect(await statoNotifiche()).toBe('negate')
+    vi.stubGlobal('Notification', { permission: 'granted' })
+    expect(await statoNotifiche()).toBe('non-iscritto')
+    pushManager.getSubscription.mockResolvedValue(sub)
+    expect(await statoNotifiche()).toBe('attive')
+  })
+
+  it('stato: browser senza notifiche (es. dentro WhatsApp o iPhone non installato)', async () => {
+    const { statoNotifiche } = await import('./push')
+    expect(await statoNotifiche()).toBe('non-supportate')
+  })
 })
