@@ -1,0 +1,71 @@
+{
+  "slug": "cenote-homun",
+  "nome": "Cenote di Homún",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "E",
+  "numero": 39,
+  "zona": "Mérida",
+  "durata": "Mezza giornata (3 cenote ~ 3 – 4 ore)",
+  "costo": "~500 pesos a testa (circa 25 €), cifra indicativa",
+  "daCancun": "3 h 45",
+  "descrizione": "Il paese di Homún è circondato da decine di cenote, alcuni sottoterra con le volte di pietra e altri aperti al cielo. Nel circuito di Santa Bárbara si va in piccoli carretti da un cenote all'altro, scendendo per scale ripide e nuotando in acque azzurre e fresche.",
+  "curiosita": "I cenote di Homún si trovano lungo un arco legato al cratere di Chicxulub, quello dell'asteroide che, 66 milioni di anni fa, cambiò la vita sulla Terra.",
+  "daSapere": [
+    "La zona ha centinaia di cenote: nel sottosuolo c'è una rete di fiumi nascosti.",
+    "Per i Maya i cenote erano luoghi sacri e fonti di acqua dolce.",
+    "Il cratere di Chicxulub è nascosto sotto lo Yucatán: l'anello dei cenote ne segue il bordo.",
+    "Alcuni cenote hanno ancora stalattiti e radici lunghissime."
+  ],
+  "consigli": [
+    "Giubbotto di salvataggio e doccia prima del bagno sono di solito obbligatori.",
+    "Portate costume, asciugamano, repellente e contanti: non tutti accettano la carta.",
+    "Partite presto per evitare la folla e il caldo del pomeriggio.",
+    "Se avete tempo, abbinate un'altra tappa vicina, come Mérida."
+  ],
+  "orari": "Tutti i giorni, circa dalle 9 alle 17; da verificare",
+  "biglietti": {
+    "prezzo": "~500 pesos a testa per il circuito (circa 25 €), cifra indicativa",
+    "note": "Prezzi e cenote inclusi cambiano: da ricontrollare."
+  },
+  "posizione": {
+    "lat": 20.7403,
+    "lng": -89.2886
+  },
+  "mappa": "Cenote Santa Bárbara, Homún, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Scale ripide e acqua fresca sotto la terra: sembra una scena da avventura. Se hai paura del buio, porta una torcia: il cenote ti sembrerà un set di film.",
+  "etichette": [
+    "lontano"
+  ],
+  "foto": [
+    {
+      "file": "foto/cenote-homun/1.webp",
+      "autore": "Sharon Hahn Darlin",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Santa_Barbara,_Homun,_Yucatan,_Mexico.jpg"
+    },
+    {
+      "file": "foto/cenote-homun/2.webp",
+      "autore": "Kikanona22",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_santa_barbara_homun.jpg"
+    },
+    {
+      "file": "foto/cenote-homun/3.webp",
+      "autore": "Sharon Hahn Darlin",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_Pool_Uinic,_Homun,_Yucatan,_Mexico_-_02.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "EhYq0lHJ33M",
+      "titolo": "Cenote Santa Bárbara, la gita da Mérida"
+    },
+    {
+      "id": "qYJ3CG8zg8A",
+      "titolo": "Tour dei cenote di Santa Bárbara"
+    }
+  ]
+}

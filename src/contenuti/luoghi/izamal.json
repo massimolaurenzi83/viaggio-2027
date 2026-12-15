@@ -1,0 +1,65 @@
+{
+  "slug": "izamal",
+  "nome": "Izamal",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 34,
+  "zona": "Izamal",
+  "durata": "3 – 4 ore",
+  "costo": "Gratis; calesa ~ 300 pesos (circa 15 €), da verificare",
+  "daCancun": "3 h",
+  "descrizione": "La \"città gialla\": case, portici e chiese sono dipinti di un giallo dorato che sembra acceso dal sole. Al centro c'è il grande convento francescano di San Antonio de Padua, costruito sopra una piramide maya, e tutto intorno si gira in calesa, la carrozza a cavallo.",
+  "curiosita": "Papa Giovanni Paolo II visitò Izamal nel 1993: da allora il giallo e il bianco del convento ricordano i colori del Vaticano.",
+  "daSapere": [
+    "Izamal era un importante centro maya molto prima dell'arrivo degli spagnoli.",
+    "Il convento francescano fu costruito nel XVI secolo su una piramide maya, riusando le sue pietre.",
+    "Nel paese ci sono altre piramidi maya: la più grande è Kinich Kakmó, nel cuore della città.",
+    "Izamal è un \"Pueblo Mágico\", titolo che il Messico dà ai paesi più caratteristici."
+  ],
+  "consigli": [
+    "Giratela al mattino presto o nel tardo pomeriggio: a mezzogiorno il giallo è bellissimo ma fa un caldo enorme.",
+    "La calesa è turistica ma comoda: contrattate il prezzo prima di salire.",
+    "Portate cappello e acqua: l'atrio del convento è senza ombra.",
+    "Per pranzo provate la cucina yucateca nelle piazzette: i prezzi sono bassi."
+  ],
+  "orari": "Il convento e le piramidi si visitano di giorno; orari da verificare",
+  "posizione": {
+    "lat": 20.93,
+    "lng": -89.0171
+  },
+  "mappa": "Izamal, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Un'intera città gialla: sembra un set di Instagram già pronto, o l'ambientazione di un cartone con i Minions. Foto ovunque, filtro opzionale.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/izamal/1.webp",
+      "autore": "Addicted04",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Izamal_collage.jpg"
+    },
+    {
+      "file": "foto/izamal/2.webp",
+      "autore": "Martinbeaulne",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Convento_de_San_Antonio_-_Izamal_-_2012.jpg"
+    },
+    {
+      "file": "foto/izamal/3.webp",
+      "autore": "Autore sconosciuto (vedi fonte)",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Izamal_Streets.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "8lis4MnT5BU",
+      "titolo": "Izamal, la città gialla messicana"
+    },
+    {
+      "id": "6aHq1Qb2CvY",
+      "titolo": "Izamal: la città gialla dello Yucatán"
+    }
+  ]
+}

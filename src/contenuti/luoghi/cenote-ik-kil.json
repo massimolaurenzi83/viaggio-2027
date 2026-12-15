@@ -1,0 +1,63 @@
+{
+  "slug": "cenote-ik-kil",
+  "nome": "Cenote Ik Kil",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 32,
+  "zona": "Chichén Itzá",
+  "durata": "1 – 2 ore",
+  "costo": "~200 pesos a testa (circa 10 €)",
+  "daCancun": "2 h 30",
+  "descrizione": "Un pozzo di roccia aperto verso il cielo, con liane che scendono per decine di metri fino all'acqua e piccole cascate lungo le pareti. Si scende per una scala scavata nella pietra e ci si tuffa in un'acqua fresca e limpida, circondati da uccellini che volano nella cavità.",
+  "curiosita": "Ik Kil in maya significa \"luogo dei venti\": il cenote è profondo e rotondo, con un'apertura nel soffitto, e ha ospitato gare internazionali di tuffi dalle scogliere.",
+  "daSapere": [
+    "I cenote sono voragini naturali del calcare, collegate a fiumi sotterranei: per i Maya erano luoghi sacri.",
+    "Ik Kil si trova a pochi minuti da Chichén Itzá ed è una tappa classica dopo la visita alle rovine.",
+    "Le liane che pendono dall'apertura sono radici di alberi che cercano l'acqua.",
+    "Il cenote è dentro un complesso con ristorante e spogliatoi, con docce obbligatorie prima del bagno."
+  ],
+  "consigli": [
+    "Andateci dopo Chichén Itzá, a mezzogiorno, quando fa più caldo: l'acqua fresca è un sollievo.",
+    "Meglio al mattino presto o nel tardo pomeriggio per evitare i pullman di gruppi.",
+    "Doccia e giubbotto di salvataggio sono obbligatori: portate costume e ciabatte con suola grippante.",
+    "Armadietti a pagamento: lasciate in auto gli oggetti di valore."
+  ],
+  "orari": "Tutti i giorni, circa dalle 9 alle 17",
+  "biglietti": {
+    "prezzo": "~200 pesos a testa (circa 10 €)",
+    "note": "Cifra indicativa e orari da ricontrollare per agosto 2027."
+  },
+  "posizione": {
+    "lat": 20.6603,
+    "lng": -88.5497
+  },
+  "mappa": "Cenote Ik Kil, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Sembra la scenografia di un videogioco d'avventura: liane, cascatelle, acqua blu. Se ti tuffi, la foto con le liane sullo sfondo vale cento storie.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-ik-kil/1.webp",
+      "autore": "Dmadeo",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote-ik-kil.png"
+    },
+    {
+      "file": "foto/cenote-ik-kil/2.webp",
+      "autore": "Luis Miguel Bugallo Sánchez",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_en_Chich%C3%A9n_Itz%C3%A1,_Yucat%C3%A1n,_M%C3%A9xico.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "BQidDyFl9j0",
+      "titolo": "Il cenote Ik Kil dopo una mattina a Chichén Itzá"
+    },
+    {
+      "id": "YGnnM98UGg8",
+      "titolo": "Tuffi dalle scogliere nel cenote Ik Kil"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "rio-lagartos",
+  "nome": "Río Lagartos",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 35,
+  "zona": "Costa nord",
+  "durata": "Mezza giornata (giro in barca ~ 2 – 3 ore)",
+  "costo": "~1.800 pesos a barca (circa 90 €), cifra indicativa",
+  "daCancun": "2 h 45",
+  "descrizione": "Un villaggio di pescatori sul bordo di una grande laguna salata, dove si fanno giri in barca tra mangrovie, uccelli e coccodrilli. Tra le saline si vedono i fenicotteri rosa e, a seconda dei giri, si può fare anche un bagno di fango minerale.",
+  "curiosita": "Il nome significa \"fiume delle lucertole\": gli spagnoli chiamavano \"lagartos\" i coccodrilli, che ancora oggi vivono nella laguna.",
+  "daSapere": [
+    "La laguna fa parte di una riserva della biosfera: ci vivono centinaia di specie di uccelli.",
+    "Qui nidifica una delle più grandi colonie di fenicotteri del Messico.",
+    "Il colore rosa dei fenicotteri viene dai piccoli crostacei che mangiano.",
+    "Intorno ci sono saline sfruttate da molto tempo, tra cui quelle di Las Coloradas."
+  ],
+  "consigli": [
+    "Ad agosto è stagione di piogge: i fenicotteri ci sono di solito ma il numero varia, quindi non promettetevelo.",
+    "Partite al mattino presto per avere meno caldo e più uccelli.",
+    "Portate cappello, crema solare, repellente e una borsa impermeabile per i telefoni.",
+    "Concordate prima il prezzo e la durata con il barcaiolo."
+  ],
+  "orari": "Giri in barca di giorno, meglio al mattino; orari da verificare",
+  "posizione": {
+    "lat": 21.5972,
+    "lng": -88.1561
+  },
+  "mappa": "Río Lagartos, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Pensa ai fenicotteri come a un gruppo di amici che dormono in piedi su una gamba sola: è la loro sfida plank di sempre. E sì, ci sono anche coccodrilli veri a distanza di sicurezza.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/rio-lagartos/1.webp",
+      "autore": "Adam Baker from Houston / Moscow / Toulouse (travel a lot)",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Flamingoes_at_R%C3%ADa_Lagartos.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "PBP7y4R59Xc",
+      "titolo": "Giro in barca a Río Lagartos tra i fenicotteri"
+    },
+    {
+      "id": "ZccGxHG9YhI",
+      "titolo": "Uccelli, fenicotteri e coccodrilli a Río Lagartos"
+    }
+  ]
+}

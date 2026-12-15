@@ -1,0 +1,53 @@
+{
+  "slug": "las-coloradas",
+  "nome": "Las Coloradas",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 36,
+  "zona": "Costa nord",
+  "durata": "1 ora",
+  "costo": "Gratis (a volte piccola offerta per il punto panoramico)",
+  "daCancun": "3 h",
+  "descrizione": "Lagune di un rosa acceso, a fianco del mare azzurro e del bianco del sale. Sono le saline dell'Yucatán: si guardano e si fotografano, ma non si fa il bagno.",
+  "curiosita": "Il colore rosa viene da microscopiche alghe e da piccoli crostacei che vivono nell'acqua molto salata e producono pigmenti.",
+  "daSapere": [
+    "L'acqua è così salata da essere adatta solo a certi microrganismi.",
+    "Il sale si estrae da secoli in questa zona della costa nord dello Yucatán.",
+    "Le lagune sono parte dell'attività delle saline: non sempre si può entrare.",
+    "L'intensità del rosa cambia con la luce, il caldo e le piogge."
+  ],
+  "consigli": [
+    "Il rosa è più intenso con sole alto e cielo sereno, ma ad agosto le piogge possono renderlo più pallido.",
+    "Rispettate i cartelli: l'acqua non è fatta per fare il bagno.",
+    "Il sole riflette forte sul sale: occhiali da sole e crema sono indispensabili.",
+    "Si abbina bene a Río Lagartos, a pochi chilometri."
+  ],
+  "orari": "Di giorno; l'accesso ai punti panoramici può cambiare: da verificare",
+  "posizione": {
+    "lat": 21.605,
+    "lng": -87.994
+  },
+  "mappa": "Las Coloradas, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Un lago color rosa shocking in mezzo al nulla: lo sfondo perfetto per la foto con filtro naturale. Occhio: non è un bagno di bellezza, solo da guardare.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/las-coloradas/1.webp",
+      "autore": "Wasquewhat",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Las_Coloradas2.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "C-D2P8WJQ8w",
+      "titolo": "Il lago rosa del Messico, Las Coloradas"
+    },
+    {
+      "id": "-vcI9fTnSpU",
+      "titolo": "Le saline rosa a Las Coloradas"
+    }
+  ]
+}

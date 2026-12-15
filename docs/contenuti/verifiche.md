@@ -72,3 +72,18 @@
 - cenote-suytun: prezzo (~300 pesos), orari, fascia del raggio di luce (intorno a mezzogiorno), possibilità di fare il bagno e coordinate indicative.
 - cenote-oxman: prezzo (~200 pesos), orari e coordinate indicative della hacienda; la scheda ha 2 sole foto.
 - ek-balam-xcanche: prezzo (~500 pesos + ~150 per il cenote), orari, possibilità di salire sull'Acropoli e coordinate indicative del cenote X'Canché.
+
+## Messico, sezione D 31-37 ed E (lotto 6)
+
+- chichen-itza-spettacolo: giorni, orario d'inizio e prezzo dello spettacolo "Noches de Kukulcán" (cifra ~600 pesos indicativa); se il biglietto è separato da quello diurno.
+- cenote-ik-kil: prezzo (~200 pesos) e orari (circa 9–17); coordinate precise.
+- cenote-saamal: prezzo (~250 pesos), buffet e orari; coordinate indicative della hacienda; foto generiche di cenote (nessuna del Saamal su Commons), 2 foto.
+- izamal: prezzo della calesa (~300 pesos), orari del convento e della piramide Kinich Kakmó; ingresso gratuito da confermare.
+- rio-lagartos: prezzo della barca (~1.800 pesos), presenza dei fenicotteri ad agosto (stagione delle piogge, numero variabile) e bagno di fango; la scheda ha 1 sola foto.
+- las-coloradas: accesso ai punti panoramici e eventuale piccola offerta; intensità del rosa ad agosto; la scheda ha 1 sola foto.
+- el-cuyo: prezzi dei locali, zanzare e stato della strada; kitesurf come attrazione.
+- merida: orari e giorni di chiusura dei musei, programma delle domeniche in centro e degli spettacoli serali.
+- cenote-homun: prezzo del circuito (~500 pesos), cenote inclusi e orari; coordinate indicative (paese di Homún).
+- uxmal-ruta-puuc: prezzo (~600 pesos), orari (circa 8–17), orario e prezzo dello spettacolo serale; stato dei siti della Ruta Puuc.
+- celestun: prezzo della barca (~1.800 pesos) e presenza dei fenicotteri ad agosto (di solito più numerosi nei mesi freschi).
+- campeche: prezzi di forti e musei (~90 pesos), orari e giorni di chiusura, spettacoli serali; la scheda ha 2 sole foto (una è un'immagine di Lorencillo).

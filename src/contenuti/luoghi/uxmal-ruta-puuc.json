@@ -1,0 +1,72 @@
+{
+  "slug": "uxmal-ruta-puuc",
+  "nome": "Uxmal e la Ruta Puuc",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "E",
+  "numero": 40,
+  "zona": "Uxmal",
+  "durata": "Giornata intera (Uxmal 2 – 3 ore, Ruta Puuc 3 – 4 ore)",
+  "costo": "~600 pesos a testa (circa 30 €) per Uxmal",
+  "daCancun": "5 h",
+  "descrizione": "Uxmal è una delle città maya più eleganti: la Piramide dell'Indovino, dalla base ovale, domina un grande spazio con edifici decorati con mosaici di pietra e maschere del dio della pioggia. La Ruta Puuc porta poi a Kabah, Sayil, Xlapak e Labná, siti più piccoli e quasi senza folla.",
+  "curiosita": "Secondo la leggenda la Piramide dell'Indovino fu costruita in una sola notte da un nano nato da un uovo: in realtà fu ampliata in più fasi.",
+  "daSapere": [
+    "Uxmal è patrimonio UNESCO dal 1996 ed è nel tipico stile architettonico Puuc.",
+    "Le maschere ricorrenti sono quelle di Chaac, il dio maya della pioggia.",
+    "Il Quadrilatero delle Monache fu chiamato così dagli spagnoli per le tante piccole stanze.",
+    "L'arco di Labná, sulla Ruta Puuc, è uno dei più famosi della regione."
+  ],
+  "consigli": [
+    "Arrivate all'apertura: ad agosto il caldo è forte e il sole picchia sulle pietre.",
+    "Portate cappello, acqua, crema e scarpe comode: la Ruta Puuc richiede un'auto o un tour.",
+    "Non si può salire sulla Piramide dell'Indovino: guardatela dal basso.",
+    "Se c'è uno spettacolo serale, controllate prima date e orari."
+  ],
+  "orari": "Tutti i giorni, circa dalle 8 alle 17; spettacolo serale da verificare",
+  "biglietti": {
+    "prezzo": "~600 pesos a testa (circa 30 €), cifra indicativa",
+    "note": "Ingressi e spettacolo serale da ricontrollare per agosto 2027."
+  },
+  "posizione": {
+    "lat": 20.3597,
+    "lng": -89.771
+  },
+  "mappa": "Uxmal, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Una piramide che sembra un uovo di pietra e maschere che sembrano uscite da un fumetto: la tua foto con Chaac è garantita. Occhio al sole: qui ombra zero.",
+  "etichette": [
+    "lontano",
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/uxmal-ruta-puuc/1.webp",
+      "autore": "Sybz",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Uxmal_Pyramid_of_the_Magician.jpg"
+    },
+    {
+      "file": "foto/uxmal-ruta-puuc/2.webp",
+      "autore": "Mesoamerican",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Governor%27s_Palace_side_view,_Uxmal.jpg"
+    },
+    {
+      "file": "foto/uxmal-ruta-puuc/3.webp",
+      "autore": "Magister Mathematicae",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Uxmal_-_Luz_y_sonido.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "VC4EGxksNDg",
+      "titolo": "Uxmal e la Ruta Puuc nello Yucatán"
+    },
+    {
+      "id": "VD0lSrInGh8",
+      "titolo": "Labná, Sayil e Kabah sulla Ruta Puuc"
+    }
+  ]
+}

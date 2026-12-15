@@ -1,0 +1,63 @@
+{
+  "slug": "cenote-saamal",
+  "nome": "Cenote Saamal (Hacienda Selva Maya)",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 33,
+  "zona": "Chichén Itzá",
+  "durata": "1 – 2 ore (più il pranzo)",
+  "costo": "~250 pesos a testa (circa 12 €), buffet a parte",
+  "daCancun": "2 h 20",
+  "descrizione": "Un cenote a cielo semiaperto dentro una hacienda di campagna, con scalinata, acqua turchese e luce che entra dall'alto. Dopo il bagno si pranza al ristorante a buffet della hacienda, in un giardino tranquillo: una pausa comoda tra Valladolid e Chichén Itzá.",
+  "curiosita": "Il nome Saamal viene dalla lingua maya e il cenote è dentro una vecchia hacienda: in passato queste grandi fattorie producevano henequén, la fibra con cui si facevano le corde.",
+  "daSapere": [
+    "Le haciendas dello Yucatán nacquero in epoca coloniale e si arricchirono con l'henequén, il cosiddetto \"oro verde\".",
+    "Il cenote Saamal è uno dei tanti dei dintorni di Valladolid, città ricca di cenote.",
+    "I cenote sono formati dal crollo del calcare e si riempiono di acqua dolce, fresca tutto l'anno.",
+    "La hacienda offre un buffet di cucina yucateca: è una buona occasione per assaggiare la cochinita pibil."
+  ],
+  "consigli": [
+    "Ottimo come pausa pranzo e bagno prima o dopo Chichén Itzá.",
+    "Portate costume, asciugamano e ciabatte: l'acqua è fresca ma il sole è forte.",
+    "Arrivate nel tardo mattino per evitare le ore di punta dei gruppi.",
+    "Controllate prezzo e orari del buffet, che cambiano."
+  ],
+  "orari": "Tutti i giorni, circa dalle 9 alle 17; da verificare",
+  "biglietti": {
+    "prezzo": "~250 pesos a testa (circa 12 €), cifra indicativa",
+    "note": "Il pranzo a buffet si paga a parte; prezzi e orari da ricontrollare."
+  },
+  "posizione": {
+    "lat": 20.656,
+    "lng": -88.183
+  },
+  "mappa": "Cenote Saamal Hacienda Selva Maya, Valladolid",
+  "fuso": "America/Merida",
+  "aurora": "Un cenote con buffet: la pausa perfetta. Prima il tuffo, poi il piatto pieno di cose yucateche. Se qualcuno parla di dieta, risponde la cochinita.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cenote-saamal/1.webp",
+      "autore": "Ekehnel (Emil Kehnel)",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mexico_Cenotes.jpg"
+    },
+    {
+      "file": "foto/cenote-saamal/2.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cenote_in_valladolid_mexico_(21362599476).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "1ArqaDo-dFE",
+      "titolo": "Guida al cenote Saamal vicino a Valladolid"
+    },
+    {
+      "id": "02LNyuKHV18",
+      "titolo": "Cenote Saamal nella Hacienda Selva Maya"
+    }
+  ]
+}

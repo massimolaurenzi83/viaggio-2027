@@ -1,0 +1,67 @@
+{
+  "slug": "merida",
+  "nome": "Mérida",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "E",
+  "numero": 38,
+  "zona": "Mérida",
+  "durata": "1 giorno intero (meglio con una notte)",
+  "costo": "Gratis la maggior parte; musei ~ 50–100 pesos",
+  "daCancun": "4 h",
+  "descrizione": "La capitale dello Yucatán è una città coloniale elegante, con palazzi bianchi, piazze ombreggiate e il lungo viale Paseo de Montejo. Si passeggia fra la Plaza Grande e la cattedrale, si assaggia la cucina yucateca nei mercati e la sera la musica dal vivo riempie le piazze.",
+  "curiosita": "Mérida fu fondata nel 1542 dagli spagnoli sopra la città maya di T'Ho, usando le pietre dei suoi templi per costruire la cattedrale e le case.",
+  "daSapere": [
+    "La cattedrale, iniziata nel XVI secolo, è una delle più antiche delle Americhe.",
+    "Paseo de Montejo fu disegnato nell'Ottocento ispirandosi ai viali di Parigi.",
+    "La città è chiamata \"la Ciudad Blanca\", la città bianca, per il colore dei suoi palazzi.",
+    "Nel centro la domenica molte strade sono chiuse al traffico per mercatini, musica e biciclette."
+  ],
+  "consigli": [
+    "Visitate il centro al mattino e riposatevi a mezzogiorno: ad agosto può fare 35 gradi e c'è molta umidità.",
+    "Il mercato Lucas de Gálvez è il più grande: perfetto per assaggi e souvenir.",
+    "La sera, musica e balli in piazza sono gratuiti e animano le strade.",
+    "Portate scarpe comode, cappello e acqua."
+  ],
+  "orari": "Centro sempre visitabile; musei di solito chiusi un giorno a settimana: da verificare",
+  "posizione": {
+    "lat": 20.9674,
+    "lng": -89.5926
+  },
+  "mappa": "Plaza Grande, Mérida, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Una città bianca con tanta musica in piazza: un po' come un festival che non finisce mai, con tacos al posto dei panini. Se vai di domenica, puoi fare un giro in bici nel centro chiuso al traffico.",
+  "etichette": [
+    "lontano"
+  ],
+  "foto": [
+    {
+      "file": "foto/merida/1.webp",
+      "autore": "Yodigo",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Catedral_de_Merida_2.jpg"
+    },
+    {
+      "file": "foto/merida/2.webp",
+      "autore": "Joaquín Martínez Rosado",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Calle_60_Merida_Yucatan_2012.jpg"
+    },
+    {
+      "file": "foto/merida/3.webp",
+      "autore": "Joaquín Martínez Rosado",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Casa_de_Montejo_Merida_enero_2012.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "uC24iaJaAr8",
+      "titolo": "Mérida, la città più sorprendente del Messico?"
+    },
+    {
+      "id": "5DvOv_M3HyQ",
+      "titolo": "Mérida in un giorno"
+    }
+  ]
+}

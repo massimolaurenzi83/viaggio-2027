@@ -1,0 +1,61 @@
+{
+  "slug": "campeche",
+  "nome": "Campeche",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "E",
+  "numero": 42,
+  "zona": "Campeche",
+  "durata": "1 giorno intero (meglio con una notte)",
+  "costo": "Gratis in gran parte; musei e forti ~ 90 pesos (circa 4,50 €)",
+  "daCancun": "6 h",
+  "descrizione": "Una città fortificata sul Golfo, con le mura bianche e le case coloratissime del centro storico. Si passeggia fra bastioni, piazze, chiese e il lungomare, e la sera si assiste a spettacoli di luci e musica.",
+  "curiosita": "Le mura furono costruite nel Seicento per difendere la città dai pirati, che la saccheggiavano spesso.",
+  "daSapere": [
+    "Il centro storico di Campeche è patrimonio UNESCO dal 1999.",
+    "Le mura avevano otto bastioni, collegati da camminamenti e dotati di cannoni.",
+    "I pirati attaccarono più volte la città, tra cui il famoso Laurens de Graaf, detto Lorencillo.",
+    "Dopo le mura le case furono dipinte con colori vivaci, che oggi attirano i fotografi."
+  ],
+  "consigli": [
+    "Il centro si gira a piedi: scarpe comode e cappello per il caldo di agosto.",
+    "Salite sui bastioni verso il tramonto per la luce migliore.",
+    "Provate il pesce e i dolci tipici nei locali del centro.",
+    "Per via della distanza, pensate a una notte in città."
+  ],
+  "orari": "Centro sempre visitabile; musei e forti di solito chiusi un giorno a settimana: da verificare",
+  "posizione": {
+    "lat": 19.845,
+    "lng": -90.535
+  },
+  "mappa": "Centro storico, Campeche",
+  "fuso": "America/Merida",
+  "aurora": "Una città con mura anti-pirati: se hai visto Pirati dei Caraibi, qui il tema è reale. Le case sembrano tavolozze: ottimo per le foto.",
+  "etichette": [
+    "lontano"
+  ],
+  "foto": [
+    {
+      "file": "foto/campeche/1.webp",
+      "autore": "Cayetanom",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Puerta_de_agua_de_Muralla_de_Campeche.JPG"
+    },
+    {
+      "file": "foto/campeche/2.webp",
+      "autore": "Oogstweg",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Lorencillo_in_Campeche.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "WpJXC_Ewxq0",
+      "titolo": "Dentro le mura di Campeche"
+    },
+    {
+      "id": "fe6qQZ1W21o",
+      "titolo": "24 ore a Campeche"
+    }
+  ]
+}

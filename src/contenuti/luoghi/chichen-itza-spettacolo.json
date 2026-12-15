@@ -1,0 +1,71 @@
+{
+  "slug": "chichen-itza-spettacolo",
+  "nome": "Spettacolo serale di luci a Chichén Itzá",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 31,
+  "zona": "Chichén Itzá",
+  "durata": "~ 1 ora (spettacolo di circa 45 minuti)",
+  "costo": "~600 pesos a testa (circa 30 €), da verificare",
+  "daCancun": "2 h 30",
+  "descrizione": "Dopo il tramonto la piramide di Kukulcán diventa uno schermo gigante: luci colorate e proiezioni raccontano la storia e le leggende dei Maya, con musica e voce narrante. Si sta seduti al buio davanti al Castillo, con le stelle sopra la testa.",
+  "curiosita": "Lo spettacolo ufficiale si chiama \"Noches de Kukulcán\" e usa la facciata stessa della piramide come schermo: le proiezioni seguono i gradoni e le scalinate.",
+  "daSapere": [
+    "La piramide di Kukulcán, detta anche El Castillo, fu costruita in più fasi dai Maya e domina il centro della città antica.",
+    "Kukulcán, il \"serpente piumato\", era una divinità importante per i Maya dello Yucatán.",
+    "Chichén Itzá è patrimonio UNESCO dal 1988 e dal 2007 è una delle sette nuove meraviglie del mondo.",
+    "Lo spettacolo serale è un'attrazione moderna pensata per i visitatori, non una cerimonia antica."
+  ],
+  "consigli": [
+    "Controllate in anticipo date e orari: non sempre c'è lo spettacolo e l'ora d'inizio cambia con la stagione.",
+    "Serve una notte nei dintorni (Valladolid o Piste): tornare a Cancún di notte è lungo e stancante.",
+    "Portate un repellente per zanzare e una felpa leggera: la sera ad agosto è umida.",
+    "Se avete visitato le rovine di giorno, spesso l'ingresso serale è un biglietto a parte."
+  ],
+  "orari": "Dopo il tramonto, in genere la sera; date e orari variano: da verificare",
+  "biglietti": {
+    "prezzo": "~600 pesos a testa (circa 30 €), cifra indicativa",
+    "note": "Prezzo e giorni di programmazione da ricontrollare per agosto 2027."
+  },
+  "posizione": {
+    "lat": 20.683,
+    "lng": -88.5686
+  },
+  "mappa": "Chichén Itzá ingresso, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Una piramide che fa da schermo gigante: è il cinema più grande che tu abbia mai visto, e senza popcorn. Per i tuoi video della sera occhio alla batteria: il buio di Chichén fa il resto.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/chichen-itza-spettacolo/1.webp",
+      "autore": "Daniel Schwen",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg"
+    },
+    {
+      "file": "foto/chichen-itza-spettacolo/2.webp",
+      "autore": "ATSZ56",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:ChichenItzaEquinox.jpg"
+    },
+    {
+      "file": "foto/chichen-itza-spettacolo/3.webp",
+      "autore": "Lfyenrcnhan at English Wikipedia",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Chichen_Norte.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "IZfdhpt3aDo",
+      "titolo": "Il Castillo di notte: timelapse dello spettacolo"
+    },
+    {
+      "id": "yFt0d1p51hk",
+      "titolo": "Le luci sulla piramide di Chichén Itzá"
+    }
+  ]
+}

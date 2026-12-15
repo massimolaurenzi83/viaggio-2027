@@ -1,0 +1,67 @@
+{
+  "slug": "celestun",
+  "nome": "Celestún",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "E",
+  "numero": 41,
+  "zona": "Celestún",
+  "durata": "Giornata intera (giro in barca ~ 2 ore)",
+  "costo": "~1.800 pesos a barca (circa 90 €), cifra indicativa",
+  "daCancun": "5 h",
+  "descrizione": "Un paese sul Golfo del Messico, a un passo da una riserva della biosfera. Con la barca si naviga fra mangrovie, lagune e uccelli per vedere i fenicotteri rosa, poi si pranza a base di pesce davanti al mare.",
+  "curiosita": "I fenicotteri sono rosa grazie al cibo: mangiano crostacei piccolissimi ricchi di carotenoidi, gli stessi pigmenti delle carote.",
+  "daSapere": [
+    "La riserva protegge lagune, mangrovie e molte specie di uccelli.",
+    "I fenicotteri sono visibili soprattutto nei mesi più freschi; in estate possono essere meno numerosi.",
+    "Durante il giro si passa anche per una sorgente di acqua dolce nella mangrovia, detta ojo de agua.",
+    "Il paese vive di pesca e di turismo naturalistico."
+  ],
+  "consigli": [
+    "Ad agosto i fenicotteri non sono garantiti: chiedete al barcaiolo e non contateci.",
+    "Partite presto da Mérida: il tragitto è lungo e il sole sull'acqua è forte.",
+    "Portate cappello, crema, repellente e telefono in una busta impermeabile.",
+    "Contrattate il prezzo della barca prima di salire, di solito per il gruppo."
+  ],
+  "orari": "Giri in barca di giorno; orari da verificare",
+  "posizione": {
+    "lat": 20.859,
+    "lng": -90.4009
+  },
+  "mappa": "Celestún, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Una parata di fenicotteri in mezzo alla laguna, con il rosa che sembra uscito da un filtro. Se la fortuna aiuta, lo spettacolo migliore è uno stormo che prende il volo.",
+  "etichette": [
+    "lontano"
+  ],
+  "foto": [
+    {
+      "file": "foto/celestun/1.webp",
+      "autore": "Bernard DUPONT",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:American_Flamingoes_(Phoenicopterus_ruber)_-_Celestun_Biosphere_Reserve.jpg"
+    },
+    {
+      "file": "foto/celestun/2.webp",
+      "autore": "ros k @ getfunky_paris",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Celestun,_Yucatan,_Mexique_2011.jpg"
+    },
+    {
+      "file": "foto/celestun/3.webp",
+      "autore": "Elelicht",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Celestun_Flamingo_2.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "ZITEntJiPhw",
+      "titolo": "Celestún e i suoi fenicotteri rosa"
+    },
+    {
+      "id": "SSLvZaHAeZQ",
+      "titolo": "I fenicotteri della riserva di Celestún"
+    }
+  ]
+}

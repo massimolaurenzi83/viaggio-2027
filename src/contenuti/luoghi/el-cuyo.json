@@ -1,0 +1,64 @@
+{
+  "slug": "el-cuyo",
+  "nome": "El Cuyo",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "D",
+  "numero": 37,
+  "zona": "Costa nord",
+  "durata": "Mezza giornata o più",
+  "costo": "Gratis; pranzo ~ 150 pesos (circa 8 €)",
+  "daCancun": "3 h",
+  "descrizione": "Un villaggio di pescatori sul Golfo del Messico, con una lunga spiaggia quasi deserta e acqua calma e bassa. Poche strade di sabbia, qualche ristorantino di pesce e un'atmosfera lenta, lontana dai grandi flussi turistici.",
+  "curiosita": "El Cuyo è noto tra gli appassionati di kitesurf per il vento regolare e l'acqua bassa del Golfo.",
+  "daSapere": [
+    "Il villaggio vive da sempre di pesca e in particolare di aragosta e polpo.",
+    "Si trova nella zona costiera dello Yucatán nord, fuori dalle rotte più battute.",
+    "L'acqua è bassa e molto calma: diversa dal Caribe, con meno onde e meno corallo.",
+    "Nei dintorni ci sono riserve naturali con uccelli e mangrovie."
+  ],
+  "consigli": [
+    "Ad agosto fa molto caldo e c'è umidità: portate repellente, soprattutto al tramonto.",
+    "Mangiate pesce fresco nei locali del lungomare: i prezzi sono bassi.",
+    "Portate contanti: non tutti i locali accettano carte.",
+    "La strada è lunga: pianificate di tornare prima del buio oppure fermatevi a dormire."
+  ],
+  "posizione": {
+    "lat": 21.5181,
+    "lng": -87.6797
+  },
+  "mappa": "El Cuyo, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Qui il Wi-Fi è un'opinione e il mare è una tavola di acqua bassa: una pausa dai social, ma per le foto di tramonto il segnale arriva sempre.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/el-cuyo/1.webp",
+      "autore": "Pavel Kirillov",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:El_Cuyo_Yucatan_-_Playa,_Marzo_2022.jpg"
+    },
+    {
+      "file": "foto/el-cuyo/2.webp",
+      "autore": "Pavel Kirillov",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:El_Cuyo,_Yucatan,_Mexico_Dec_2021_-_La_Playa.jpg"
+    },
+    {
+      "file": "foto/el-cuyo/3.webp",
+      "autore": "Pavel Kirillov",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:El_Cuyo,_Yucatan,_Mexico_Dec_2021_-_Boats.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "pbWbwdiE3uo",
+      "titolo": "El Cuyo, la città balneare dello Yucatán"
+    },
+    {
+      "id": "2G4dxoLRQe4",
+      "titolo": "El Cuyo, Río Lagartos e Las Coloradas"
+    }
+  ]
+}
