@@ -74,7 +74,7 @@ describe('Pronti a partire', () => {
 
   it('se il salvataggio fallisce la spunta torna com\'era e compare un messaggio', async () => {
     const api = apri()
-    api.segnaPronto.mockRejectedValueOnce(new Error('rete'))
+    vi.mocked(api.segnaPronto).mockRejectedValueOnce(new Error('rete'))
     fireEvent.click(await screen.findByRole('checkbox', { name: /ESTA approvata/ }))
     expect(await screen.findByText(/Non riesco a salvare/)).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: /ESTA approvata/ })).not.toBeChecked()

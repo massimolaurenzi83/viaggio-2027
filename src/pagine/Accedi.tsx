@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { LogIn } from 'lucide-react'
+import { Fingerprint, LogIn } from 'lucide-react'
+import { ErroreImprontaAnnullata, ErroreImprontaSconosciuta, improntaDisponibile } from '../lib/impronta'
 import { useSessione } from '../lib/SessioneContext'
 import { CODICE_DIGITATO, MESSAGGI, tipoProblema, type Problema } from '../lib/messaggi'
 import TitoloGradiente from '../componenti/TitoloGradiente'
@@ -11,11 +12,32 @@ import Messaggio from '../componenti/Messaggio'
 
 /** Inserimento del codice personale (o del link) quando il dispositivo non è ancora collegato. */
 export default function Accedi() {
-  const { accedi } = useSessione()
+  const { accedi, accediImpronta } = useSessione()
   const navigate = useNavigate()
   const [testo, setTesto] = useState('')
   const [problema, setProblema] = useState<Problema | null>(null)
   const [invio, setInvio] = useState(false)
+  const [conImpronta, setConImpronta] = useState(false)
+  const [sconosciuta, setSconosciuta] = useState(false)
+
+  useEffect(() => {
+    let vivo = true
+    improntaDisponibile().then((si) => { if (vivo) setConImpronta(si) })
+    return () => { vivo = false }
+  }, [])
+
+  async function entraConImpronta() {
+    setInvio(true); setProblema(null); setSconosciuta(false)
+    try {
+      await accediImpronta()
+      navigate('/', { replace: true })
+    } catch (err) {
+      if (err instanceof ErroreImprontaSconosciuta) setSconosciuta(true)
+      else if (!(err instanceof ErroreImprontaAnnullata)) setProblema(tipoProblema(err))
+    } finally {
+      setInvio(false)
+    }
+  }
 
   async function entra(e?: FormEvent) {
     e?.preventDefault()
@@ -34,7 +56,12 @@ export default function Accedi() {
   return (
     <Pagina>
       <TitoloGradiente className="text-6xl">NYC × Mexico</TitoloGradiente>
-      <form onSubmit={entra} className="mt-10 flex flex-col gap-4">
+      {conImpronta && (
+        <Pulsante type="button" onClick={() => void entraConImpronta()} disabled={invio} className="mt-10 w-full">
+          <Fingerprint size={20} aria-hidden /> Entra con l'impronta
+        </Pulsante>
+      )}
+      <form onSubmit={entra} className={`${conImpronta ? 'mt-8' : 'mt-10'} flex flex-col gap-4`}>
         <label htmlFor="codice" className="text-sm text-white/70">Inserisci il tuo codice o incolla il link</label>
         <input
           id="codice"
@@ -48,6 +75,8 @@ export default function Accedi() {
         />
         <Pulsante type="submit" disabled={invio || !testo.trim()}><LogIn size={18} aria-hidden /> Entra</Pulsante>
       </form>
+      <p className="mt-6 text-sm text-white/60">Hai cancellato i dati del browser? Niente paura, i tuoi voti sono salvi: entra con l'impronta o incolla il link che hai ricevuto su WhatsApp.</p>
+      {sconosciuta && <Messaggio testo="Questa impronta non è attiva per questo viaggio: entra con il tuo link, poi riattivala dalla Home." />}
       {problema === 'server' && <AvvisoServer onRiprova={() => entra()} />}
       {(problema === 'codice' || problema === 'tentativi') && <Messaggio testo={problema === 'codice' ? CODICE_DIGITATO : MESSAGGI[problema]} />}
     </Pagina>

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { motion } from 'framer-motion'
 import { ArrowRight, Bell, BookOpen, Check, Clapperboard, Headphones, Languages, Luggage, MapPin } from 'lucide-react'
 import { useSessione } from '../lib/SessioneContext'
+import AttivaImpronta from '../componenti/AttivaImpronta'
 import { useApiVoti } from '../lib/ApiVotiContext'
 import { chiediPermesso, disiscrivi, iscrivi, pushSupportato } from '../push/push'
 import TitoloGradiente from '../componenti/TitoloGradiente'
@@ -135,6 +136,8 @@ export default function ChiSei() {
           </span>
         </li>
       </ul>
+
+      <AttivaImpronta profilo />
 
       {errore && <p role="alert" className="mt-6 rounded-2xl bg-fucsia/15 p-4 text-sm text-fucsia">Non riesco a salvare: controlla la connessione e riprova.</p>}
 

@@ -80,5 +80,7 @@ describe('SessioneProvider', () => {
     await new Promise((r) => setTimeout(r, 20))
     expect(screen.getByTestId('stato')).toHaveTextContent('pronto')
     expect(screen.getByTestId('nome')).toHaveTextContent('Biagio')
+    // Il codice resta sul telefono: in "Chi sei" si può copiare e salvare.
+    expect(localStorage.getItem('viaggio-2027:codice')).toBe('K7M2QX9P')
   })
 })

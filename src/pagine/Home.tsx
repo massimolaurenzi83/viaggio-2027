@@ -7,6 +7,7 @@ import type { Paese } from '../contenuti/tipi'
 import { urlFoto } from '../lib/luogo'
 import { useVoti } from '../lib/useVoti'
 import CuriositaDelGiorno from '../componenti/CuriositaDelGiorno'
+import AttivaImpronta from '../componenti/AttivaImpronta'
 import ConsiglioSettimana from '../componenti/ConsiglioSettimana'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 
@@ -91,6 +92,7 @@ export default function Home({ nome, isAdmin = false }: { nome: string; isAdmin?
         </div>
       </motion.section>
 
+      <AttivaImpronta />
       <ConsiglioSettimana />
 
       <CuriositaDelGiorno />

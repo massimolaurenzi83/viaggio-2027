@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Check, ExternalLink, Plus, X } from 'lucide-react'
 import { useApiVoti } from '../lib/ApiVotiContext'
@@ -34,16 +34,19 @@ function Anello({ nome, avatar, colore, percento }: { nome: string; avatar: stri
 }
 
 /** Una voce con la sua casella. */
-function Riga({ voce, fatta, nota, onCambia }: { voce: VocePronti; fatta: boolean; nota?: string; onCambia: (fatta: boolean) => void }) {
+function Riga({ voce, fatta, nota, azione, onCambia }: { voce: VocePronti; fatta: boolean; nota?: string; azione?: ReactNode; onCambia: (fatta: boolean) => void }) {
   return (
     <li className="rounded-2xl bg-superficie p-4 ring-1 ring-white/10">
-      <label className="flex cursor-pointer items-start gap-3">
+      <div className="flex items-start gap-2">
+      <label className="flex flex-1 cursor-pointer items-start gap-3">
         <input type="checkbox" checked={fatta} onChange={(e) => onCambia(e.target.checked)} className="peer sr-only" />
         <span aria-hidden className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg ring-2 peer-focus-visible:ring-turchese ${fatta ? 'bg-turchese text-notte ring-turchese' : 'ring-white/30'}`}>
           {fatta && <Check size={16} strokeWidth={3} />}
         </span>
         <span className={`font-semibold ${fatta ? 'text-white/60 line-through' : ''}`}>{voce.titolo}</span>
       </label>
+      {azione}
+      </div>
       {nota && <p className="ml-9 mt-1 text-xs text-turchese">{nota}</p>}
       {voce.spiega && <p className="ml-9 mt-2 text-sm text-white/70">{voce.spiega}</p>}
       {voce.link && (
@@ -156,16 +159,14 @@ export default function Pronti({ partecipante }: { partecipante: Partecipante })
         <ul className="mt-3 flex flex-col gap-2">
           {VALIGIA.map((v) => <Riga key={v.id} voce={v} fatta={fatta(v.id)} onCambia={(si) => void segna(v.id, si)} />)}
           {stato.mie.map((m) => (
-            <li key={m.id} className="flex items-center gap-2">
-              <div className="flex-1">
-                <Riga voce={{ id: String(m.id), titolo: m.testo }} fatta={m.fatta}
-                  onCambia={(si) => void prova((s) => ({ ...s, mie: s.mie.map((x) => x.id === m.id ? { ...x, fatta: si } : x) }), () => api.segnaMia(m.id, si))} />
-              </div>
-              <button type="button" aria-label={`Togli ${m.testo}`} className="rounded-full p-2 text-white/60 ring-1 ring-white/10"
-                onClick={() => void prova((s) => ({ ...s, mie: s.mie.filter((x) => x.id !== m.id) }), () => api.togliMia(m.id))}>
-                <X size={16} aria-hidden />
-              </button>
-            </li>
+            <Riga key={m.id} voce={{ id: String(m.id), titolo: m.testo }} fatta={m.fatta}
+              onCambia={(si) => void prova((s) => ({ ...s, mie: s.mie.map((x) => x.id === m.id ? { ...x, fatta: si } : x) }), () => api.segnaMia(m.id, si))}
+              azione={
+                <button type="button" aria-label={`Togli ${m.testo}`} className="rounded-full p-1 text-white/60 ring-1 ring-white/10"
+                  onClick={() => void prova((s) => ({ ...s, mie: s.mie.filter((x) => x.id !== m.id) }), () => api.togliMia(m.id))}>
+                  <X size={16} aria-hidden />
+                </button>
+              } />
           ))}
         </ul>
         <form onSubmit={(e) => void aggiungi(e)} className="mt-3 flex gap-2">

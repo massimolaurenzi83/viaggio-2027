@@ -7,7 +7,7 @@ import { apiFinta } from '../test/apiFinta'
 
 const aggiorna = vi.fn()
 const partecipante = { id: 'a', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: null, preferenze: {}, trailerVisto: true }
-vi.mock('../lib/SessioneContext', () => ({ useSessione: () => ({ partecipante, aggiorna }) }))
+vi.mock('../lib/SessioneContext', () => ({ useSessione: () => ({ partecipante, aggiorna }), useSessioneOpzionale: () => null }))
 
 function apri(api = apiFinta()) {
   const router = createMemoryRouter(
