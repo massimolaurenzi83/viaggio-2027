@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Undo2 } from 'lucide-react'
+import { Undo2 } from 'lucide-react'
 import { useApiItinerario } from '../lib/ApiItinerarioContext'
 import { useItinerario } from '../lib/useItinerario'
 import { useVoti } from '../lib/useVoti'
@@ -9,6 +9,7 @@ import { ErroreNonAnnullabile, tempoFa } from '../lib/itinerario'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import Avatar from '../componenti/Avatar'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 /** Registro delle modifiche all'itinerario: chi, cosa, quando, e "Annulla". */
 export default function Attivita() {
@@ -32,7 +33,7 @@ export default function Attivita() {
 
   return (
     <Pagina>
-      <Link to="/itinerario/ny" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Itinerario</Link>
+      <TastoIndietro to="/itinerario/ny">Itinerario</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Modifiche</TitoloGradiente>
       <p className="mt-2 text-white/70">Chi ha cambiato cosa. Ogni modifica si può annullare.</p>
       {errore && <p role="alert" className="mt-4 text-sm text-fucsia">Non riesco ad aggiornare il registro: controlla la connessione.</p>}

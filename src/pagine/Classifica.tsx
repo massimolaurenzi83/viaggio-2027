@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Crown, Flame, Lock, Star, Vote } from 'lucide-react'
+import { Crown, Flame, Lock, Star, Vote } from 'lucide-react'
 import { luogoPerSlug } from '../contenuti/catalogo'
 import type { Paese } from '../contenuti/tipi'
 import { useApiVoti } from '../lib/ApiVotiContext'
@@ -11,6 +11,7 @@ import { urlFoto } from '../lib/luogo'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
 import Avatar from '../componenti/Avatar'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const NOMI: Record<Paese, string> = { ny: 'New York', mx: 'Messico' }
 const MEDAGLIE = ['from-arancio to-fucsia', 'from-white/80 to-white/40', 'from-arancio/70 to-arancio/30']
@@ -112,7 +113,7 @@ export default function Classifica() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Classifica</TitoloGradiente>
       <nav className="mt-5 inline-flex rounded-full bg-superficie p-1 ring-1 ring-white/10" aria-label="Paese">
         {(['ny', 'mx'] as const).map((p) => (

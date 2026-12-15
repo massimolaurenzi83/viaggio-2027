@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Copy, FileText, Plus, Trash2, X, Share } from 'lucide-react'
+import { Copy, FileText, Plus, Trash2, X, Share } from 'lucide-react'
 import { useApiPrenotazioni, usePrenotazioni } from '../lib/ApiPrenotazioniContext'
 import { scaricaAllegato, type Prenotazione } from '../lib/prenotazioni'
 import { riepilogo } from '../prenotazioni/passi'
 import { ICONE } from './NuovaPrenotazione'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const SETTIMANA = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato']
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
@@ -114,7 +115,7 @@ export default function Prenotazioni() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Prenotazioni</TitoloGradiente>
       <p className="mt-2 text-white/70">Voli, hotel, auto, escursioni e biglietti di tutti. Si annullano dal registro delle modifiche.</p>
       <Link to="/prenotazioni/nuova" className="mt-6 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fucsia to-arancio py-4 font-titolo text-xl uppercase text-notte">

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Trophy } from 'lucide-react'
+import { Trophy } from 'lucide-react'
 import { luoghiDi, luogoPerSlug } from '../contenuti/catalogo'
 import type { Paese } from '../contenuti/tipi'
 import { useGiochi } from '../lib/ApiGiochiContext'
@@ -10,6 +10,7 @@ import { traguardi } from '../giochi/regole'
 import Timbro from '../giochi/Timbro'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const NOMI: Record<Paese, string> = { ny: 'New York', mx: 'Messico' }
 
@@ -36,7 +37,7 @@ export default function Passaporto() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Passaporto</TitoloGradiente>
 
       <div role="radiogroup" aria-label="Di chi" className="mt-4 flex gap-2 overflow-x-auto pb-1">

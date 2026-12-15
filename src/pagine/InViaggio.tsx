@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Clock, Map as MappaIcona, Navigation, Sparkles, Stamp } from 'lucide-react'
+import { Clock, Map as MappaIcona, Navigation, Sparkles, Stamp } from 'lucide-react'
 import { luogoPerSlug } from '../contenuti/catalogo'
 import type { Luogo } from '../contenuti/tipi'
 import { useItinerario } from '../lib/useItinerario'
@@ -11,6 +11,7 @@ import { FUSO_PAESE, giornoDiViaggio, prossimaTappa, tappeNelTempo, type Prossim
 import { caricaMeteo, descriviMeteo, meteoAllOra, type Meteo } from '../viaggio/meteo'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const NOME_PAESE = { ny: 'New York', mx: 'Messico' }
 const MOMENTO = { mattina: 'Mattina', pomeriggio: 'Pomeriggio', sera: 'Sera' }
@@ -80,7 +81,7 @@ export default function InViaggio({ ora: oraFissa }: { ora?: Date }) {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">In viaggio</TitoloGradiente>
       {!pronto || !impostazioni || !dove ? (
         <div className="mt-8 h-40 animate-pulse rounded-3xl bg-white/5" aria-busy="true" />

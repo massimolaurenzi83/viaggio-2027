@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Lock, ShieldCheck, Vote } from 'lucide-react'
+import { Lock, ShieldCheck, Vote } from 'lucide-react'
 import { luogoPerSlug } from '../contenuti/catalogo'
 import type { Paese } from '../contenuti/tipi'
 import { useSessione } from '../lib/SessioneContext'
@@ -10,6 +10,7 @@ import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
 import Avatar from '../componenti/Avatar'
 import SpazioAlbum from '../album/SpazioAlbum'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 type LuogoAdmin = { slug: string; paese: Paese; categoria: string; attivo: boolean }
 
@@ -70,7 +71,7 @@ export default function Admin() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Admin</TitoloGradiente>
       {errore && <p role="alert" className="mt-4 text-sm text-fucsia">Operazione non riuscita: controlla la connessione e riprova.</p>}
 

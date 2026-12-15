@@ -1,10 +1,11 @@
 import { Link } from 'react-router'
-import { ArrowLeft, Crown, Grid3x3 } from 'lucide-react'
+import { Crown, Grid3x3 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useGiochi } from '../lib/ApiGiochiContext'
 import { useSessione } from '../lib/SessioneContext'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const VOCI = [
   ['timbri', 'timbri'], ['quiz', 'quiz'], ['sfide', 'sfide'], ['parole', 'parole'], ['bingo', 'bingo'],
@@ -19,7 +20,7 @@ export default function Punti() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Punti</TitoloGradiente>
       <p className="mt-2 text-sm text-white/60">Timbro 10 · risposta giusta 5 · foto della sfida 15 (+2 per cuore) · parola usata 10 · linea di bingo 50</p>
       {errore && <p role="alert" className="mt-4 text-sm text-fucsia">Classifica non disponibile: controlla la rete.</p>}

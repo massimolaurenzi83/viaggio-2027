@@ -1,15 +1,15 @@
 import { Link } from 'react-router'
-import { ArrowLeft } from 'lucide-react'
 import { LUOGHI } from '../contenuti/catalogo'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 /** Autori e licenze di tutte le foto (Wikimedia Commons). */
 export default function Crediti() {
   const conFoto = LUOGHI.filter((l) => l.foto.length > 0)
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-5xl">Crediti foto</TitoloGradiente>
       <p className="mt-4 text-sm text-white/70">
         Tutte le foto vengono da Wikimedia Commons, con licenze libere. Grazie agli autori.

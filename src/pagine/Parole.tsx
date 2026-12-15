@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowLeft, CheckCircle2, Languages, MessageCircle } from 'lucide-react'
+import { CheckCircle2, Languages, MessageCircle } from 'lucide-react'
 import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
 import { useItinerario } from '../lib/useItinerario'
 import { useSessione } from '../lib/SessioneContext'
@@ -11,6 +11,7 @@ import { Ascolta } from '../componenti/Voce'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import { avvisaRete } from '../lib/avvisoRete'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const PREDEFINITE = { dataInizio: '2027-08-15', ordine: 'ny-mx' as const }
 
@@ -29,7 +30,7 @@ export default function Parole() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Parola del giorno</TitoloGradiente>
 
       <motion.section aria-label="Parola di oggi" initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}

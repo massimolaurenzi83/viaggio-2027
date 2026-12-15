@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertTriangle, ArrowLeft, BedDouble, History, Lock, Plane, Sparkles, Wand2 } from 'lucide-react'
+import { AlertTriangle, BedDouble, History, Lock, Plane, Sparkles, Wand2 } from 'lucide-react'
 import { luoghiDi, luogoPerSlug } from '../contenuti/catalogo'
 import type { Luogo, Paese } from '../contenuti/tipi'
 import { useApiVoti } from '../lib/ApiVotiContext'
@@ -19,6 +19,7 @@ import TitoloGradiente from '../componenti/TitoloGradiente'
 import CopertinaGiorno from '../componenti/CopertinaGiorno'
 import AvvisoAttivita from '../componenti/AvvisoAttivita'
 import ScaricaAudioguide from '../audio/ScaricaAudioguide'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const NOMI: Record<Paese, string> = { ny: 'New York', mx: 'Messico' }
 const RITMI: { valore: Ritmo; testo: string; spiega: string }[] = [
@@ -123,7 +124,7 @@ export default function Itinerario() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Itinerario</TitoloGradiente>
       <div className="mt-5 flex items-center justify-between">
         <nav className="inline-flex rounded-full bg-superficie p-1 ring-1 ring-white/10" aria-label="Paese">

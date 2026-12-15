@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import TastoIndietro from '../componenti/TastoIndietro'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, Flame, Lock, Sparkles, Star, X } from 'lucide-react'
+import { Flame, Lock, Sparkles, Star, X } from 'lucide-react'
 import { LUOGHI } from '../contenuti/catalogo'
 import type { Paese } from '../contenuti/tipi'
 import { useApiVoti } from '../lib/ApiVotiContext'
@@ -42,7 +43,7 @@ export default function MieiVoti() {
 
   return (
     <Pagina>
-      <Link to={`/vota/${paese}`} className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Torna al voto</Link>
+      <TastoIndietro to={`/vota/${paese}`}>Torna al voto</TastoIndietro>
       <TitoloGradiente className="mt-4 text-5xl">I miei voti</TitoloGradiente>
       <nav className="mt-5 inline-flex rounded-full bg-superficie p-1 ring-1 ring-white/10" aria-label="Paese">
         {(['ny', 'mx'] as const).map((p) => (

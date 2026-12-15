@@ -72,7 +72,7 @@ export default function Scheda() {
         <Link
           to={`/luoghi/${luogo.paese}`}
           aria-label="Torna ai luoghi"
-          className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] grid size-11 place-items-center rounded-full bg-notte/60 backdrop-blur"
+          className="fixed left-4 top-[calc(env(safe-area-inset-top)+0.5rem)] z-40 grid size-11 place-items-center rounded-full bg-notte/70 text-white shadow-lg ring-1 ring-white/20 backdrop-blur-md"
         >
           <ArrowLeft aria-hidden />
         </Link>

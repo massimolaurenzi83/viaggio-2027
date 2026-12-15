@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft } from 'lucide-react'
 import caselleBingo from '../contenuti/bingo.json'
 import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
 import { useSessione } from '../lib/SessioneContext'
@@ -9,6 +8,7 @@ import { linee, mescolaCartella, PUNTI } from '../giochi/regole'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import { avvisaRete } from '../lib/avvisoRete'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 /** Bingo di viaggio: una cartella a testa per tutto il viaggio; vince chi chiude per primo una linea. */
 export default function Bingo() {
@@ -45,7 +45,7 @@ export default function Bingo() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Bingo</TitoloGradiente>
       <p className="mt-2 text-sm text-white/60">Quando vedi una di queste cose, toccala. Ogni linea (riga, colonna o diagonale) vale {PUNTI.linea} punti: vince chi la chiude per primo.</p>
       {cartella && (

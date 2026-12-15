@@ -1,11 +1,11 @@
 import { Link, useParams } from 'react-router'
-import { ArrowLeft } from 'lucide-react'
 import { luoghiDi } from '../contenuti/catalogo'
 import { TITOLI_SEZIONE } from '../contenuti/elenco'
 import type { Luogo, Paese, Sezione } from '../contenuti/tipi'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
 import CartaLuogo from '../componenti/CartaLuogo'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const NOMI: Record<Paese, string> = { ny: 'New York', mx: 'Messico' }
 
@@ -23,7 +23,7 @@ export default function Catalogo() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">{NOMI[paese]}</TitoloGradiente>
       <nav className="mt-5 inline-flex rounded-full bg-superficie p-1 ring-1 ring-white/10" aria-label="Paese">
         {(['ny', 'mx'] as const).map((p) => (

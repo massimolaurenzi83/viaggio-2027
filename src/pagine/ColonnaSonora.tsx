@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ExternalLink, Music, Plus, X } from 'lucide-react'
+import { ExternalLink, Music, Plus, X } from 'lucide-react'
 import type { Paese } from '../contenuti/tipi'
 import { luogoPerSlug } from '../contenuti/catalogo'
 import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
@@ -11,6 +11,7 @@ import { giochiPer, linkSpotify } from '../giochi/contenuti'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import { avvisaRete } from '../lib/avvisoRete'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 const NOMI: Record<Paese, string> = { ny: 'New York', mx: 'Messico' }
 
@@ -63,7 +64,7 @@ export default function ColonnaSonora() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Colonna sonora</TitoloGradiente>
       <div className="mt-3 flex gap-2">
         {(['ny', 'mx'] as Paese[]).map((p) => (

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ChevronLeft, ChevronRight, Download, Heart, ImagePlus, Trash2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, Heart, ImagePlus, Trash2, X } from 'lucide-react'
 import { luogoPerSlug } from '../contenuti/catalogo'
 import type { Paese } from '../contenuti/tipi'
 import { useAlbum, useApiAlbum } from '../lib/ApiAlbumContext'
@@ -15,6 +15,7 @@ import { creaZip } from '../album/zip'
 import Pagina from '../componenti/Pagina'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import { avvisaRete } from '../lib/avvisoRete'
+import TastoIndietro from '../componenti/TastoIndietro'
 
 type Voce = {
   chiave: string; id: string; autore: string; percorso: string; sfida: boolean
@@ -136,7 +137,7 @@ export default function Album() {
 
   return (
     <Pagina>
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Home</Link>
+      <TastoIndietro to="/">Home</TastoIndietro>
       <TitoloGradiente className="mt-4 text-6xl">Album</TitoloGradiente>
 
       <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fucsia to-arancio py-3 font-extrabold text-notte">

@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import TastoIndietro from '../componenti/TastoIndietro'
 import { Link, useParams } from 'react-router'
 import { AnimatePresence, motion, Reorder } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, Clock, GripVertical, Lock, MoveRight, Navigation, Plus, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Clock, GripVertical, Lock, MoveRight, Navigation, Plus, Trash2, X } from 'lucide-react'
 import { luoghiDi, luogoPerSlug } from '../contenuti/catalogo'
 import type { Luogo, Paese } from '../contenuti/tipi'
 import { useApiItinerario } from '../lib/ApiItinerarioContext'
@@ -120,7 +121,7 @@ export default function Giorno() {
 
   return (
     <Pagina>
-      <Link to={`/itinerario/${paese}`} className="inline-flex items-center gap-1 text-sm text-white/60"><ArrowLeft size={16} aria-hidden /> Itinerario</Link>
+      <TastoIndietro to={`/itinerario/${paese}`}>Itinerario</TastoIndietro>
       <header className="mt-4 flex items-end justify-between">
         <div>
           <p className="font-titolo text-sm uppercase tracking-[0.3em] text-arancio">{data ? etichettaData(data) : ' '}</p>
