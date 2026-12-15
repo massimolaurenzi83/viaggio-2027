@@ -6,6 +6,7 @@ import { SessioneProvider } from './lib/SessioneContext'
 import ErroreRadice from './componenti/ErroreRadice'
 import { AudioProvider } from './audio/AudioContext'
 import { MiniLettore } from './audio/Lettore'
+import { attivaAggiornamenti } from './lib/aggiornamenti'
 import './stile.css'
 
 async function avvia() {
@@ -32,3 +33,4 @@ async function avvia() {
   )
 }
 void avvia()
+attivaAggiornamenti({ sw: navigator.serviceWorker, doc: document, ricarica: () => location.reload(), adesso: () => performance.now() })
