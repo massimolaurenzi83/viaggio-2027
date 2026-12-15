@@ -20,6 +20,12 @@ describe('oggi in viaggio', () => {
     expect(giornoDiViaggio(new Date('2027-09-10T12:00:00Z'), IMP)).toBe('dopo')
   })
 
+  it('ordine Messico → New York: l\'ultima sera in Messico resta Messico anche se a New York è già il giorno dopo', () => {
+    const imp = { dataInizio: '2027-08-15', ordine: 'mx-ny' as const }
+    expect(giornoDiViaggio(new Date('2027-08-25T04:30:00Z'), imp)).toEqual({ paese: 'mx', giorno: 10 }) // 23:30 a Cancún
+    expect(giornoDiViaggio(new Date('2027-08-25T14:00:00Z'), imp)).toEqual({ paese: 'ny', giorno: 1 })
+  })
+
   it('prossima tappa: la prima non ancora passata di oggi, poi di domani', () => {
     const voci = [v('a', 'ny', 2, 'mattina'), v('b', 'ny', 2, 'sera'), v('c', 'ny', 2, 'pomeriggio'), v('d', 'ny', 3, 'mattina')]
     // 16 agosto, 12:00 a New York: la mattina vale fino all'inizio del pomeriggio, quindi è ancora "a".

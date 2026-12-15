@@ -10,6 +10,9 @@ import { apiGiochiFinta } from '../test/apiGiochiFinta'
 import { apiAlbumFinta } from '../test/apiAlbumFinta'
 import IlNostroViaggio from './IlNostroViaggio'
 
+const video = vi.hoisted(() => ({ formato: null as string | null, registra: vi.fn() }))
+vi.mock('../riepilogo/video', () => ({ formatoVideo: () => video.formato, registraVideo: video.registra }))
+
 vi.mock('../contenuti/catalogo', async () => {
   const { TUTTI } = await import('../test/luoghiFinti')
   return { LUOGHI: TUTTI, luogoPerSlug: (s: string) => TUTTI.find((l) => l.slug === s) }
@@ -46,5 +49,41 @@ describe('Il nostro viaggio', () => {
     await userEvent.click(await screen.findByRole('button', { name: /Salva il video/ }))
     expect(await screen.findByRole('status')).toHaveTextContent(/video non disponibile su questo telefono/)
     expect(screen.getByRole('heading', { name: 'Il nostro viaggio' })).toBeInTheDocument()
+  })
+
+  it('a video pronto chiede un tocco per condividerlo (Safari vuole il tocco subito prima)', async () => {
+    video.formato = 'video/mp4'
+    video.registra.mockResolvedValueOnce(new Blob(['v'], { type: 'video/mp4' }))
+    const share = vi.fn(async () => {})
+    Object.assign(navigator, { canShare: () => true, share })
+    apri()
+    await userEvent.click(await screen.findByRole('button', { name: /Salva il video/ }))
+    expect(share).not.toHaveBeenCalled()
+    await userEvent.click(await screen.findByRole('button', { name: /Condividi o salva il video/ }))
+    expect(share).toHaveBeenCalledWith({ files: [expect.any(File)] })
+    video.formato = null
+  })
+
+  it('durante la registrazione si può annullare', async () => {
+    video.formato = 'video/mp4'
+    let segnale: AbortSignal | undefined
+    video.registra.mockImplementationOnce((_l: unknown, _i: unknown, _a: unknown, s: AbortSignal) => { segnale = s; return new Promise(() => {}) })
+    apri()
+    await userEvent.click(await screen.findByRole('button', { name: /Salva il video/ }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Annulla il video' }))
+    expect(segnale?.aborted).toBe(true)
+    video.formato = null
+  })
+
+  it('le foto si caricano già pronte per il video (crossorigin)', async () => {
+    apri()
+    await screen.findByRole('heading', { name: 'Il nostro viaggio' })
+    let img: HTMLImageElement | null = null
+    for (let i = 0; i < 30 && !img; i++) {
+      await userEvent.click(screen.getByRole('button', { name: 'Avanti' }))
+      img = document.querySelector('img')
+    }
+    expect(img).not.toBeNull()
+    expect(img!.getAttribute('crossorigin')).toBe('anonymous')
   })
 })

@@ -60,8 +60,11 @@ function disegna(ctx: CanvasRenderingContext2D, d: Diapositiva, t: number, img?:
   ctx.globalAlpha = 1
 }
 
-/** Registra tutte le diapositive in tempo reale (~1 minuto) e restituisce il video. */
-export async function registraVideo(lista: Diapositiva[], immagini: Record<string, CanvasImageSource>, avanzamento: (p: number) => void): Promise<Blob> {
+/**
+ * Registra tutte le diapositive in tempo reale (~1 minuto) e restituisce il video.
+ * Si ferma (con errore) se si annulla o se l'app va in background: il telefono smetterebbe di disegnare e il video verrebbe monco.
+ */
+export async function registraVideo(lista: Diapositiva[], immagini: Record<string, CanvasImageSource>, avanzamento: (p: number) => void, segnale?: AbortSignal): Promise<Blob> {
   const tipo = formatoVideo()
   if (!tipo) throw new Error('video non supportato')
   await document.fonts?.load(`150px ${TITOLO}`).catch(() => {})
@@ -75,20 +78,31 @@ export async function registraVideo(lista: Diapositiva[], immagini: Record<strin
   const totale = lista.reduce((n, d) => n + d.durata, 0)
   rec.start(1000)
   const inizio = performance.now()
+  let interrotto: Error | null = null
+  const nascosta = () => { if (document.hidden) interrotto = new Error('Video interrotto: tieni l\'app aperta e lo schermo acceso fino alla fine.') }
+  const annulla = () => { interrotto = new DOMException('annullato', 'AbortError') }
+  document.addEventListener('visibilitychange', nascosta)
+  segnale?.addEventListener('abort', annulla)
+  let ultimo = -1
   await new Promise<void>((ok) => {
     const passo = () => {
       const t = performance.now() - inizio
-      if (t >= totale) { ok(); return }
+      if (interrotto || t >= totale) { ok(); return }
       let resto = t, i = 0
       while (i < lista.length - 1 && resto >= lista[i].durata) resto -= lista[i++].durata
       const d = lista[i]
       disegna(ctx, d, resto, d.foto ? immagini[d.foto.percorso] : undefined)
-      avanzamento(t / totale)
+      const p = Math.floor((t / totale) * 100)
+      if (p !== ultimo) { ultimo = p; avanzamento(p / 100) }
       requestAnimationFrame(passo)
     }
     requestAnimationFrame(passo)
   })
+  document.removeEventListener('visibilitychange', nascosta)
+  segnale?.removeEventListener('abort', annulla)
   rec.stop()
   await fine
+  c.width = 0; c.height = 0
+  if (interrotto) throw interrotto
   return new Blob(pezzi, { type: tipo.split(';')[0] })
 }

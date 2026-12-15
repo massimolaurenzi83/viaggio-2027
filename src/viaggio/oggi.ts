@@ -36,8 +36,9 @@ const iso = (d: Date) => d.toISOString().slice(0, 10)
 type Imp = Pick<Impostazioni, 'dataInizio' | 'ordine'>
 export type GiornoDiViaggio = { paese: Paese; giorno: number } | 'prima' | 'dopo'
 
+/** Si guarda prima il paese che viene prima nel viaggio: l'ultima sera in Messico (mx-ny) a New York è già il giorno dopo. */
 export function giornoDiViaggio(ora: Date, imp: Imp): GiornoDiViaggio {
-  for (const paese of ['ny', 'mx'] as Paese[]) {
+  for (const paese of (imp.ordine === 'mx-ny' ? ['mx', 'ny'] : ['ny', 'mx']) as Paese[]) {
     const oggi = dataIn(ora, FUSO_PAESE[paese])
     for (let g = 1; g <= GIORNI[paese]; g++) if (iso(dataDelGiorno(imp, paese, g)) === oggi) return { paese, giorno: g }
   }

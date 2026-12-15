@@ -7,7 +7,8 @@ const giornoNum = (d: string) => Math.floor(Date.parse(`${d}T12:00:00Z`) / 86400
 
 export function giornoDellaFoto(scatto: Date, imp: Pick<Impostazioni, 'dataInizio' | 'ordine'> | null): { paese: Paese; giorno: number } | null {
   if (!imp || Number.isNaN(scatto.getTime())) return null
-  for (const paese of ['ny', 'mx'] as Paese[]) {
+  // Prima il paese che viene prima nel viaggio (vedi giornoDiViaggio).
+  for (const paese of (imp.ordine === 'mx-ny' ? ['mx', 'ny'] : ['ny', 'mx']) as Paese[]) {
     const locale = new Intl.DateTimeFormat('sv', { timeZone: FUSO[paese] }).format(scatto)
     const n = giornoNum(locale) - giornoNum(dataDelGiorno(imp, paese, 1).toISOString().slice(0, 10)) + 1
     if (n >= 1 && n <= GIORNI[paese]) return { paese, giorno: n }

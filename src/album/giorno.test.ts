@@ -11,6 +11,10 @@ describe('giorno della foto', () => {
     expect(giornoDellaFoto(new Date('2027-08-28T20:00:00Z'), IMP)).toEqual({ paese: 'mx', giorno: 10 })
   })
 
+  it('ordine Messico → New York: foto delle 23:30 dell\'ultima sera in Messico → Messico giorno 10', () => {
+    expect(giornoDellaFoto(new Date('2027-08-25T04:30:00Z'), { dataInizio: '2027-08-15', ordine: 'mx-ny' })).toEqual({ paese: 'mx', giorno: 10 })
+  })
+
   it('foto fuori dal viaggio o senza data → nessun giorno (finisce in "Altre")', () => {
     expect(giornoDellaFoto(new Date('2027-03-01T12:00:00Z'), IMP)).toBeNull()
     expect(giornoDellaFoto(new Date('invalid'), IMP)).toBeNull()

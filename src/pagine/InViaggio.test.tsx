@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { useState } from 'react'
+import { act, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { ApiItinerarioProvider } from '../lib/ApiItinerarioContext'
 import { apiItinerarioFinta } from '../test/apiItinerarioFinta'
@@ -23,6 +24,20 @@ function apri(ora: string, voci = VOCI) {
   render(<ApiItinerarioProvider api={apiItinerarioFinta({ voci: vi.fn(async () => voci) })}><RouterProvider router={router} /></ApiItinerarioProvider>)
 }
 afterEach(() => vi.unstubAllGlobals())
+
+let impostaOra: (d: Date) => void = () => {}
+function ConOrologio({ iniziale }: { iniziale: Date }) {
+  const [o, setO] = useState(iniziale)
+  impostaOra = setO
+  return <InViaggio ora={o} />
+}
+function apriConOrologio(ora: string, invia: () => Promise<Response>) {
+  const fetchFinto = vi.fn(invia)
+  vi.stubGlobal('fetch', fetchFinto)
+  const router = createMemoryRouter([{ path: '/', element: <ConOrologio iniziale={new Date(ora)} /> }, { path: '/luogo/:slug', element: <p>scheda</p> }])
+  render(<ApiItinerarioProvider api={apiItinerarioFinta({ voci: vi.fn(async () => VOCI) })}><RouterProvider router={router} /></ApiItinerarioProvider>)
+  return fetchFinto
+}
 
 describe('In viaggio', () => {
   it('prima della partenza: quanti giorni mancano', async () => {
@@ -62,5 +77,25 @@ describe('In viaggio', () => {
     apri('2027-08-16T14:00:00Z')
     expect(await screen.findByText(/Mappa offline/)).toBeInTheDocument()
     expect(screen.getByText(/Mappe offline/)).toBeInTheDocument()
+  })
+
+  it('il meteo non si riscarica a ogni scatto dell\'orologio (roaming)', async () => {
+    const fetchFinto = apriConOrologio('2027-08-16T11:15:00Z', async () => new Response(JSON.stringify(METEO)))
+    await screen.findByText(/28°/)
+    await act(async () => { impostaOra(new Date('2027-08-16T11:15:30Z')) })
+    await act(async () => { impostaOra(new Date('2027-08-16T11:16:00Z')) })
+    expect(fetchFinto).toHaveBeenCalledTimes(1)
+  })
+
+  it('senza rete, la tappa successiva non mostra il meteo di quella precedente', async () => {
+    let rete = true
+    apriConOrologio('2027-08-16T11:15:00Z', async () => { if (!rete) throw new Error('offline'); return new Response(JSON.stringify(METEO)) })
+    await screen.findByText(/28°/)
+    rete = false
+    await act(async () => { impostaOra(new Date('2027-08-16T18:45:00Z')) }) // 14:45 a NY: prossima è la pizza della sera
+    const carta = await screen.findByRole('region', { name: 'Prossima tappa' })
+    await vi.waitFor(() => expect(within(carta).getByRole('heading', { name: 'Pizza newyorkese' })).toBeInTheDocument())
+    await act(() => new Promise((r) => setTimeout(r, 20)))
+    expect(carta).not.toHaveTextContent('28°')
   })
 })

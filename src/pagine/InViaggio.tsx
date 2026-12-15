@@ -29,13 +29,18 @@ function traQuanto(da: Date, a: Date): string {
 
 function MeteoVisita({ luogo, tappa }: { luogo: Luogo; tappa: Prossima }) {
   const [meteo, setMeteo] = useState<Meteo | null>(null)
+  // Dipende solo da valori semplici: l'orologio della pagina scatta ogni 30 s ma la tappa resta la stessa (niente download ripetuti in roaming).
+  const { lat, lng } = luogo.posizione
+  const { fuso, data } = tappa
+  const inizio = tappa.inizio.getTime()
   useEffect(() => {
     let vivo = true
-    void caricaMeteo(luogo.posizione.lat, luogo.posizione.lng, tappa.fuso).then((r) => {
-      if (vivo && r) setMeteo(meteoAllOra(r, tappa.data, oraLocale(tappa.inizio, tappa.fuso)))
+    setMeteo(null)
+    void caricaMeteo(lat, lng, fuso).then((r) => {
+      if (vivo) setMeteo(r ? meteoAllOra(r, data, oraLocale(new Date(inizio), fuso)) : null)
     })
     return () => { vivo = false }
-  }, [luogo, tappa])
+  }, [lat, lng, fuso, data, inizio])
   if (!meteo) return null
   const d = descriviMeteo(meteo.codice)
   return (
@@ -110,7 +115,7 @@ export default function InViaggio({ ora: oraFissa }: { ora?: Date }) {
                   {`${MOMENTO[prossima.voce.momento]} · ${etichettaData(new Date(`${prossima.data}T12:00:00Z`))} · `}
                   <b className="text-arancio">{traQuanto(ora, prossima.inizio)}</b>
                 </p>
-                <MeteoVisita luogo={luogo} tappa={prossima} />
+                <MeteoVisita key={prossima.voce.id} luogo={luogo} tappa={prossima} />
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <a href={linkPortamiLi(luogo, sistema())} target="_blank" rel="noreferrer"
                     className="flex items-center justify-center gap-1.5 rounded-full bg-white py-3 text-sm font-bold text-notte"><Navigation size={16} aria-hidden /> Portami lì</a>

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, RotateCcw, X } from 'lucide-react'
+import { Download, RotateCcw, Share2, X } from 'lucide-react'
 import { luogoPerSlug } from '../contenuti/catalogo'
 import { useItinerario } from '../lib/useItinerario'
 import { useApiGiochi, useGiochi } from '../lib/ApiGiochiContext'
@@ -26,7 +26,10 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
 
   const [i, setI] = useState(0)
   const [link, setLink] = useState<Record<string, string>>({})
-  const [video, setVideo] = useState<{ stato: 'pronto' | 'registra' | 'errore'; p: number; testo?: string }>({ stato: 'pronto', p: 0 })
+  const [video, setVideo] = useState<{ stato: 'pronto' | 'registra' | 'fatto' | 'errore'; p: number; testo?: string; file?: File }>({ stato: 'pronto', p: 0 })
+  const annulla = useRef<AbortController | null>(null)
+  // Uscendo dalla pagina la registrazione si ferma (niente canvas e registratore lasciati accesi).
+  useEffect(() => () => annulla.current?.abort(), [])
   const d = lista[Math.min(i, lista.length - 1)]
 
   // Link alle foto più votate (bucket privati).
@@ -46,21 +49,39 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
 
   async function salva() {
     if (!formatoVideo()) { setVideo({ stato: 'errore', p: 0, testo: 'Salvataggio come video non disponibile su questo telefono: guardatelo qui o fate una registrazione dello schermo.' }); return }
+    const ac = new AbortController()
+    annulla.current = ac
     setVideo({ stato: 'registra', p: 0 })
     try {
       const immagini: Record<string, HTMLImageElement> = {}
+      let mancanti = 0
       await Promise.all(lista.flatMap((x) => (x.foto && link[x.foto.percorso] ? [x.foto.percorso] : [])).map(async (p) => {
         const img = new Image(); img.crossOrigin = 'anonymous'; img.src = link[p]
-        await img.decode().then(() => { immagini[p] = img }).catch(() => {})
+        try { await img.decode(); immagini[p] = img } catch { mancanti++ }
       }))
-      const blob = await registraVideo(lista, immagini, (p) => setVideo({ stato: 'registra', p }))
+      const blob = await registraVideo(lista, immagini, (p) => setVideo((v) => (v.stato === 'registra' ? { stato: 'registra', p } : v)), ac.signal)
       const file = new File([blob], `il-nostro-viaggio-2027.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`, { type: blob.type })
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {})
-      else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click() }
-      setVideo({ stato: 'pronto', p: 0 })
-    } catch {
-      setVideo({ stato: 'errore', p: 0, testo: 'Video non riuscito: riprova con lo schermo acceso e la pagina aperta.' })
+      // La condivisione parte da un nuovo tocco: Safari la rifiuta se arriva un minuto dopo quello su "Salva".
+      setVideo({ stato: 'fatto', p: 1, file, testo: mancanti ? `Video pronto, ma ${mancanti} foto non si sono caricate: serve la rete.` : undefined })
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') { setVideo({ stato: 'pronto', p: 0 }); return }
+      setVideo({ stato: 'errore', p: 0, testo: (e as Error).message.startsWith('Video interrotto') ? (e as Error).message : 'Video non riuscito: riprova con lo schermo acceso e la pagina aperta.' })
+    } finally {
+      if (annulla.current === ac) annulla.current = null
     }
+  }
+
+  function scarica(file: File) {
+    const u = URL.createObjectURL(file)
+    const a = document.createElement('a'); a.href = u; a.download = file.name; a.click()
+    setTimeout(() => URL.revokeObjectURL(u), 60_000)
+  }
+
+  async function condividi(file: File) {
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return } catch (e) { if ((e as Error).name === 'AbortError') return }
+    }
+    scarica(file)
   }
 
   if (!d) return null
@@ -82,7 +103,7 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
         <AnimatePresence mode="wait">
           <motion.div key={i} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}
             className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-            {img && <img src={img} alt="" className="absolute inset-0 size-full object-cover opacity-80" />}
+            {img && <img src={img} crossOrigin="anonymous" alt="" className="absolute inset-0 size-full object-cover opacity-80" />}
             {img && <span className="absolute inset-0 bg-gradient-to-b from-transparent via-notte/30 to-notte" />}
             <div className={`relative ${img ? 'mt-auto pb-10' : ''}`}>
               {d.tipo === 'apertura' || d.tipo === 'chiusura'
@@ -105,7 +126,17 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
 
       <div className="flex flex-col gap-2 px-4 pt-3">
         {video.stato === 'registra' && (
-          <p role="status" className="text-center text-sm text-white/70">{`Preparo il video… ${Math.round(video.p * 100)}% (tieni lo schermo acceso)`}</p>
+          <div className="flex items-center justify-center gap-3">
+            <p role="status" className="text-center text-sm text-white/70">{`Preparo il video… ${Math.floor(video.p * 4) * 25}% (tieni l'app aperta)`}</p>
+            <button type="button" onClick={() => annulla.current?.abort()} aria-label="Annulla il video" className="rounded-full px-3 py-1 text-sm ring-1 ring-white/30">Annulla</button>
+          </div>
+        )}
+        {video.stato === 'fatto' && video.file && (
+          <>
+            {video.testo && <p role="status" className="text-center text-sm text-arancio">{video.testo}</p>}
+            <button type="button" onClick={() => void condividi(video.file!)}
+              className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fucsia via-arancio to-turchese py-3 font-bold text-notte"><Share2 size={18} aria-hidden /> Condividi o salva il video</button>
+          </>
         )}
         {video.stato === 'errore' && <p role="status" className="text-center text-sm text-fucsia">{video.testo}</p>}
         <div className="flex gap-2">
