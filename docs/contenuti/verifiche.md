@@ -86,4 +86,25 @@
 - cenote-homun: prezzo del circuito (~500 pesos), cenote inclusi e orari; coordinate indicative (paese di Homún).
 - uxmal-ruta-puuc: prezzo (~600 pesos), orari (circa 8–17), orario e prezzo dello spettacolo serale; stato dei siti della Ruta Puuc.
 - celestun: prezzo della barca (~1.800 pesos) e presenza dei fenicotteri ad agosto (di solito più numerosi nei mesi freschi).
-- campeche: prezzi di forti e musei (~90 pesos), orari e giorni di chiusura, spettacoli serali; la scheda ha 2 sole foto (una è un'immagine di Lorencillo).
+- campeche: prezzi di forti e musei (~90 pesos), orari e giorni di chiusura, spettacoli serali.
+
+## Messico, sezioni F e G (lotto 7)
+
+- temazcal: prezzo (~900–1.500 pesos), orari, scelta di un centro serio con guida competente e regole per i minori.
+- cucina-yucateca: prezzo (~1.200–2.000 pesos), durata, sede (Riviera Maya o Valladolid) e se il corso include il mercato; coordinate indicative (Valladolid).
+- catamarano-isla-mujeres: prezzo (~1.200–1.800 pesos), orari di partenza, cosa include l'open bar, scelta di un tour per famiglie e non "solo adulti"; punto d'imbarco indicativo.
+- quad-giungla: prezzo (~1.200–2.000 pesos), età minima e regole per i minori, orari delle partenze; la scheda ha 2 sole foto (generiche, non del tour).
+- immersioni-sub: prezzi di battesimo e immersioni (~1.800–3.500 pesos), età minima (circa 10 anni, da confermare con il centro), brevetto richiesto e regola di non volare dopo l'immersione.
+- tequila-mezcal: prezzo della degustazione (~400–900 pesos), orari e disponibilità di una versione analcolica per Aurora.
+- tartarughe-uova: stagione di deposizione (circa maggio–ottobre, da confermare per agosto), prezzo (~500–1.200 pesos), tour autorizzati e prenotazione; nessuna garanzia di vedere una deposizione; le foto sono di tartarughe in acqua, non della deposizione.
+- tacos-al-pastor: prezzi (~20–35 pesos il taco) e taquería scelta; coordinate indicative (Parque de las Palapas, Cancún).
+- panuchos-salbutes: prezzi e luogo consigliato; coordinate del mercato Lucas de Gálvez di Mérida da confermare; la scheda ha 1 sola foto.
+- sopa-de-lima: prezzi e ristorante; coordinate indicative (centro di Mérida).
+- poc-chuc: prezzi e locale; coordinate indicative (Valladolid).
+- papadzules: prezzi e locale; significato del nome ("cibo dei signori") da confermare; 1 sola foto.
+- ceviche-aguachile: prezzi e locale a Cancún; coordinate indicative; le foto sono in parte di ceviche peruviano.
+- marquesitas: prezzi e luogo di vendita; origine a Mérida e data da confermare; 1 sola foto.
+- churros: prezzi e locale; coordinate indicative (centro di Mérida).
+- mercato-28-cancun: orari, prezzi e coordinate esatte (~21,1637, -86,8273 indicative).
+- cena-cenote-hacienda: ristorante o hacienda da scegliere, prezzi, prenotazione e dress code; coordinate indicative (area di Mérida); le foto sono di haciendas e cenote generici.
+- campeche: sostituita la foto di Lorencillo con vedute della città.

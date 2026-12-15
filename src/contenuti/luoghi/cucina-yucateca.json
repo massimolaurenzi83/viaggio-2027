@@ -1,0 +1,66 @@
+{
+  "slug": "cucina-yucateca",
+  "nome": "Lezione di cucina yucateca",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "F",
+  "numero": 44,
+  "zona": "Riviera Maya / Valladolid",
+  "durata": "3–4 ore",
+  "costo": "~1.200–2.000 pesos a testa (circa 60–100 €)",
+  "descrizione": "Una lezione di cucina in cui si mettono le mani in pasta: si impastano e si cuociono le tortillas sul comal, si preparano le salse e si finisce a tavola mangiando quello che si è cucinato. In genere si imparano piatti come cochinita pibil, salsa all'habanero e un dolce tipico.",
+  "curiosita": "La cucina yucateca usa il \"recado rojo\", una pasta di achiote, spezie e agrumi: è il segreto del colore e del profumo di molti piatti, dalla cochinita al pollo pibil.",
+  "daSapere": [
+    "Le tortillas si fanno con la masa, una pasta di mais cotto con la calce (nixtamalizzazione), un metodo antichissimo che rende il mais più nutriente.",
+    "L'arancia amara, l'achiote e l'habanero sono tre ingredienti simbolo della regione.",
+    "La salsa xni-pec, il cui nome maya si traduce di solito \"naso di cane\", è un mix piccante di habanero, cipolla, pomodoro e arancia amara.",
+    "Spesso la lezione comincia con una visita al mercato per scegliere gli ingredienti."
+  ],
+  "consigli": [
+    "Prenotate un corso con pochi partecipanti, dove si cucina davvero e non si guarda soltanto.",
+    "Segnalate in anticipo allergie e preferenze: molti piatti contengono maiale.",
+    "Andate leggeri a colazione: alla fine si mangia tanto.",
+    "Chiedete di ricevere le ricette: a casa si possono rifare (con l'habanero, però, con cautela)."
+  ],
+  "orari": "Di solito al mattino o a metà giornata, su prenotazione: da verificare",
+  "posizione": {
+    "lat": 20.6896,
+    "lng": -88.2022
+  },
+  "mappa": "cooking class cocina yucateca Valladolid, Yucatán",
+  "fuso": "America/Merida",
+  "aurora": "Un vero MasterChef in versione vacanza, ma senza giudici: se la tortilla viene storta, la mangi lo stesso. Imparare a fare la salsa all'habanero è un ottimo modo per sembrare esperta di cucina in famiglia: basta non assaggiarla per prima.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/cucina-yucateca/1.webp",
+      "autore": "Vigilantcosmicpenguin",
+      "licenza": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Stacks_of_corn_tortillas_and_flour_tortillas,_with_the_top_one_rolled,_side_view_(2).jpg"
+    },
+    {
+      "file": "foto/cucina-yucateca/2.webp",
+      "autore": "referenzia",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Panuchos_(El_Mestizo).jpg"
+    },
+    {
+      "file": "foto/cucina-yucateca/3.webp",
+      "autore": "Popo le Chien",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cochinita_pibil_2.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "OjnXWuQTiSo",
+      "titolo": "La cochinita pibil in stile Mérida"
+    },
+    {
+      "id": "5_b5rvCeGm4",
+      "titolo": "La cochinita con la chef Rosalia Chay"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "poc-chuc",
+  "nome": "Poc chuc",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 54,
+  "zona": "Yucatán",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~120–180 pesos il piatto (6–9 €)",
+  "descrizione": "Fettine di maiale marinate nell'arancia amara e grigliate sulla brace, servite con cipolla arrostita, pomodoro, fagioli e tortillas. È un piatto semplice e saporito, molto amato dai locali.",
+  "curiosita": "Il nome in maya significa all'incirca \"carne grigliata\" o \"carne alla brace\": è uno dei piatti più classici della cucina yucateca tradizionale.",
+  "daSapere": [
+    "L'arancia amara (naranja agria) è il segreto della marinatura: rende la carne tenera e profumata.",
+    "Si serve con cipolla alla griglia e salsa di pomodoro.",
+    "È tipico dei ristoranti di cucina yucateca e delle fonde.",
+    "Il piatto si abbina bene con i frijoles colados e l'acqua fresca."
+  ],
+  "consigli": [
+    "Ordinatelo in un ristorante con la brace a vista.",
+    "Condividete: le porzioni sono abbondanti.",
+    "Chiedete l'acqua fresca di jamaica o di lime per accompagnare.",
+    "Provatelo a Valladolid, dove ci sono tanti locali tipici."
+  ],
+  "posizione": {
+    "lat": 20.6896,
+    "lng": -88.2022
+  },
+  "mappa": "poc chuc restaurante Valladolid, Yucatán",
+  "aurora": "È il \"barbecue\" yucateco: carne alla brace e cipolla caramellata. Se vuoi conoscere il piatto e non sai cosa ordinare, questo è sempre una scelta sicura.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/poc-chuc/1.webp",
+      "autore": "Autore sconosciuto (vedi fonte)",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Poc_chuc.jpg"
+    },
+    {
+      "file": "foto/poc-chuc/2.webp",
+      "autore": "Sharon Hahn Darlin",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Poc_chuc,_Cenotes_%26_Restaurant_Santa_Barbara,_Homun,_Yucatan,_Mexico.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "CpksoVJqsWM",
+      "titolo": "Alla ricerca del vero poc chuc"
+    },
+    {
+      "id": "h_P915asjrM",
+      "titolo": "Il miglior poc chuc dello Yucatán"
+    }
+  ]
+}

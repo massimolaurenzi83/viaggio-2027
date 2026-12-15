@@ -1,0 +1,50 @@
+{
+  "slug": "papadzules",
+  "nome": "Papadzules",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 55,
+  "zona": "Yucatán",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~90–140 pesos il piatto (4,50–7 €)",
+  "descrizione": "Tortillas di mais ripiene di uova sode e immerse in una salsa verde-dorata di semi di zucca, coperte da una salsa di pomodoro. È un piatto antico e vegetariano, dal sapore delicato e vellutato.",
+  "curiosita": "Il nome, secondo la tradizione, è di origine maya e si traduce di solito come \"cibo dei signori\": i semi di zucca (pepita) sono un ingrediente usato nella regione da secoli.",
+  "daSapere": [
+    "La salsa di semi di zucca viene macinata con erbe aromatiche, ad esempio l'epazote.",
+    "Il piatto è un esempio di cucina vegetariana tradizionale.",
+    "Di solito si serve come piatto unico o antipasto.",
+    "Si trova in moltissimi ristoranti di cucina yucateca, spesso nei locali di Mérida."
+  ],
+  "consigli": [
+    "Se non mangiate piccante, è tra i piatti più adatti: è delicato.",
+    "Ordinatelo a pranzo e dividetelo.",
+    "A Mérida si trovano versioni raffinate in molti ristoranti del centro.",
+    "Chiedete se la salsa di pomodoro è piccante."
+  ],
+  "posizione": {
+    "lat": 20.9674,
+    "lng": -89.6237
+  },
+  "mappa": "papadzules restaurante Mérida centro, Yucatán",
+  "aurora": "Sembra un piatto da scienziato pazzo: tortillas verdi con uova sode e salsa di semi di zucca. Ma è buonissimo e assolutamente adatto a chi non ama la carne.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/papadzules/1.webp",
+      "autore": "Nosferattus",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Papadzules_in_Quintana_Roo,_Mexico.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "HvXYmEuOLzg",
+      "titolo": "Papadzules dello Yucatán con Rick Bayless"
+    },
+    {
+      "id": "hyXVpCvN_Yo",
+      "titolo": "Papadzules yucatechi"
+    }
+  ]
+}

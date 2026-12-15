@@ -1,0 +1,62 @@
+{
+  "slug": "churros",
+  "nome": "Churros con cioccolata",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 58,
+  "zona": "Yucatán e Quintana Roo",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~60–120 pesos la porzione (3–6 €)",
+  "descrizione": "Bastoncini di pasta fritta, croccanti fuori e morbidi dentro, spolverati di zucchero e cannella e serviti con una tazza di cioccolata calda densa o con ripieni di cajeta e crema. Una merenda golosa, da condividere.",
+  "curiosita": "I churros arrivano dalla Spagna, ma in Messico sono diventati un classico: la Churrería El Moro di Città del Messico, aperta nel 1935, è tra le più famose del Paese.",
+  "daSapere": [
+    "In Messico la cioccolata calda si prepara spesso con cannella e a volte un pizzico di chile.",
+    "Si mangiano a colazione, come merenda o dopo cena.",
+    "Si trovano nelle churrerías, nei mercati e agli ambulanti.",
+    "La versione ripiena è molto diffusa nei locali turistici."
+  ],
+  "consigli": [
+    "Mangiateli caldi: freddi perdono tutto il loro fascino.",
+    "Da dividere in due o tre: sono sazianti.",
+    "Ad agosto cercate un locale con aria condizionata o all'ombra.",
+    "Se c'è la fila, aspettate: di solito sono fritti al momento."
+  ],
+  "posizione": {
+    "lat": 20.9674,
+    "lng": -89.6237
+  },
+  "mappa": "churrería chocolate Mérida centro, Yucatán",
+  "aurora": "Cannella, zucchero e cioccolata calda: la merenda perfetta anche con il caldo, perché si ha la scusa per sedersi a un tavolo e riposare le gambe. La domanda è: intingere o non intingere?",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/churros/1.webp",
+      "autore": "Joy",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_(27343655726).jpg"
+    },
+    {
+      "file": "foto/churros/2.webp",
+      "autore": "Enano275 at English Wikipedia",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Churros_el_hatillo.JPG"
+    },
+    {
+      "file": "foto/churros/3.webp",
+      "autore": "Obsidian Soul",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Churros_in_the_Philippines_01.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "xFHlhkRPh5o",
+      "titolo": "Churros e cioccolata calda da El Moro"
+    },
+    {
+      "id": "tOYStleU9mA",
+      "titolo": "I migliori churros del mondo, dal 1935"
+    }
+  ]
+}

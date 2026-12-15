@@ -1,0 +1,50 @@
+{
+  "slug": "panuchos-salbutes",
+  "nome": "Panuchos e salbutes",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 52,
+  "zona": "Yucatán",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~20–35 pesos l’uno (1–1,75 €)",
+  "descrizione": "Due classici dello street food yucateco: tortillas di mais fritte, i panuchos ripieni di purè di fagioli neri e i salbutes lisci e gonfi. Sopra si mettono pollo o tacchino sfilacciato, cipolla rossa, pomodoro e avocado.",
+  "curiosita": "La differenza è semplice: il panucho ha un ripieno di fagioli dentro la tortilla, il salbute no. E in entrambi il punto è la tortilla che gonfia in padella come un piccolo pallone.",
+  "daSapere": [
+    "Il tacchino (pavo en relleno negro o en escabeche) è un ingrediente tipico della cucina yucateca.",
+    "Sono una merenda o un antipasto, non un piatto principale.",
+    "La cipolla rossa sottaceto con arancia amara è il tocco finale.",
+    "Si mangiano nei mercati, nelle \"cenadurías\" serali e nei chioschi."
+  ],
+  "consigli": [
+    "Ordinate un assaggio misto per provare le due versioni.",
+    "Chiedete la salsa piccante a parte: l'habanero è molto forte.",
+    "Nei mercati di Mérida e Valladolid si mangia bene e si spende poco.",
+    "Ad agosto è meglio mangiarli la sera, quando fa meno caldo."
+  ],
+  "posizione": {
+    "lat": 20.9597,
+    "lng": -89.6236
+  },
+  "mappa": "panuchos y salbutes Mercado Lucas de Gálvez, Mérida",
+  "aurora": "Sono tortillas che si gonfiano come palloncini: un trucco da cucina scientifica. Se qualcuno ti chiede \"panucho o salbute?\", la risposta giusta è \"entrambi\".",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/panuchos-salbutes/1.webp",
+      "autore": "referenzia",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Panuchos_(El_Mestizo).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "wE_UvLjQHRA",
+      "titolo": "Panuchos e salbutes, perché cambiano nome"
+    },
+    {
+      "id": "d8s71ruoZv4",
+      "titolo": "Panuchos e salbutes della cucina yucateca"
+    }
+  ]
+}

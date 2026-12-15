@@ -1,0 +1,62 @@
+{
+  "slug": "ceviche-aguachile",
+  "nome": "Ceviche e aguachile",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 56,
+  "zona": "Cancún e coste del Quintana Roo",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~150–250 pesos la porzione (7,50–12,50 €)",
+  "descrizione": "Pesce o gamberi crudi \"cotti\" nel succo di lime, con cipolla rossa, coriandolo, cetriolo e, nell'aguachile, una salsa verde di chile piccante. Si mangia freddo, con tostadas o gallette salate, nei locali vicino al mare.",
+  "curiosita": "Nel ceviche il succo di lime non cuoce davvero: l'acido cambia la consistenza delle proteine del pesce e lo fa sembrare cotto.",
+  "daSapere": [
+    "L'aguachile viene dal nord del Messico (Sinaloa) ed è più piccante del ceviche.",
+    "Il ceviche è di origine andina (Perù); in Messico si prepara con ingredienti locali.",
+    "Si prepara al momento: il pesce deve essere freschissimo.",
+    "Si abbina a una bibita fresca o a un'acqua di frutta."
+  ],
+  "consigli": [
+    "Scegliete locali frequentati e con pesce fresco: meglio evitare i posti vuoti o con prezzi troppo bassi.",
+    "Se non siete abituati al pesce crudo, partite da un ceviche di gamberi o a base di pesce bianco.",
+    "Ad agosto con il caldo il cibo crudo non deve restare a lungo fuori frigo: evitate i venditori ambulanti.",
+    "Chiedete il livello di piccante prima di ordinare."
+  ],
+  "posizione": {
+    "lat": 21.1619,
+    "lng": -86.8515
+  },
+  "mappa": "ceviche y aguachile Cancún centro",
+  "aurora": "Pesce crudo, lime e coriandolo: è il piatto più \"estate\" che esista. L'aguachile ha un nome che sembra una pozione, ed è piccante quanto basta per farti bere molta acqua.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/ceviche-aguachile/1.webp",
+      "autore": "Picanteria karol",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cebiche_de_corvina.JPG"
+    },
+    {
+      "file": "foto/ceviche-aguachile/2.webp",
+      "autore": "Beeblebrox",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Alaskan_ceviche.jpg"
+    },
+    {
+      "file": "foto/ceviche-aguachile/3.webp",
+      "autore": "Ledelboy Luis Delboy (Don Lucho)",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cebiche-don-lucho.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "BoKTfj3Uvb4",
+      "titolo": "L'aguachile di Gabriela Cámara"
+    },
+    {
+      "id": "z6oZsb0sxf4",
+      "titolo": "Ceviche e aguachile in 40 minuti"
+    }
+  ]
+}

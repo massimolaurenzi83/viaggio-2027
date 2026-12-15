@@ -1,0 +1,66 @@
+{
+  "slug": "temazcal",
+  "nome": "Temazcal",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "F",
+  "numero": 43,
+  "zona": "Riviera Maya",
+  "durata": "2–3 ore",
+  "costo": "~900–1.500 pesos a testa (circa 45–75 €)",
+  "descrizione": "Una sauna rituale in una piccola capanna a cupola, dove si entra al buio tra vapore e pietre roventi, guidati da una persona che canta, racconta e scandisce quattro \"porte\" o round. Si esce sudati, rilassati e con la strana sensazione di essere appena rinati.",
+  "curiosita": "La parola \"temazcal\" viene dal nahuatl, la lingua degli Aztechi, e significa all'incirca \"casa del vapore\"; bagni rituali simili si facevano però in tutta la Mesoamerica, Maya compresi.",
+  "daSapere": [
+    "La capanna ha una forma di cupola, spesso evoca il grembo materno: l'uscita simboleggia la rinascita.",
+    "Il vapore si ottiene versando acqua ed erbe medicinali sulle pietre vulcaniche scaldate sul fuoco.",
+    "Prima e dopo la cerimonia si fa spesso un piccolo rito di benvenuto e un momento di silenzio.",
+    "Chi guida il rito di solito si presenta come guida tradizionale o \"sciamano\": le esperienze variano molto da un posto all'altro."
+  ],
+  "consigli": [
+    "Scegliete un centro con buone recensioni e una guida che spieghi bene le regole prima di entrare.",
+    "Non mangiate pesante prima e bevete molta acqua: il caldo ad agosto si somma a quello del vapore.",
+    "Se vi sentite male potete uscire quando volete: dichiaratelo prima e state vicino alla porta.",
+    "Sconsigliato in gravidanza o con problemi di cuore e pressione: chiedete al centro, e per i minori serve l'accordo dei genitori."
+  ],
+  "orari": "Di solito su prenotazione, al mattino o al tramonto: da verificare",
+  "posizione": {
+    "lat": 20.6296,
+    "lng": -87.0739
+  },
+  "mappa": "temazcal Playa del Carmen, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Una specie di spa fatta di buio, vapore e canti: come entrare in un episodio di una serie fantasy, ma con l'asciugamano. Resistere al caldo senza guardare il telefono è la vera sfida: tanto là dentro non prende.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/temazcal/1.webp",
+      "autore": "JOSE ANGEL VIDAL MENA",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:El_Temazcal.jpg"
+    },
+    {
+      "file": "foto/temazcal/2.webp",
+      "autore": "Jassonfoto",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Temazcal_Comalteco.jpg"
+    },
+    {
+      "file": "foto/temazcal/3.webp",
+      "autore": "Jorge Antonio Leoni de León",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Parque_Yaxha_Nakum_Naranjo_Sitio_Nakum_2015_01_22_Temazcal.JPG"
+    }
+  ],
+  "video": [
+    {
+      "id": "RU3k6I6KEnE",
+      "titolo": "Il temazcal, rito a vapore in Messico"
+    },
+    {
+      "id": "DXnhGzoVbpA",
+      "titolo": "Una cerimonia di temazcal sulla Riviera Maya"
+    }
+  ]
+}

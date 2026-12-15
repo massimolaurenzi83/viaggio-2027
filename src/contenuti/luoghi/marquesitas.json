@@ -1,0 +1,50 @@
+{
+  "slug": "marquesitas",
+  "nome": "Marquesitas",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 57,
+  "zona": "Yucatán",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~35–70 pesos l’una (1,75–3,50 €)",
+  "descrizione": "Cialde sottili e croccanti, cotte al momento in una piastra e arrotolate come un cannolo, ripiene di formaggio olandese e, a scelta, Nutella, cajeta o frutta. Un dolce (e salato) da passeggio, tipico delle serate di Mérida.",
+  "curiosita": "Il ripieno classico è il \"queso de bola\", un formaggio olandese stagionato tipo Edam: in Yucatán è arrivato nei secoli scorsi con il commercio ed è diventato ingrediente molto amato.",
+  "daSapere": [
+    "Le marquesitas nascono a Mérida nel Novecento e oggi si trovano in tutta la penisola.",
+    "Si preparano in una piastra doppia, come per le cialde.",
+    "La combinazione di formaggio e cioccolato sorprende, ma è la più popolare.",
+    "Si vendono in carretti e chioschi nelle piazze, soprattutto la sera."
+  ],
+  "consigli": [
+    "Ordinatene una da dividere: sono più grandi di quanto sembrano.",
+    "Mangiatele subito: dopo qualche minuto la cialda perde la croccantezza.",
+    "Provate la versione classica, formaggio e Nutella.",
+    "Ottime nelle piazze di Mérida e Valladolid."
+  ],
+  "posizione": {
+    "lat": 20.9674,
+    "lng": -89.6237
+  },
+  "mappa": "marquesitas Plaza Grande, Mérida, Yucatán",
+  "aurora": "Una cialda croccante con Nutella e formaggio: la combinazione che nessuno ti avrebbe mai chiesto e che poi non riesci a dimenticare. Ottima per il giro di foto in piazza, ma ricordati di pulirti le dita prima.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/marquesitas/1.webp",
+      "autore": "Mike and Lara Wolfe",
+      "licenza": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Marquesitas.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "QSxfupZFJU8",
+      "titolo": "Come si fa una marquesita a Mérida"
+    },
+    {
+      "id": "ke14TThy62I",
+      "titolo": "Marquesitas di queso de bola a Mérida"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "quad-giungla",
+  "nome": "Tour in quad nella giungla con cenote",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "F",
+  "numero": 46,
+  "zona": "Playa del Carmen",
+  "durata": "3–4 ore",
+  "costo": "~1.200–2.000 pesos a testa (circa 60–100 €)",
+  "descrizione": "Si sale su un quad e si percorrono sentieri di terra rossa in mezzo alla giungla, tra fango, pozze e salti. Il tour di solito finisce con un tuffo in un cenote, per togliersi la polvere di dosso.",
+  "curiosita": "Molti tour passano su piste che in origine servivano per il chicle, la gomma naturale estratta dal sapodilla e usata per il chewing gum: la Riviera Maya è stata a lungo una regione di raccoglitori di chicle.",
+  "daSapere": [
+    "Il suolo della penisola è di calcare: sotto la giungla ci sono migliaia di cenote e fiumi sotterranei.",
+    "Il tour di solito prevede briefing, casco e mascherina antipolvere forniti.",
+    "Si guida a coppie o da soli, a seconda del tour; la guida apre e chiude il gruppo.",
+    "In agosto è stagione delle piogge: i sentieri sono più fangosi e le zanzare più numerose."
+  ],
+  "consigli": [
+    "Indossate abiti che si possono sporcare e scarpe chiuse: i vestiti torneranno marroni.",
+    "Portate costume e telo per il cenote e un cambio di abiti.",
+    "Ad agosto portate repellente e acqua: l'umidità è molto alta.",
+    "Età minima e regole per i minori variano: verificate prima con il tour e rispettate sempre le istruzioni della guida."
+  ],
+  "orari": "Partenze di solito al mattino e nel primo pomeriggio: da verificare",
+  "posizione": {
+    "lat": 20.6296,
+    "lng": -87.0739
+  },
+  "mappa": "ATV tour cenote Playa del Carmen",
+  "fuso": "America/Cancun",
+  "aurora": "Praticamente un Mario Kart nella vita reale, ma con il fango vero e senza i gusci rossi. Se torni a casa con la faccia marrone è il segno che ti sei divertita: tanto poi c'è il cenote.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/quad-giungla/1.webp",
+      "autore": "Ekehnel (Emil Kehnel)",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mexico_Cenotes.jpg"
+    },
+    {
+      "file": "foto/quad-giungla/2.webp",
+      "autore": "Myke2020",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:All-terrain_vehicle_Quad._New_Brunswick_2008_7575.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "CMdpMbZxxKk",
+      "titolo": "Avventura in quad con cenote vicino a Xcaret"
+    },
+    {
+      "id": "X0Ak80FN-wE",
+      "titolo": "Quad e cenote a Akumal"
+    }
+  ]
+}

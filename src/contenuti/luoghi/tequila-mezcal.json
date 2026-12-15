@@ -1,0 +1,66 @@
+{
+  "slug": "tequila-mezcal",
+  "nome": "Degustazione di tequila e mezcal",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "F",
+  "numero": 48,
+  "zona": "Playa del Carmen / Tulum",
+  "durata": "1–2 ore",
+  "costo": "~400–900 pesos a testa (circa 20–45 €)",
+  "descrizione": "Una degustazione guidata alla scoperta di due distillati di agave: si assaggiano versioni giovani e invecchiate e si impara come si producono. Per gli adulti, naturalmente: i minori restano sull'acqua o sui succhi.",
+  "curiosita": "Il tequila si produce solo con l'agave azul in zone dichiarate a denominazione di origine (soprattutto nello stato di Jalisco), mentre il mezcal si fa con vari tipi di agave, spesso con una nota affumicata data dalla cottura nei forni di terra.",
+  "daSapere": [
+    "Tutto il tequila è un tipo di mezcal, ma non vale il contrario: sono due categorie diverse.",
+    "Il mezcal famoso è quello dell'Oaxaca; in Yucatán e Quintana Roo non si produce, ma i locali lo fanno assaggiare con guida.",
+    "I tequila si dividono per invecchiamento: blanco, reposado e añejo.",
+    "La storia del \"verme nella bottiglia\" è più marketing che tradizione."
+  ],
+  "consigli": [
+    "Scegliete un locale con degustazione guidata e spiegata, non un banco di assaggi pensato per i turisti.",
+    "Mangiate prima o durante: l'alcol con lo stomaco vuoto e il caldo di agosto non vanno bene.",
+    "Per i minori ci sono spesso degustazioni analcoliche, succhi di agave e assaggi di cioccolato o snack.",
+    "Se i prezzi sembrano troppo bassi, diffidate: possono essere bottiglie di bassa qualità."
+  ],
+  "orari": "Di solito dal pomeriggio alla sera: da verificare",
+  "posizione": {
+    "lat": 20.6285,
+    "lng": -87.0757
+  },
+  "mappa": "degustación tequila mezcal Playa del Carmen",
+  "fuso": "America/Cancun",
+  "aurora": "Qui il ruolo è chiaro: tu hai il bicchiere dell'analcolico (e magari una granita di lime) mentre gli adulti brindano. Puoi ripassare il tuo spagnolo traducendo i cartelli e le etichette, e per i fan di \"Coco\" ricordare che l'atmosfera da cantina messicana è quella.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/tequila-mezcal/1.webp",
+      "autore": "T2O media México",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Paisaje_agavero_de_Jose_Cuervo_en_Tequila,_Jalisco.jpg"
+    },
+    {
+      "file": "foto/tequila-mezcal/2.webp",
+      "autore": "ProtoplasmaKid",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mezcal_bottles_.jpg"
+    },
+    {
+      "file": "foto/tequila-mezcal/3.webp",
+      "autore": "Maik.ringkamp Derivative work MagentaGreen",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bandera_of_Mexican_Tequila_(retouched).jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "MvSqqVLGrRQ",
+      "titolo": "Tequila e mezcal, le differenze"
+    },
+    {
+      "id": "Xbnc6N5TUCs",
+      "titolo": "Mezcal contro tequila a Oaxaca"
+    }
+  ]
+}

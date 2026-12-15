@@ -1,0 +1,62 @@
+{
+  "slug": "mercato-28-cancun",
+  "nome": "Mercato 28 di Cancún",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 59,
+  "zona": "Cancún centro",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~100–250 pesos per mangiare (5–12,50 €)",
+  "descrizione": "Un mercato coperto nel centro di Cancún, con banchi di cibo tipico, souvenir e artigianato. Si mangia a prezzi più bassi della zona hotelera e si può contrattare per cappelli, magliette e ceramiche.",
+  "curiosita": "Il mercato è uno dei luoghi storici della città, nata nel 1970: è il posto dove i cancunensi fanno la spesa e mangiano, lontano dai prezzi della zona turistica.",
+  "daSapere": [
+    "Nella parte alimentare si trovano cochinita, tacos, pesce fritto e acque fresche.",
+    "Nella parte souvenir il prezzo è trattabile: è normale contrattare.",
+    "È vicino al Parque de las Palapas, dove la sera c'è vita e cibo da strada.",
+    "Si arriva dalla zona hotelera con il bus o con il taxi."
+  ],
+  "consigli": [
+    "Andateci al mattino o a metà pomeriggio: il caldo ad agosto nelle ore centrali è forte.",
+    "Contrattate con gentilezza: partite da circa metà del prezzo e chiudete a un terzo in più.",
+    "Tenete i soldi in tasca interna e fate attenzione a borse e telefoni.",
+    "Chiedete il prezzo prima di sedervi a mangiare."
+  ],
+  "posizione": {
+    "lat": 21.1637,
+    "lng": -86.8273
+  },
+  "mappa": "Mercado 28, Cancún",
+  "aurora": "La caccia al souvenir e allo snack: il posto perfetto per allenare il tuo spagnolo contrattando. Se compri un cappello gigante, fotografalo subito, perché sarà il tuo outfit del viaggio.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/mercato-28-cancun/1.webp",
+      "autore": "Kirt Edblom from Albany, Oregon, United States",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mercado_28_Cancun,_Mexico_(8951338779).jpg"
+    },
+    {
+      "file": "foto/mercato-28-cancun/2.webp",
+      "autore": "Todd Van Hoosear",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mercado_28_(4068002661).jpg"
+    },
+    {
+      "file": "foto/mercato-28-cancun/3.webp",
+      "autore": "David Stanley from Nanaimo, Canada",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mercado_28,_Canc%C3%BAn_2014.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "neP0KWUBBSY",
+      "titolo": "Mercado 28 a Cancún: prezzi, cibo e consigli"
+    },
+    {
+      "id": "QZCNOSMzF4k",
+      "titolo": "Il vero Mercado 28 di Cancún"
+    }
+  ]
+}

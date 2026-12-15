@@ -1,0 +1,62 @@
+{
+  "slug": "tacos-al-pastor",
+  "nome": "Tacos al pastor",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 51,
+  "zona": "Cancún e Quintana Roo",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~20–35 pesos il taco (1–1,75 €)",
+  "descrizione": "Carne di maiale marinata nel chile e nelle spezie, cotta in un grande spiedo verticale e affettata al volo sulla tortilla con ananas, cipolla e coriandolo. Si mangia in piedi alla taquería, magari dopo cena.",
+  "curiosita": "Il pastor discende dallo shawarma portato in Messico dagli immigrati libanesi nel Novecento: lo spiedo verticale è lo stesso del kebab, ma la carne e le salse sono messicane.",
+  "daSapere": [
+    "Lo spiedo si chiama \"trompo\" e in cima porta un pezzo di ananas che il tagliatore taglia con il coltello e lancia sul taco.",
+    "La marinatura usa chile secchi, achiote e spezie: il colore è rosso intenso.",
+    "Nello Yucatán si trova in tutte le taquerías, ma la versione più famosa viene da Città del Messico.",
+    "Di solito si ordina una \"orden\" di 3–5 tacos."
+  ],
+  "consigli": [
+    "Scegliete le taquerías con il trompo ben visibile e la fila di locali: è un buon segno.",
+    "Le salse rosse e verdi sul bancone possono essere molto piccanti: assaggiatene poca.",
+    "Ad agosto il caldo e il fumo si sommano: meglio la sera.",
+    "Portate qualche moneta: nei posti piccoli si paga in contanti."
+  ],
+  "posizione": {
+    "lat": 21.1631,
+    "lng": -86.826
+  },
+  "mappa": "tacos al pastor Parque de las Palapas, Cancún",
+  "aurora": "È il taco della fila al trompo: guardare lo spiedo girare è ipnotico, tipo video di cucina su TikTok. L'ananas sopra ti sembrerà una cosa strana, ma è proprio il suo trucco.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/tacos-al-pastor/1.webp",
+      "autore": "Larry Miller",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
+    },
+    {
+      "file": "foto/tacos-al-pastor/2.webp",
+      "autore": "William Neuheisel",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:01_Tacos_al_Pastor.jpg"
+    },
+    {
+      "file": "foto/tacos-al-pastor/3.webp",
+      "autore": "Gatorfan252525",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_variety_of_tacos_from_Chilangos_Mexican_Grill_in_Plantation,_Florida.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "GAKp-QOa7fo",
+      "titolo": "Tacos al pastor a Città del Messico"
+    },
+    {
+      "id": "mPufqoACksA",
+      "titolo": "Taco e torta al pastor"
+    }
+  ]
+}

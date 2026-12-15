@@ -1,0 +1,67 @@
+{
+  "slug": "catamarano-isla-mujeres",
+  "nome": "Catamarano Cancún – Isla Mujeres",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "F",
+  "numero": 45,
+  "zona": "Cancún",
+  "durata": "Una giornata (6–8 ore)",
+  "costo": "~1.200–1.800 pesos a testa (circa 60–90 €)",
+  "descrizione": "Una giornata in barca che parte da Cancún e naviga verso Isla Mujeres: si fa snorkeling in acque turchesi, si pranza a bordo o in spiaggia e si ha il tempo di tuffarsi dal catamarano. Il tour di solito comprende il pranzo e l'open bar per gli adulti.",
+  "curiosita": "L'isola prende il nome dalle statuette femminili in terracotta che i primi conquistatori spagnoli trovarono in un santuario maya dedicato alla dea Ixchel: da lì \"Isla Mujeres\", cioè isola delle donne.",
+  "daSapere": [
+    "Isola Mujeres è lunga circa 7 chilometri e larga meno di un chilometro: la Playa Norte è famosa per l'acqua bassa e cristallina.",
+    "Il tour combina vela, snorkeling e tempo libero: i programmi cambiano molto da una compagnia all'altra.",
+    "Le barriere vicino all'isola fanno parte del sistema corallino mesoamericano, il secondo più grande del mondo dopo la Grande Barriera Corallina.",
+    "Ci sono anche versioni \"solo adulti\" e versioni più tranquille con famiglie."
+  ],
+  "consigli": [
+    "Scegliete un tour con famiglie e non \"solo adulti\" o festaioli, se viaggiate con una quindicenne.",
+    "Portate crema solare biodegradabile, cappello e una maglietta anti-UV: in barca il sole ad agosto picchia.",
+    "Chi soffre il mal di mare prenda un rimedio prima di partire: le onde si sentono.",
+    "Ad agosto controllate la presenza di sargasso: può cambiare la scelta delle spiagge dove fermarsi."
+  ],
+  "orari": "Partenza di solito al mattino, rientro nel pomeriggio: da verificare",
+  "posizione": {
+    "lat": 21.1625,
+    "lng": -86.8023
+  },
+  "mappa": "catamarán Isla Mujeres Playa Tortugas, Cancún",
+  "fuso": "America/Cancun",
+  "aurora": "Giornata da \"barca dei sogni\" per i social: acqua blu, tuffi dal ponte e foto sul bordo dello scafo. L'open bar è affare da adulti: tu avrai succhi e analcolici e il compito di scegliere la musica, che è già un bel potere.",
+  "etichette": [
+    "sargassum",
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/catamarano-isla-mujeres/1.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_Glimpse_of_Isla_Mujeres,_Mexico_(41791699070).jpg"
+    },
+    {
+      "file": "foto/catamarano-isla-mujeres/2.webp",
+      "autore": "Kirt Edblom from Albany, Oregon, United States",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Garrafon_Natural_Reef_Park_(8952685696).jpg"
+    },
+    {
+      "file": "foto/catamarano-isla-mujeres/3.webp",
+      "autore": "Yosef Ben Melamed",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Isla_Mujeres_Sea.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "AQBWlZrHO5s",
+      "titolo": "Catamarano a Isla Mujeres da Cancún: costi reali"
+    },
+    {
+      "id": "bLkDHTtQ7Dw",
+      "titolo": "Isla Mujeres in catamarano, il tour completo in 4K"
+    }
+  ]
+}

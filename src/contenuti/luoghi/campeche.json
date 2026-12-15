@@ -43,9 +43,15 @@
     },
     {
       "file": "foto/campeche/2.webp",
-      "autore": "Oogstweg",
-      "licenza": "CC BY-SA 4.0",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Lorencillo_in_Campeche.jpg"
+      "autore": "Vladimir Herman Miguel",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:San_Francisco_de_Campeche.JPG"
+    },
+    {
+      "file": "foto/campeche/3.webp",
+      "autore": "Vladimir Herman Miguel El Agorista",
+      "licenza": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Campeche_City.JPG"
     }
   ],
   "video": [

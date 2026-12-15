@@ -1,0 +1,63 @@
+{
+  "slug": "tartarughe-uova",
+  "nome": "Tartarughe che depongono le uova",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "F",
+  "numero": 49,
+  "zona": "Akumal / Riviera Maya",
+  "durata": "2–3 ore di sera",
+  "costo": "~500–1.200 pesos a testa (circa 25–60 €) o contributo al programma di tutela",
+  "descrizione": "Di notte, sulle spiagge riservate, si può assistere con una guida alla deposizione delle uova delle tartarughe marine, uno dei momenti più emozionanti della natura. Ad agosto la stagione è in pieno corso, ma l'osservazione è ammessa solo con tour autorizzati e rispettosi.",
+  "curiosita": "La temperatura della sabbia decide il sesso dei piccoli: più è calda, più nascono femmine. Da ogni nido, dopo circa 50–60 giorni, escono decine di piccoli che corrono verso il mare, e solo pochi arriveranno all'età adulta.",
+  "daSapere": [
+    "Sulle spiagge della Riviera Maya depongono soprattutto la tartaruga verde e la caretta, di solito da maggio a ottobre.",
+    "Le tartarughe sono protette: disturbarle, toccarle o prendere le uova è vietato e punito.",
+    "Le uova vengono spesso spostate dai biologi in recinti protetti, per metterle al sicuro da predatori e luci.",
+    "I tour autorizzati portano pochi partecipanti, senza luci e senza flash."
+  ],
+  "consigli": [
+    "Andateci solo con tour autorizzati: diffidate di chi vi porta in spiaggia di notte senza permessi.",
+    "Niente luci, niente flash, niente telefono acceso: seguite sempre le istruzioni della guida.",
+    "Portate repellente per le zanzare e un maglioncino leggero: sulla spiaggia di notte può rinfrescare.",
+    "Non c'è garanzia di vedere una deposizione: a volte si vedono i nidi o le schiuse di piccoli."
+  ],
+  "orari": "Di sera, dopo il tramonto, su prenotazione: da verificare",
+  "posizione": {
+    "lat": 20.396,
+    "lng": -87.315
+  },
+  "mappa": "tortugas marinas Akumal, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Un'ora di silenzio, buio e telefono in tasca: per una volta è la natura a stare sotto i riflettori. Come in \"Alla ricerca di Nemo\", le tartarughe fanno tutto con calma, e tu fai lo stesso senza fretta.",
+  "etichette": [
+    "in-stagione",
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/tartarughe-uova/1.webp",
+      "autore": "Charles J. Sharp",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+    },
+    {
+      "file": "foto/tartarughe-uova/2.webp",
+      "autore": "Brocken Inaglory",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_is_going_for_the_air_edit.jpg"
+    },
+    {
+      "file": "foto/tartarughe-uova/3.webp",
+      "autore": "P.Lindgren",
+      "licenza": "CC BY-SA 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle_grazing_seagrass.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "dRm9BmoAWQo",
+      "titolo": "Snorkeling con le tartarughe e deposizione ad Akumal"
+    }
+  ]
+}

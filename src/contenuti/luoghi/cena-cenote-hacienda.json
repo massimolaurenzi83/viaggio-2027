@@ -1,0 +1,62 @@
+{
+  "slug": "cena-cenote-hacienda",
+  "nome": "Cena in un cenote o in una hacienda",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 60,
+  "zona": "Yucatán",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~600–1.500 pesos a testa (30–75 €)",
+  "descrizione": "Una cena in un locale fuori dall'ordinario: in una hacienda coloniale tra giardini e vecchie macine, o in un ristorante scavato dentro un cenote, con acqua turchese e luci soffuse. Si mangia cucina yucateca in un'atmosfera speciale.",
+  "curiosita": "Le haciendas dello Yucatán nacquero come fattorie per l'henequén, una fibra d'agave detta \"oro verde\": alcune sono oggi hotel e ristoranti.",
+  "daSapere": [
+    "Nello Yucatán esistono ristoranti all'interno di cenote e grotte, con cena a lume di candela.",
+    "Le haciendas ristrutturate offrono menu tipici con ingredienti locali.",
+    "La prenotazione è quasi sempre obbligatoria, soprattutto per la sera.",
+    "I prezzi sono più alti di quelli di un ristorante normale."
+  ],
+  "consigli": [
+    "Prenotate con anticipo e verificate se c'è un dress code.",
+    "Ad agosto portate repellente per le zanzare e un maglioncino leggero per le grotte, dove l'umidità è alta.",
+    "Chiedete un tavolo con vista sull'acqua o sul giardino.",
+    "Verificate la strada: alcune haciendas sono fuori città e di sera conviene un trasporto organizzato."
+  ],
+  "posizione": {
+    "lat": 21.05,
+    "lng": -89.63
+  },
+  "mappa": "cena hacienda cenote restaurante Mérida, Yucatán",
+  "aurora": "Cena a lume di candela in una grotta con l'acqua turchese: sembra la location di un videogioco di avventura. Metti la foto di rito, ma ricordati di mangiare finché è caldo.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/cena-cenote-hacienda/1.webp",
+      "autore": "Magister Mathematicae",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Hacienda_Yaxcopoil_(3).jpg"
+    },
+    {
+      "file": "foto/cena-cenote-hacienda/2.webp",
+      "autore": "Bruno Rijsman",
+      "licenza": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Hacienda_Yaxcopoil_(Mexico,_December_2019)_-_14_(50092300048).jpg"
+    },
+    {
+      "file": "foto/cena-cenote-hacienda/3.webp",
+      "autore": "Ekehnel (Emil Kehnel)",
+      "licenza": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Mexico_Cenotes.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "55APjA8VrH4",
+      "titolo": "Ristorante dentro un cenote"
+    },
+    {
+      "id": "s7xom3LsZfw",
+      "titolo": "Cenote di una hacienda in Yucatán"
+    }
+  ]
+}

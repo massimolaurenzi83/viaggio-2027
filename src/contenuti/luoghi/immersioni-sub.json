@@ -1,0 +1,66 @@
+{
+  "slug": "immersioni-sub",
+  "nome": "Immersioni nei cenote o a Cozumel",
+  "paese": "mx",
+  "categoria": "luogo",
+  "sezione": "F",
+  "numero": 47,
+  "zona": "Tulum / Cozumel",
+  "durata": "Mezza giornata o una giornata",
+  "costo": "~1.800–3.500 pesos a testa (circa 90–175 €)",
+  "descrizione": "Si scende sott'acqua in uno dei posti più spettacolari del pianeta: nei cenote, tra stalattiti e raggi di luce, o sulle barriere di Cozumel, tra pesci tropicali e correnti dolci. Chi ha il brevetto sceglie un'immersione guidata; chi non ce l'ha può provare un battesimo con un istruttore.",
+  "curiosita": "In alcuni cenote si incontra l'aloclino, lo strato in cui l'acqua dolce si mescola a quella salata: la vista si offusca come se si nuotasse dentro una nebbia.",
+  "daSapere": [
+    "Per immergersi in autonomia serve un brevetto riconosciuto, come l'Open Water; senza brevetto si può fare un battesimo (\"discover scuba\") con istruttore e a bassa profondità.",
+    "C'è un'età minima, di solito intorno ai 10 anni per il battesimo e ai 10–12 per i corsi; i minori hanno limiti di profondità e vogliono il consenso dei genitori.",
+    "Nei cenote i turisti si immergono nella zona con luce naturale (\"caverna\"); le grotte profonde sono solo per subacquei con brevetto speciale.",
+    "Cozumel è famosa per le immersioni \"in deriva\": la corrente porta il gruppo lungo la barriera."
+  ],
+  "consigli": [
+    "Prenotate solo con centri certificati e con istruttori che parlino una lingua che capite.",
+    "Non volate nelle 18–24 ore dopo un'immersione: tenetelo presente per il rientro in Italia.",
+    "Dite sempre onestamente la vostra esperienza e controllate la salute: raffreddore o orecchie tappate sono motivo per rimandare.",
+    "Ad agosto in mare c'è più mare mosso e in alcune stagioni possono arrivare tempeste: controllate le condizioni il giorno prima."
+  ],
+  "orari": "Immersioni di solito al mattino, su prenotazione: da verificare",
+  "posizione": {
+    "lat": 20.423,
+    "lng": -86.9223
+  },
+  "mappa": "diving Cozumel, Quintana Roo",
+  "fuso": "America/Cancun",
+  "aurora": "Un documentario di BBC Earth, ma in prima fila e con le bolle che salgono. Sotto l'acqua si comunica a gesti: finalmente puoi dire \"tutto ok\" senza che qualcuno ti chieda di spiegare.",
+  "etichette": [
+    "orari-da-verificare"
+  ],
+  "foto": [
+    {
+      "file": "foto/immersioni-sub/1.webp",
+      "autore": "Matthew T Rader",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Scuba_Divers_in_Cozumel,_Mexico_swimming_through_a_coral_cave.jpg"
+    },
+    {
+      "file": "foto/immersioni-sub/2.webp",
+      "autore": "dronepicr",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Tauchen_in_den_Zenoten_in_Mexiko_(41791831330).jpg"
+    },
+    {
+      "file": "foto/immersioni-sub/3.webp",
+      "autore": "Matthew T Rader",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Arrecifes_de_Cozumel_National_Park.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "SjENpYD_bMw",
+      "titolo": "Immersione in un cenote del Messico in 4K"
+    },
+    {
+      "id": "99z8JgxdDmc",
+      "titolo": "Immersioni nei cenote con Jonathan Bird"
+    }
+  ]
+}

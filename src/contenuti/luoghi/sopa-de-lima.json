@@ -1,0 +1,56 @@
+{
+  "slug": "sopa-de-lima",
+  "nome": "Sopa de lima",
+  "paese": "mx",
+  "categoria": "cibo",
+  "sezione": "G",
+  "numero": 53,
+  "zona": "Yucatán",
+  "durata": "Uno spuntino o un pasto",
+  "costo": "~80–130 pesos la porzione (4–6,50 €)",
+  "descrizione": "Una zuppa di brodo di pollo profumato dal lime yucateco, con pollo sfilacciato, pezzetti di tortilla fritta e una spruzzata di lime. È fresca, leggera e un po' acida: perfetta anche con il caldo.",
+  "curiosita": "Il lime usato è un agrume locale dalla scorza profumata e dal sapore meno aspro del limone: si aggiunge alla fine, proprio per mantenere il profumo.",
+  "daSapere": [
+    "Il brodo ha spezie come origano, cumino e a volte un pizzico di habanero.",
+    "Le strisce di tortilla fritta danno croccantezza, come i crostini nella zuppa.",
+    "È un piatto da pranzo comune in tutte le case e nei ristoranti tradizionali.",
+    "Spesso si serve con una salsa di habanero a parte."
+  ],
+  "consigli": [
+    "Ordinatela al pranzo, quando è preparata fresca.",
+    "Spremete il lime solo al momento di mangiare.",
+    "Provate nei ristoranti di cucina yucateca di Mérida e Valladolid.",
+    "Chiedete la salsa piccante a parte."
+  ],
+  "posizione": {
+    "lat": 20.9674,
+    "lng": -89.6237
+  },
+  "mappa": "sopa de lima restaurante Mérida centro, Yucatán",
+  "aurora": "Pensa a un brodo di pollo, ma con lo stile da vacanza: croccante, acido e profumato. Se vuoi fare la \"critica gastronomica\", dai un voto al lime.",
+  "etichette": [],
+  "foto": [
+    {
+      "file": "foto/sopa-de-lima/1.webp",
+      "autore": "Sharon Hahn Darlin",
+      "licenza": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sopa_de_lima_(Yucatan_chicken_lime_soup),_restaurante_Amaro,_Merida,_Yucatan,_Mexico.jpg"
+    },
+    {
+      "file": "foto/sopa-de-lima/2.webp",
+      "autore": "Isaacvp",
+      "licenza": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sopa_de_lima_yucateca_en_Mercado_Santa_Anita_de_M%C3%A9rida_01.jpg"
+    }
+  ],
+  "video": [
+    {
+      "id": "UncSjFkj9GE",
+      "titolo": "La sopa de lima originale di Halachó"
+    },
+    {
+      "id": "psQzadAkK9g",
+      "titolo": "Sopa de lima, cucina yucateca"
+    }
+  ]
+}
