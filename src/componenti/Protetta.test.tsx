@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { beforeEach, describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider, useLocation } from 'react-router'
 import Protetta from './Protetta'
@@ -16,6 +16,21 @@ function apri() {
 }
 
 describe('Protetta', () => {
+  beforeEach(() => sessionStorage.clear())
+
+  it('trailer non disattivato: a ogni apertura dell\'app parte il trailer, ma una volta sola per apertura', () => {
+    sessione.mockReturnValue({ stato: 'pronto', partecipante: { id: 'p', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: 'sun', preferenze: {}, trailerVisto: false }, riprova: vi.fn() })
+    apri()
+    expect(screen.getByTestId('dove')).toHaveTextContent('/trailer')
+  })
+
+  it('trailer già visto in questa apertura: si entra nell\'app', () => {
+    sessionStorage.setItem('viaggio-2027:trailer-aperto', '1')
+    sessione.mockReturnValue({ stato: 'pronto', partecipante: { id: 'p', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: 'sun', preferenze: {}, trailerVisto: false }, riprova: vi.fn() })
+    apri()
+    expect(screen.getByText('Ciao Aurora')).toBeInTheDocument()
+  })
+
   it('con un partecipante collegato mostra il contenuto', () => {
     sessione.mockReturnValue({ stato: 'pronto', partecipante: { id: 'p', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: 'sun', preferenze: {}, trailerVisto: true }, riprova: vi.fn() })
     apri()

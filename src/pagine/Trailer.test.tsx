@@ -28,7 +28,7 @@ function apri(api = apiFinta()) {
 
 describe('Trailer', () => {
   beforeEach(() => {
-    localStorage.clear()
+    localStorage.clear(); sessionStorage.clear(); aggiorna.mockReset()
     vi.stubGlobal('AudioContext', ContestoAudioFinto)
     musica.avvia.mockReset(); musica.sposta.mockReset(); musica.ferma.mockReset()
     musica.avvia.mockResolvedValue({ sposta: musica.sposta, ferma: musica.ferma })
@@ -59,12 +59,32 @@ describe('Trailer', () => {
     expect(await screen.findByText(/5 viaggiatori/)).toBeInTheDocument()
   })
 
-  it('"Salta" segna il trailer come visto e porta a "Chi sei" se manca l\'avatar', async () => {
+  it('"Salta" senza spunta: il trailer tornerà alla prossima apertura (segna solo questa) e porta a "Chi sei" se manca l\'avatar', async () => {
     const api = apri()
+    expect(screen.getByRole('checkbox', { name: /Non mostrarlo più all'apertura/ })).not.toBeChecked()
     fireEvent.click(screen.getByRole('button', { name: /Salta/ }))
     await waitFor(() => expect(screen.getByText('chi sei')).toBeInTheDocument())
-    expect(api.salvaProfilo).toHaveBeenCalledWith(expect.objectContaining({ trailerVisto: true, avatar: null }))
+    expect(api.salvaProfilo).not.toHaveBeenCalled()
+    expect(sessionStorage.getItem('viaggio-2027:trailer-aperto')).toBe('1')
+  })
+
+  it('con la spunta "Non mostrarlo più" non riparte più all\'apertura', async () => {
+    const api = apri()
+    fireEvent.click(screen.getByRole('checkbox', { name: /Non mostrarlo più all'apertura/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Salta/ }))
+    await waitFor(() => expect(api.salvaProfilo).toHaveBeenCalledWith(expect.objectContaining({ trailerVisto: true })))
     expect(aggiorna).toHaveBeenCalledWith({ trailerVisto: true })
+  })
+
+  it('chi l\'aveva disattivato e lo rivede dalla Home trova la spunta: togliendola torna a ogni apertura', async () => {
+    partecipante = { ...partecipante, avatar: 'sun', trailerVisto: true }
+    const api = apri()
+    const spunta = screen.getByRole('checkbox', { name: /Non mostrarlo più all'apertura/ })
+    expect(spunta).toBeChecked()
+    fireEvent.click(spunta)
+    fireEvent.click(screen.getByRole('button', { name: /Salta/ }))
+    await waitFor(() => expect(api.salvaProfilo).toHaveBeenCalledWith(expect.objectContaining({ trailerVisto: false })))
+    partecipante = { ...partecipante, avatar: null, trailerVisto: false }
   })
 
   it('chi ha già l\'avatar torna alla Home', async () => {

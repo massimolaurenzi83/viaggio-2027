@@ -9,6 +9,7 @@ import { useApiVoti } from '../lib/ApiVotiContext'
 import { urlFoto } from '../lib/luogo'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 import { useMusica } from '../riepilogo/useMusica'
+import { segnaTrailerVisto } from '../lib/trailer'
 
 const PARTENZA = new Date('2027-08-15T00:00:00+02:00')
 const FOTO_NY = ['empire-state-building', 'statua-della-liberta-ellis-island', 'ponte-di-brooklyn', 'times-square', 'central-park']
@@ -58,6 +59,8 @@ export default function Trailer() {
   const naviga = useNavigate()
   const [n, setN] = useState(0)
   const finito = useRef(false)
+  // Spunta "Non mostrarlo più all'apertura": è il campo trailerVisto del profilo.
+  const [nonPiu, setNonPiu] = useState(!!partecipante?.trailerVisto)
 
   const scene = useMemo<Scena[]>(() => {
     const ny = scegliFoto(FOTO_NY, 'ny', 3)
@@ -116,12 +119,15 @@ export default function Trailer() {
   const fine = useCallback(async () => {
     if (finito.current || !partecipante) return
     finito.current = true
-    try {
-      await api.salvaProfilo({ avatar: partecipante.avatar, colore: partecipante.colore, preferenze: partecipante.preferenze, trailerVisto: true })
-    } catch { /* se non si salva, il trailer ricomparirà: nessun danno */ }
-    aggiorna({ trailerVisto: true })
+    segnaTrailerVisto()
+    if (nonPiu !== partecipante.trailerVisto) {
+      try {
+        await api.salvaProfilo({ avatar: partecipante.avatar, colore: partecipante.colore, preferenze: partecipante.preferenze, trailerVisto: nonPiu })
+      } catch { /* se non si salva, resta la scelta di prima: nessun danno */ }
+      aggiorna({ trailerVisto: nonPiu })
+    }
     naviga(partecipante.avatar ? '/' : '/chi-sei', { replace: true })
-  }, [api, aggiorna, naviga, partecipante])
+  }, [api, aggiorna, naviga, partecipante, nonPiu])
 
   const ultima = n === scene.length - 1
   useEffect(() => {
@@ -170,6 +176,11 @@ export default function Trailer() {
         {suona ? <Volume2 size={18} /> : <><VolumeX size={18} className="text-white/70" />{!muto && <span>Tocca per la musica</span>}</>}
       </button>
 
+      <label onClick={(e) => e.stopPropagation()} className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur">
+        <input type="checkbox" checked={nonPiu} onChange={(e) => setNonPiu(e.target.checked)} className="size-4 accent-fucsia" />
+        Non mostrarlo più all'apertura
+      </label>
+
       <AnimatePresence mode="wait">
         <motion.div
           key={n}
@@ -181,7 +192,7 @@ export default function Trailer() {
           {ultima ? (
             <div className="px-8 text-center">
               <TitoloGradiente className="text-7xl">Pronti?</TitoloGradiente>
-              <p className="mt-4 text-lg text-white/80">Prima di tutto: chi sei tu?</p>
+              <p className="mt-4 text-lg text-white/80">{partecipante?.avatar ? 'Bentornato a bordo.' : 'Prima di tutto: chi sei tu?'}</p>
               <motion.button
                 type="button"
                 onClick={() => void fine()}
@@ -189,7 +200,7 @@ export default function Trailer() {
                 animate={{ scale: [1, 1.06, 1] }}
                 transition={{ repeat: Infinity, duration: 1.6 }}
               >
-                Iniziamo
+                {partecipante?.avatar ? 'Entra' : 'Iniziamo'}
               </motion.button>
             </div>
           ) : (
