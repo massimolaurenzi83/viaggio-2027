@@ -86,6 +86,7 @@ export const apiVotiDemo: ApiConAscolto = {
   disattivati: async () => new Set<string>(),
   luoghiAdmin: async () => LUOGHI.map((l) => ({ slug: l.slug, paese: l.paese, categoria: l.categoria, attivo: true })),
   salvaProfilo: async (p) => { Object.assign(profilo, p) },
+  mioConsiglio: async () => '/consiglio/film-adulti-01',
   ascolta: (f) => { ascoltatoriVoti.add(f); return () => ascoltatoriVoti.delete(f) },
 }
 

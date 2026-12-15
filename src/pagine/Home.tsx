@@ -7,6 +7,7 @@ import type { Paese } from '../contenuti/tipi'
 import { urlFoto } from '../lib/luogo'
 import { useVoti } from '../lib/useVoti'
 import CuriositaDelGiorno from '../componenti/CuriositaDelGiorno'
+import ConsiglioSettimana from '../componenti/ConsiglioSettimana'
 import TitoloGradiente from '../componenti/TitoloGradiente'
 
 const PARTENZA = new Date('2027-08-15T00:00:00+02:00')
@@ -89,6 +90,8 @@ export default function Home({ nome, isAdmin = false }: { nome: string; isAdmin?
           </Link>
         </div>
       </motion.section>
+
+      <ConsiglioSettimana />
 
       <CuriositaDelGiorno />
 

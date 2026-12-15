@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowRight, Bell, BookOpen, Check, Headphones, Languages, MapPin } from 'lucide-react'
+import { ArrowRight, Bell, BookOpen, Check, Clapperboard, Headphones, Languages, MapPin } from 'lucide-react'
 import { useSessione } from '../lib/SessioneContext'
 import { useApiVoti } from '../lib/ApiVotiContext'
 import { chiediPermesso, disiscrivi, iscrivi, pushSupportato } from '../push/push'
@@ -9,13 +9,14 @@ import TitoloGradiente from '../componenti/TitoloGradiente'
 import Pagina from '../componenti/Pagina'
 import Avatar, { AVATAR, COLORI } from '../componenti/Avatar'
 
-type Preferenze = { notifiche: boolean; parole: boolean; promemoria: boolean; posizione: boolean; audioguida: 'classica' | 'express' }
-const PREDEFINITE: Preferenze = { notifiche: true, parole: true, promemoria: true, posizione: false, audioguida: 'classica' }
+type Preferenze = { notifiche: boolean; parole: boolean; promemoria: boolean; consigli: boolean; posizione: boolean; audioguida: 'classica' | 'express' }
+const PREDEFINITE: Preferenze = { notifiche: true, parole: true, promemoria: true, consigli: true, posizione: false, audioguida: 'classica' }
 
 const INTERRUTTORI: { chiave: Exclude<keyof Preferenze, 'audioguida'>; titolo: string; sotto: string; icona: typeof Bell }[] = [
   { chiave: 'notifiche', titolo: 'Notifiche', sotto: 'Modifiche al viaggio e messaggi del gruppo', icona: Bell },
   { chiave: 'parole', titolo: 'Parole del giorno', sotto: 'Slang americano e spagnolo messicano, a sorpresa', icona: Languages },
   { chiave: 'promemoria', titolo: 'Promemoria', sotto: 'Prenotazioni e voti da finire', icona: BookOpen },
+  { chiave: 'consigli', titolo: 'Consigli del venerdì', sotto: 'Un film, una canzone o un luogo per prepararsi al viaggio', icona: Clapperboard },
   { chiave: 'posizione', titolo: 'Posizione per i check-in', sotto: 'Solo quando l\'app è aperta', icona: MapPin },
 ]
 
@@ -35,7 +36,7 @@ export default function ChiSei() {
     if (!avatar) return
     setSalvo(true); setErrore(false)
     // Il permesso per le notifiche va chiesto subito, dentro il tocco (iPhone lo richiede).
-    const vuoleNotifiche = pref.notifiche || pref.parole || pref.promemoria
+    const vuoleNotifiche = pref.notifiche || pref.parole || pref.promemoria || pref.consigli
     const permesso = vuoleNotifiche && pushSupportato() ? chiediPermesso() : null
     try {
       await api.salvaProfilo({ avatar, colore, preferenze: pref, trailerVisto: true })

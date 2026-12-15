@@ -68,4 +68,25 @@ describe('Home', () => {
     apri()
     expect(screen.queryByRole('link', { name: /Salva l'app/ })).not.toBeInTheDocument()
   })
+
+  it('il consiglio della settimana: film o musica aprono la sua pagina, il luogo la sua scheda', async () => {
+    ambiente.mockReturnValue({ os: 'altro', installata: false, browserInterno: false })
+    apri(false, apiFinta({ mioConsiglio: vi.fn(async () => '/consiglio/film-adulti-01') }))
+    const link = await screen.findByRole('link', { name: /Il consiglio della settimana.*Colazione da Tiffany/ })
+    expect(link).toHaveAttribute('href', '/consiglio/film-adulti-01')
+  })
+
+  it('il consiglio della settimana può essere un luogo', async () => {
+    ambiente.mockReturnValue({ os: 'altro', installata: false, browserInterno: false })
+    apri(false, apiFinta({ mioConsiglio: vi.fn(async () => '/luogo/cenote-suytun') }))
+    expect(await screen.findByRole('link', { name: /Il consiglio della settimana.*Cenote Suytun/ })).toHaveAttribute('href', '/luogo/cenote-suytun')
+  })
+
+  it('senza consigli (voto non finito) il riquadro non c\'è', async () => {
+    ambiente.mockReturnValue({ os: 'altro', installata: false, browserInterno: false })
+    const api = apiFinta()
+    apri(false, api)
+    await vi.waitFor(() => expect(api.mioConsiglio).toHaveBeenCalled())
+    expect(screen.queryByText(/Il consiglio della settimana/)).toBeNull()
+  })
 })
