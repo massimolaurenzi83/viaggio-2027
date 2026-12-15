@@ -37,6 +37,19 @@ describe('push', () => {
     expect(sub.unsubscribe).toHaveBeenCalled()
   })
 
+  it('rinnovo all\'apertura: con permesso dato e notifiche volute riscrive l\'iscrizione; altrimenti niente; mai errori', async () => {
+    const { rinnovaIscrizione } = await conPush()
+    const rpc = vi.fn(async () => ({ error: null }))
+    await rinnovaIscrizione(true, rpc)
+    expect(rpc).not.toHaveBeenCalled() // permesso ancora da chiedere: non si chiede fuori da un tocco
+    vi.stubGlobal('Notification', { permission: 'granted' })
+    await rinnovaIscrizione(false, rpc)
+    expect(rpc).not.toHaveBeenCalled()
+    await rinnovaIscrizione(true, rpc)
+    expect(rpc).toHaveBeenCalledWith('iscrivi_push', expect.objectContaining({ p_endpoint: 'https://push/1' }))
+    await expect(rinnovaIscrizione(true, async () => ({ error: { message: 'giù' } }))).resolves.toBeUndefined()
+  })
+
   it('segnalaAscolto non fa mai esplodere niente', async () => {
     const { segnalaAscolto } = await import('./push')
     expect(() => segnalaAscolto(3.2, () => { throw new Error('niente rete') })).not.toThrow()

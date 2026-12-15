@@ -29,6 +29,15 @@ export async function iscrivi(rpc: Rpc = rpcPredefinita): Promise<void> {
   if (r.error) throw new Error(r.error.message)
 }
 
+/**
+ * All'apertura dell'app: se il permesso c'è già e le notifiche sono volute, riscrive l'iscrizione.
+ * Recupera un'iscrizione fallita senza rete o cambiata dal telefono. Non chiede mai il permesso e non dà errori.
+ */
+export async function rinnovaIscrizione(vuole: boolean, rpc: Rpc = rpcPredefinita): Promise<void> {
+  if (!vuole || !pushSupportato() || Notification.permission !== 'granted') return
+  try { await iscrivi(rpc) } catch { /* riprova alla prossima apertura */ }
+}
+
 export async function disiscrivi(rpc: Rpc = rpcPredefinita): Promise<void> {
   if (!pushSupportato()) return
   const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription()

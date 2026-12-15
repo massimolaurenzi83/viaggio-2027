@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Navigate } from 'react-router'
 import { useSessione } from '../lib/SessioneContext'
+import { rinnovaIscrizione } from '../push/push'
 import type { Partecipante } from '../lib/sessione'
 import AvvisoRete from './AvvisoRete'
 import AvvisoServer from './AvvisoServer'
@@ -10,8 +11,18 @@ import Pagina from './Pagina'
  * Mostra il contenuto solo a un dispositivo collegato a un partecipante.
  * Alla prima apertura porta al trailer e poi a "Chi sei" (pagine che usano `primaApertura` per non rimandare a sé stesse).
  */
+let rinnovata = false
+
 export default function Protetta({ children, primaApertura = false }: { children: (p: Partecipante) => ReactNode; primaApertura?: boolean }) {
   const { stato, partecipante, riprova, offline } = useSessione()
+  const pref = partecipante?.preferenze
+  const vuole = !!(pref && (pref.notifiche || pref.parole || pref.promemoria))
+  // Una volta per apertura dell'app: rinnova l'iscrizione alle notifiche (se era fallita o il telefono l'ha cambiata).
+  useEffect(() => {
+    if (stato !== 'pronto' || !vuole || rinnovata) return
+    rinnovata = true
+    void rinnovaIscrizione(true)
+  }, [stato, vuole])
   if (stato === 'ospite') return <Navigate to="/accedi" replace />
   if (stato === 'errore') return <Pagina><AvvisoServer onRiprova={riprova} /></Pagina>
   if (stato === 'pronto' && partecipante) {
