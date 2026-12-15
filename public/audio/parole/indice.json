@@ -1,0 +1,114 @@
+{
+  "en-fuhgeddaboudit": {
+    "durata": 1,
+    "hash": "8d0b1b38f7d9f313"
+  },
+  "en-bodega": {
+    "durata": 0.9,
+    "hash": "938db8107805e12b"
+  },
+  "en-schmear": {
+    "durata": 0.7,
+    "hash": "ece127f9f1c6cbd0"
+  },
+  "en-grab-a-slice": {
+    "durata": 1.4,
+    "hash": "570177eaa512c688"
+  },
+  "en-to-go": {
+    "durata": 1.5,
+    "hash": "d92b94f912418e73"
+  },
+  "en-check-please": {
+    "durata": 1.5,
+    "hash": "e61ddbe3f9d2285a"
+  },
+  "en-no-cap": {
+    "durata": 1.1,
+    "hash": "aefc0c94899d1a80"
+  },
+  "en-lowkey": {
+    "durata": 0.7,
+    "hash": "6e3f589e01609d4d"
+  },
+  "en-the-city": {
+    "durata": 0.9,
+    "hash": "abb84021255989dd"
+  },
+  "en-subway": {
+    "durata": 1.9,
+    "hash": "405ac204dd660ecc"
+  },
+  "es-que-onda": {
+    "durata": 1,
+    "hash": "fc75f3d88f3f1933"
+  },
+  "es-chido": {
+    "durata": 1.1,
+    "hash": "a6f2b5783ee653d9"
+  },
+  "es-padre": {
+    "durata": 1.2,
+    "hash": "3a5e49ee4c30e2fa"
+  },
+  "es-provecho": {
+    "durata": 1,
+    "hash": "f20d7ab02073836c"
+  },
+  "es-sin-picante": {
+    "durata": 2.2,
+    "hash": "c86a16b9fdbb1d30"
+  },
+  "es-la-cuenta": {
+    "durata": 1.8,
+    "hash": "91ca074a032a4802"
+  },
+  "es-descuento": {
+    "durata": 1.8,
+    "hash": "b9e2d68c3df13c7a"
+  },
+  "es-cuanto-cuesta": {
+    "durata": 1.3,
+    "hash": "3227bab487f7b60a"
+  },
+  "es-ahorita": {
+    "durata": 0.9,
+    "hash": "be1ed356e96102f0"
+  },
+  "es-aguas": {
+    "durata": 0.9,
+    "hash": "e1a6317ce79e2a20"
+  },
+  "es-neta": {
+    "durata": 0.8,
+    "hash": "c5ecb354c7e91e6d"
+  },
+  "es-buen-dia": {
+    "durata": 1,
+    "hash": "dc41eeda072a0d96"
+  },
+  "yua-maalob": {
+    "durata": 0.9,
+    "hash": "b875179cf5d9052a"
+  },
+  "yua-bix-a-beel": {
+    "durata": 1.2,
+    "hash": "d36278c7a30d8d78"
+  },
+  "yua-dios-bootik": {
+    "durata": 1.1,
+    "hash": "44769f85f1943e3c"
+  },
+  "yua-tsonot": {
+    "durata": 0.9,
+    "hash": "399aacf692d382e9"
+  },
+  "yua-ki": {
+    "durata": 0.5,
+    "hash": "551b2b3e290695ec"
+  },
+  "yua-ja": {
+    "durata": 0.5,
+    "hash": "cf393fec817044c5"
+  }
+}
