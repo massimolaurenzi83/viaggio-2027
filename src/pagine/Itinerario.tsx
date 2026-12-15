@@ -78,8 +78,8 @@ export default function Itinerario() {
   const [problema, setProblema] = useState<string | null>(null)
 
   useEffect(() => {
-    setClassifica(null); setEsito(null)
-    apiVoti.classifica(paese).then(setClassifica, () => setClassifica([]))
+    setClassifica(null); setEsito(null); setProblema(null)
+    apiVoti.classifica(paese).then(setClassifica, () => { setClassifica([]); setProblema('Non riesco a leggere i voti: controlla la connessione e riapri la pagina.') })
   }, [apiVoti, paese])
 
   const mie = useMemo(() => voci.filter((v) => v.paese === paese), [voci, paese])

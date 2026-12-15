@@ -40,6 +40,13 @@ describe('I miei voti', () => {
     await waitFor(() => expect(api.usaJolly).toHaveBeenCalledWith('pizza'))
   })
 
+  it('togliere il jolly senza rete lo dice invece di non fare nulla', async () => {
+    apri(apiFinta({ mieiJolly: vi.fn(async () => ({ ny: 'pizza' })), togliJolly: vi.fn(async () => { throw new Error('rete') }) }))
+    const carta = await screen.findByRole('group', { name: 'Pizza newyorkese' })
+    fireEvent.click(await within(carta).findByRole('button', { name: /Il tuo jolly/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Jolly non tolto/)
+  })
+
   it('se il voto non è segreto mostra i voti degli altri', async () => {
     apri(apiFinta({
       classifica: vi.fn(async () => [{ slug: 'pizza', categoria: 'cibo', punteggio: 5, imperdibili: 0, votanti: 1, jolly: [], voti: [{ nome: 'Biagio', valore: 5 }] }]),

@@ -75,7 +75,7 @@ export default function MieiVoti() {
                 <button
                   type="button"
                   disabled={chiusa}
-                  onClick={() => void (mio === l.slug ? api.togliJolly(paese).then(ricarica) : jollySu(l.slug))}
+                  onClick={() => void (mio === l.slug ? api.togliJolly(paese).then(ricarica, () => setMessaggio('Jolly non tolto: controlla la connessione e riprova.')) : jollySu(l.slug))}
                   className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider ${mio === l.slug ? 'bg-turchese text-notte' : 'bg-notte text-white/60 ring-1 ring-white/15'}`}
                 >
                   {mio === l.slug ? 'Il tuo jolly' : 'Usa il jolly'}

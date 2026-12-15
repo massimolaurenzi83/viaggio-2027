@@ -45,6 +45,13 @@ describe('Itinerario', () => {
     expect(punteggi).toEqual({ 'empire-state-building': 18, pizza: 7 })
   })
 
+  it('se i voti non si leggono lo dice e non genera un itinerario vuoto', async () => {
+    const { it: api } = apri({ voti: apiFinta({ classifica: vi.fn(async () => { throw new Error('rete') }) }) })
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Non riesco a leggere i voti/)
+    expect(screen.queryByRole('button', { name: /Genera l'itinerario/ })).toBeNull()
+    expect(api.salva).not.toHaveBeenCalled()
+  })
+
   it('le copertine mostrano giorno e data (15/08/2027 è domenica)', async () => {
     apri({ it: apiItinerarioFinta({ voci: vi.fn(async () => VOCI) }) })
     expect(await screen.findByRole('link', { name: 'Giorno 1, dom 15 agosto' })).toHaveAttribute('href', '/giorno/ny/1')
