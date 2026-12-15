@@ -13,7 +13,7 @@ describe('Curiosità del giorno', () => {
     const c = curiositaDelGiorno('2027-03-01')
     const router = createMemoryRouter([{ path: '/', element: <CuriositaDelGiorno oggi="2027-03-01" /> }])
     render(<RouterProvider router={router} />)
-    const link = screen.getByRole('link', { name: new RegExp(c.nome) })
+    const link = screen.getByRole('link', { name: new RegExp(c.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })
     expect(link).toHaveAttribute('href', `/luogo/${c.slug}`)
     expect(link).toHaveTextContent(c.testo.slice(0, 20))
   })
