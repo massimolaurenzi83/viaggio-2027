@@ -27,11 +27,14 @@ export function descriviMeteo(codice: number): { testo: string; emoji: string } 
   return { testo: 'Temporale', emoji: '⛈️' }
 }
 
-/** Scarica le previsioni; senza rete restituisce l'ultima copia salvata per quel luogo. */
+/** Scarica le previsioni (al massimo 8 s); senza rete restituisce l'ultima copia salvata per quel luogo. */
 export async function caricaMeteo(lat: number, lng: number, fuso: string, invia: typeof fetch = fetch): Promise<Risposta | null> {
   const chiave = `viaggio-2027:meteo:${lat},${lng}`
   try {
-    const r = await invia(urlMeteo(lat, lng, fuso))
+    // In roaming con poco segnale la richiesta può restare appesa: dopo 8 s si usa la copia salvata.
+    const ac = new AbortController()
+    const t = setTimeout(() => ac.abort(), 8000)
+    const r = await invia(urlMeteo(lat, lng, fuso), { signal: ac.signal }).finally(() => clearTimeout(t))
     if (!r.ok) throw new Error(String(r.status))
     const j = (await r.json()) as Risposta
     try { localStorage.setItem(chiave, JSON.stringify(j)) } catch { /* niente */ }

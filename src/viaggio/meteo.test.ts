@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { descriviMeteo, meteoAllOra, urlMeteo } from './meteo'
+import { describe, expect, it, vi } from 'vitest'
+import { caricaMeteo, descriviMeteo, meteoAllOra, urlMeteo } from './meteo'
 
 const RISPOSTA = {
   hourly: {
@@ -24,5 +24,18 @@ describe('meteo', () => {
     expect(descriviMeteo(0).testo).toBe('Sereno')
     expect(descriviMeteo(61).testo).toBe('Pioggia')
     expect(descriviMeteo(95).testo).toBe('Temporale')
+  })
+
+  it('con segnale debole non resta appeso: dopo 8 secondi usa la copia salvata', async () => {
+    vi.useFakeTimers()
+    localStorage.setItem('viaggio-2027:meteo:1,2', JSON.stringify(RISPOSTA))
+    const appesa = ((_u: string, o?: RequestInit) => new Promise<Response>((_r, rifiuta) => {
+      o?.signal?.addEventListener('abort', () => rifiuta(new DOMException('scaduto', 'TimeoutError')))
+    })) as typeof fetch
+    const p = caricaMeteo(1, 2, 'America/New_York', appesa)
+    await vi.advanceTimersByTimeAsync(8000)
+    expect(await p).toEqual(RISPOSTA)
+    vi.useRealTimers()
+    localStorage.clear()
   })
 })

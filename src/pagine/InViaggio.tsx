@@ -23,7 +23,7 @@ function traQuanto(da: Date, a: Date): string {
   if (min <= 0) return 'Adesso'
   if (min < 60) return `tra ${min} min`
   const h = Math.floor(min / 60), m = min % 60
-  if (h >= 24) return `tra ${Math.round(h / 24)} giorni`
+  if (h >= 24) { const g = Math.round(h / 24); return g === 1 ? 'tra 1 giorno' : `tra ${g} giorni` }
   return m ? `tra ${h} h ${m} min` : `tra ${h} h`
 }
 
@@ -70,6 +70,13 @@ export default function InViaggio({ ora: oraFissa }: { ora?: Date }) {
       .filter((t) => t.voce.id !== prossima.voce.id && t.data === prossima.data && t.inizio >= prossima.inizio)
   }, [voci, impostazioni, prossima])
   const luogo = prossima ? luogoPerSlug(prossima.voce.slug) : undefined
+  // Le altre tappe sono quelle del giorno della prossima: se è domani, l'elenco non può chiamarsi "oggi".
+  const titoloPoi = useMemo(() => {
+    if (!prossima) return 'Poi oggi'
+    const oggi = new Intl.DateTimeFormat('sv', { timeZone: prossima.fuso }).format(ora)
+    const giorni = Math.round((Date.parse(prossima.data) - Date.parse(oggi)) / 86400000)
+    return giorni <= 0 ? 'Poi oggi' : giorni === 1 ? 'Poi domani' : 'Poi lo stesso giorno'
+  }, [prossima, ora])
 
   return (
     <Pagina>
@@ -127,8 +134,8 @@ export default function InViaggio({ ora: oraFissa }: { ora?: Date }) {
             </motion.section>
           )}
           {poi.length > 0 && (
-            <section aria-label="Poi oggi" className="mt-6">
-              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-arancio">Poi oggi</h2>
+            <section aria-label={titoloPoi} className="mt-6">
+              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-arancio">{titoloPoi}</h2>
               <ul className="mt-2 flex flex-col gap-2">
                 {poi.map((t) => (
                   <li key={t.voce.id}>

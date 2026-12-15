@@ -79,6 +79,13 @@ describe('In viaggio', () => {
     expect(screen.getByText(/Mappe offline/)).toBeInTheDocument()
   })
 
+  it('la prossima tappa è domani: "tra 1 giorno" e l\'elenco si chiama "Poi domani"', async () => {
+    apri('2027-08-15T12:00:00Z')
+    expect(await screen.findByText('tra 1 giorno')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Poi domani' })).toHaveTextContent(/Sera/)
+    expect(screen.queryByRole('region', { name: 'Poi oggi' })).toBeNull()
+  })
+
   it('il meteo non si riscarica a ogni scatto dell\'orologio (roaming)', async () => {
     const fetchFinto = apriConOrologio('2027-08-16T11:15:00Z', async () => new Response(JSON.stringify(METEO)))
     await screen.findByText(/28°/)
