@@ -29,7 +29,7 @@ describe('Prenotazioni', () => {
   it('l\'allegato si scarica con un link firmato e si vede dentro l\'app (su iPhone le finestre esterne restano bianche)', async () => {
     const api = apri()
     const open = vi.spyOn(window, 'open')
-    const fetchFinto = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob(['%PDF'], { type: 'application/pdf' }), { status: 200 }))
+    const fetchFinto = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('%PDF', { status: 200, headers: { 'content-type': 'application/pdf' } }))
     URL.createObjectURL = vi.fn(() => 'blob:allegato'); URL.revokeObjectURL = vi.fn()
     await userEvent.click(await screen.findByRole('button', { name: /Apri allegato/ }))
     expect(api.linkAllegato).toHaveBeenCalledWith('a/conferma.pdf')
@@ -44,7 +44,7 @@ describe('Prenotazioni', () => {
 
   it('"Condividi o salva" passa il file al telefono', async () => {
     apri(apiPrenotazioniFinta({ lista: vi.fn(async () => [{ ...VOLO, allegato: 'a/foto.jpg' }]) }))
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob(['img'], { type: 'image/jpeg' }), { status: 200 }))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('img', { status: 200, headers: { 'content-type': 'image/jpeg' } }))
     URL.createObjectURL = vi.fn(() => 'blob:foto'); URL.revokeObjectURL = vi.fn()
     const share = vi.fn(async () => {})
     Object.assign(navigator, { share, canShare: () => true })

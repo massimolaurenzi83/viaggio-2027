@@ -57,7 +57,7 @@ describe('Album', () => {
 
   it('scarica l\'album: tutte le foto in cartelle per giorno', async () => {
     const { creaZip } = await import('../album/zip')
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(new Blob(['img']))))
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('img')))
     URL.createObjectURL = vi.fn(() => 'blob:zip'); URL.revokeObjectURL = vi.fn()
     monta()
     await userEvent.click(await screen.findByRole('button', { name: /Scarica l'album/ }))
@@ -81,7 +81,7 @@ describe('Album', () => {
   it('archivio: un link scaduto (risposta 400) non finisce nello zip e lo dice', async () => {
     const { creaZip } = await import('../album/zip')
     vi.mocked(creaZip).mockClear()
-    vi.stubGlobal('fetch', vi.fn(async (u: string) => (u.includes('f2') ? new Response('scaduto', { status: 400 }) : new Response(new Blob(['img'])))))
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => (u.includes('f2') ? new Response('scaduto', { status: 400 }) : new Response('img'))))
     URL.createObjectURL = vi.fn(() => 'blob:zip'); URL.revokeObjectURL = vi.fn()
     monta()
     await userEvent.click(await screen.findByRole('button', { name: /Scarica l'album/ }))
