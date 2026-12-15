@@ -9,10 +9,8 @@ import { useAlbum, useApiAlbum } from '../lib/ApiAlbumContext'
 import { statistiche } from '../riepilogo/statistiche'
 import { diapositive } from '../riepilogo/diapositive'
 import { formatoVideo, registraVideo } from '../riepilogo/video'
-import { avviaBrani, momentoCambio, type Musica } from '../riepilogo/musica'
-
-const CHIAVE_MUSICA = 'viaggio-2027:musica'
-type FinestraAudio = Window & { webkitAudioContext?: typeof AudioContext }
+import { momentoCambio } from '../riepilogo/musica'
+import { useMusica } from '../riepilogo/useMusica'
 
 /** "Il nostro viaggio": il filmato finale stile Wrapped, rivedibile ed esportabile come video. */
 export default function IlNostroViaggio({ automatico = true }: { automatico?: boolean }) {
@@ -37,41 +35,12 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
   const d = lista[Math.min(i, lista.length - 1)]
 
   // Musica: Rhapsody in Blue per New York, Cielito Lindo per il Messico, con dissolvenza al cambio di paese.
-  // L'iPhone fa partire l'audio solo dopo un tocco: parte al primo tocco sulla pagina, salvo muto scelto prima.
+  // L'iPhone fa partire l'audio solo dopo un tocco completo (dito alzato = click): parte al primo tocco, salvo muto scelto prima.
   const ordine = impostazioni?.ordine ?? 'ny-mx'
   const totale = useMemo(() => lista.reduce((n, x) => n + x.durata, 0), [lista])
   const cambio = useMemo(() => momentoCambio(lista, ordine), [lista, ordine])
-  const inizioDi = (n: number) => lista.slice(0, n).reduce((t, x) => t + x.durata, 0)
-  const [muto, setMuto] = useState(() => { try { return localStorage.getItem(CHIAVE_MUSICA) === 'no' } catch { return false } })
-  const [suona, setSuona] = useState(false)
-  const audio = useRef<{ ctx: AudioContext | null; musica: Musica | null; avvio: boolean }>({ ctx: null, musica: null, avvio: false })
-  const posizione = useRef(i)
-  posizione.current = i
-  function contesto(): AudioContext | null {
-    const C = window.AudioContext ?? (window as FinestraAudio).webkitAudioContext
-    if (!C) return null
-    audio.current.ctx ??= new C()
-    void audio.current.ctx.resume?.()
-    return audio.current.ctx
-  }
-  function avviaMusica() {
-    if (audio.current.musica || audio.current.avvio) return
-    const ctx = contesto()
-    if (!ctx) return
-    audio.current.avvio = true
-    avviaBrani(ctx, ordine, cambio, totale, inizioDi(posizione.current), ctx.destination)
-      .then((m) => { audio.current.musica = m; m.sposta(inizioDi(posizione.current)); setSuona(true) }, () => {})
-      .finally(() => { audio.current.avvio = false })
-  }
-  function fermaMusica() { audio.current.musica?.ferma(); audio.current.musica = null; setSuona(false) }
-  function cambiaMuto() {
-    const togli = suona || !!audio.current.musica
-    try { localStorage.setItem(CHIAVE_MUSICA, togli ? 'no' : 'si') } catch { /* niente */ }
-    setMuto(togli)
-    if (togli) fermaMusica(); else avviaMusica()
-  }
-  useEffect(() => { audio.current.musica?.sposta(inizioDi(i)) }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => { const a = audio.current; a.musica?.ferma(); void a.ctx?.close?.() }, [])
+  const posizione = useMemo(() => lista.slice(0, i).reduce((t, x) => t + x.durata, 0), [lista, i])
+  const { muto, suona, avvia: avviaMusica, ferma: fermaMusica, cambiaMuto, contesto } = useMusica({ ordine, cambio, totale, posizione })
 
   // Link alle foto più votate (bucket privati).
   useEffect(() => {
@@ -131,7 +100,7 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
   if (!d) return null
   const img = d.foto ? link[d.foto.percorso] : undefined
   return (
-    <div onPointerDown={() => { if (!muto && video.stato !== 'registra') avviaMusica() }} className="fixed inset-0 flex flex-col overflow-hidden bg-notte pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]">
+    <div onClick={() => { if (!muto && video.stato !== 'registra') avviaMusica() }} className="fixed inset-0 flex flex-col overflow-hidden bg-notte pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]">
       <div className="flex gap-1 px-3" aria-hidden>
         {lista.map((x, n) => (
           <span key={n} className="h-1 flex-1 overflow-hidden rounded-full bg-white/20">
@@ -142,7 +111,7 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
         ))}
       </div>
       <div className="mt-2 flex justify-end gap-1 px-3">
-        <button type="button" onPointerDown={(e) => e.stopPropagation()} onClick={cambiaMuto} aria-label={suona ? 'Togli la musica' : 'Metti la musica'} className="p-2">
+        <button type="button" onClick={(e) => { e.stopPropagation(); cambiaMuto() }} aria-label={suona ? 'Togli la musica' : 'Metti la musica'} className="p-2">
           {suona ? <Volume2 /> : <VolumeX className="text-white/60" />}
         </button>
         <Link to="/" aria-label="Chiudi" className="p-2"><X /></Link>
@@ -190,7 +159,7 @@ export default function IlNostroViaggio({ automatico = true }: { automatico?: bo
         {video.stato === 'errore' && <p role="status" className="text-center text-sm text-fucsia">{video.testo}</p>}
         <div className="flex gap-2">
           <button type="button" onClick={() => setI(0)} className="flex flex-1 items-center justify-center gap-2 rounded-full py-3 font-bold ring-1 ring-white/20"><RotateCcw size={18} aria-hidden /> Rivedi</button>
-          <button type="button" onClick={() => void salva()} disabled={video.stato === 'registra'}
+          <button type="button" onClick={(e) => { e.stopPropagation(); void salva() }} disabled={video.stato === 'registra'}
             className="flex flex-1 items-center justify-center gap-2 rounded-full bg-white py-3 font-bold text-notte disabled:opacity-50"><Download size={18} aria-hidden /> Salva il video</button>
         </div>
       </div>

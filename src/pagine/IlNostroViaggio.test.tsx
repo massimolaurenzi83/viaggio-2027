@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { ApiItinerarioProvider } from '../lib/ApiItinerarioContext'
@@ -57,6 +57,18 @@ describe('Il nostro viaggio', () => {
     expect(musica.avvia).toHaveBeenCalledTimes(1) // in muto non riparte da sola
     await userEvent.click(screen.getByRole('button', { name: 'Metti la musica' }))
     await vi.waitFor(() => expect(musica.avvia).toHaveBeenCalledTimes(2))
+  })
+
+  it('su iPhone l\'audio si sblocca solo quando il dito si alza (click), non quando tocca; e suona anche col silenzioso', async () => {
+    const sessione = { type: 'auto' }
+    Object.defineProperty(navigator, 'audioSession', { configurable: true, value: sessione })
+    apri()
+    const avanti = await screen.findByRole('button', { name: 'Avanti' })
+    fireEvent.pointerDown(avanti)
+    expect(musica.avvia).not.toHaveBeenCalled()
+    fireEvent.click(avanti)
+    await vi.waitFor(() => expect(musica.avvia).toHaveBeenCalledTimes(1))
+    expect(sessione.type).toBe('playback')
   })
 
   it('in muto da una volta precedente la musica non parte al tocco', async () => {

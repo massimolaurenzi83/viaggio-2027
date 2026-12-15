@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import Trailer from './Trailer'
@@ -9,6 +9,10 @@ vi.mock('../contenuti/catalogo', async () => {
   const { TUTTI } = await import('../test/luoghiFinti')
   return { LUOGHI: TUTTI, luoghiDi: (p: string) => TUTTI.filter((l) => l.paese === p) }
 })
+const musica = vi.hoisted(() => ({ avvia: vi.fn(), sposta: vi.fn(), ferma: vi.fn() }))
+vi.mock('../riepilogo/musica', async (orig) => ({ ...(await orig<typeof import('../riepilogo/musica')>()), avviaBrani: musica.avvia }))
+class ContestoAudioFinto { destination = 'casse'; resume = vi.fn(async () => {}); close = vi.fn(async () => {}) }
+
 const aggiorna = vi.fn()
 let partecipante = { id: 'a', nome: 'Aurora', colore: '#FF7A3D', isAdmin: false, avatar: null as string | null, preferenze: {}, trailerVisto: false }
 vi.mock('../lib/SessioneContext', () => ({ useSessione: () => ({ partecipante, aggiorna }) }))
@@ -23,6 +27,31 @@ function apri(api = apiFinta()) {
 }
 
 describe('Trailer', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    vi.stubGlobal('AudioContext', ContestoAudioFinto)
+    musica.avvia.mockReset(); musica.sposta.mockReset(); musica.ferma.mockReset()
+    musica.avvia.mockResolvedValue({ sposta: musica.sposta, ferma: musica.ferma })
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('musica: parte al primo tocco (New York, poi il Messico con le cartoline messicane) e il tasto la toglie', async () => {
+    apri()
+    expect(musica.avvia).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Scena successiva' }))
+    await waitFor(() => expect(musica.avvia).toHaveBeenCalledTimes(1))
+    const [, ordine, cambio, totale, , uscita] = musica.avvia.mock.calls[0]
+    expect(ordine).toBe('ny-mx')
+    expect(cambio).toBeGreaterThan(20000)
+    expect(totale).toBeGreaterThan(cambio)
+    expect(uscita).toBe('casse')
+    await waitFor(() => expect(musica.sposta).toHaveBeenCalledWith(5000))
+    fireEvent.click(await screen.findByRole('button', { name: 'Togli la musica' }))
+    expect(musica.ferma).toHaveBeenCalled()
+    expect(localStorage.getItem('viaggio-2027:musica')).toBe('no')
+  })
+
+
   it('parte dalla prima scena e con un tocco va avanti', async () => {
     apri()
     expect(screen.getByText('Estate 2027')).toBeInTheDocument()

@@ -1,20 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookImage, CalendarDays, Headphones, Heart, Map, Stamp, Users } from 'lucide-react'
+import { BookImage, CalendarDays, Headphones, Heart, Map, Stamp, Users, Volume2, VolumeX } from 'lucide-react'
 import { LUOGHI } from '../contenuti/catalogo'
 import type { Luogo } from '../contenuti/tipi'
 import { useSessione } from '../lib/SessioneContext'
 import { useApiVoti } from '../lib/ApiVotiContext'
 import { urlFoto } from '../lib/luogo'
 import TitoloGradiente from '../componenti/TitoloGradiente'
+import { useMusica } from '../riepilogo/useMusica'
 
 const PARTENZA = new Date('2027-08-15T00:00:00+02:00')
 const FOTO_NY = ['empire-state-building', 'statua-della-liberta-ellis-island', 'ponte-di-brooklyn', 'times-square', 'central-park']
 const FOTO_MX = ['chichen-itza', 'cenote-suytun', 'tulum-zona-archeologica', 'isla-mujeres', 'laguna-bacalar']
 const VIAGGIATORI = ['Ciccio', 'Caterina', 'Biagio', 'Vanessa', 'Aurora']
 
-type Scena = { durata: number; contenuto: ReactNode; sfondo?: Luogo }
+type Scena = { durata: number; contenuto: ReactNode; sfondo?: Luogo; /** Da qui parte la musica del Messico. */ messico?: boolean }
 
 function scegliFoto(preferiti: string[], paese: 'ny' | 'mx', n: number): Luogo[] {
   const conFoto = LUOGHI.filter((l) => l.paese === paese && l.foto.length > 0)
@@ -94,7 +95,7 @@ export default function Trailer() {
       { durata: 4500, contenuto: <Funzione icona={Headphones} titolo="Audioguide" testo="Storie e curiosità di ogni tappa, da ascoltare sul posto." colore="#28E0C8" /> },
       { durata: 4500, contenuto: <Funzione icona={Stamp} titolo="Passaporto" testo="Un timbro per ogni luogo visitato, quiz, sfide e parole del giorno." colore="#8A5CFF" /> },
       { durata: 4500, contenuto: <Funzione icona={BookImage} titolo="Album" testo="Le foto di tutti in un unico posto, giorno per giorno." colore="#FF7A3D" /> },
-      ...mx.map((l) => ({ durata: 4000, sfondo: l, contenuto: <Cartolina luogo={l} paese="Messico" /> })),
+      ...mx.map((l, i) => ({ durata: 4000, sfondo: l, messico: i === 0, contenuto: <Cartolina luogo={l} paese="Messico" /> })),
       {
         durata: 6000,
         contenuto: (
@@ -130,8 +131,13 @@ export default function Trailer() {
   }, [n, ultima, scene])
 
   const scena = scene[n]
+  // Musica: Rhapsody in Blue per New York, Cielito Lindo dalla prima cartolina del Messico. Parte al primo tocco (l'iPhone lo richiede).
+  const totale = useMemo(() => scene.reduce((t, s) => t + s.durata, 0), [scene])
+  const cambio = useMemo(() => { const k = scene.findIndex((s) => s.messico); return k < 0 ? totale / 2 : scene.slice(0, k).reduce((t, s) => t + s.durata, 0) }, [scene, totale])
+  const posizione = useMemo(() => scene.slice(0, n).reduce((t, s) => t + s.durata, 0), [scene, n])
+  const { muto, suona, avvia, cambiaMuto } = useMusica({ ordine: 'ny-mx', cambio, totale, posizione })
   return (
-    <main className="fixed inset-0 overflow-hidden bg-notte text-white">
+    <main onClick={() => { if (!muto) avvia() }} className="fixed inset-0 overflow-hidden bg-notte text-white">
       <AnimatePresence mode="sync">
         {scena.sfondo?.foto[0] && (
           <motion.img
@@ -158,6 +164,10 @@ export default function Trailer() {
       </div>
       <button type="button" onClick={() => void fine()} className="absolute right-4 top-[max(1.75rem,calc(env(safe-area-inset-top)+1rem))] z-30 rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold backdrop-blur">
         Salta
+      </button>
+      <button type="button" onClick={(e) => { e.stopPropagation(); cambiaMuto() }} aria-label={suona ? 'Togli la musica' : 'Metti la musica'}
+        className="absolute left-4 top-[max(1.75rem,calc(env(safe-area-inset-top)+1rem))] z-30 flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-sm font-bold backdrop-blur">
+        {suona ? <Volume2 size={18} /> : <><VolumeX size={18} className="text-white/70" />{!muto && <span>Tocca per la musica</span>}</>}
       </button>
 
       <AnimatePresence mode="wait">
